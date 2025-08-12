@@ -7,6 +7,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ArrowLeft, BookText, Bot, FileQuestion } from 'lucide-react';
 import AITutorClient from './ai-tutor-client';
 import QuizGeneratorClient from './quiz-generator-client';
+import { Button } from '@/components/ui/button';
 
 type SubjectPageProps = {
   params: {
