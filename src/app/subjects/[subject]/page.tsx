@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { subjects } from '@/lib/data';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { ArrowLeft, BookText, Bot, FileQuestion, Upload } from 'lucide-react';
+import { ArrowLeft, BookText, Bot, FileQuestion } from 'lucide-react';
 import AITutorClient from './ai-tutor-client';
 import QuizGeneratorClient from './quiz-generator-client';
 import { Button } from '@/components/ui/button';
@@ -94,12 +94,8 @@ export default function SubjectPage({ params }: SubjectPageProps) {
 
         <TabsContent value="textbook">
           <Card>
-            <CardHeader className="flex flex-row items-center justify-between">
+            <CardHeader>
               <CardTitle className="font-headline text-2xl">Official Textbook</CardTitle>
-              <Button variant="outline">
-                <Upload className="mr-2 h-4 w-4" />
-                Upload PDF
-              </Button>
             </CardHeader>
             <CardContent>
               {isCategorized && categorizedTopics ? (
