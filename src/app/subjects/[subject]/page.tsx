@@ -108,13 +108,15 @@ export default function SubjectPage({ params, searchParams }: SubjectPageProps) 
             <CardContent>
               {isCategorized && categorizedTopics ? (
                  <Tabs defaultValue={defaultTabValue} className="w-full">
-                    <TabsList className={`grid w-full grid-cols-${Object.keys(categorizedTopics).length} max-w-2xl mx-auto mb-4`}>
-                        {Object.keys(categorizedTopics).map(category => (
-                            <TabsTrigger key={category} value={category}>
-                                {category}
-                            </TabsTrigger>
-                        ))}
-                    </TabsList>
+                    {!tab && (
+                      <TabsList className={`grid w-full grid-cols-${Object.keys(categorizedTopics).length} max-w-2xl mx-auto mb-4`}>
+                          {Object.keys(categorizedTopics).map(category => (
+                              <TabsTrigger key={category} value={category}>
+                                  {category}
+                              </TabsTrigger>
+                          ))}
+                      </TabsList>
+                    )}
                     {Object.entries(categorizedTopics).map(([category, categoryTopics]) => (
                         <TabsContent key={category} value={category}>
                              <Accordion type="single" collapsible className="w-full">
