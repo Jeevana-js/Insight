@@ -38,7 +38,7 @@ export default function SignupPage() {
               <Input id="password" type="password" required />
             </div>
             <Button asChild type="submit" className="w-full">
-              <Link href="/dashboard">Create an account</Link>
+              <Link href="/select-class">Create an account</Link>
             </Button>
           </div>
           <div className="mt-4 text-center text-sm">
