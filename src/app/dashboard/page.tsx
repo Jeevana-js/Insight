@@ -143,16 +143,16 @@ export default function DashboardPage() {
                                 </div>
                                 <Progress value={categoryProgress} className="h-2" />
                               </div>
-                              <p className="text-sm font-medium mb-2">Topics covered:</p>
+                              <p className="text-base font-medium mb-2">Topics covered:</p>
                               <div className="flex flex-wrap gap-2">
                                   {topics.slice(0, 3).map((topic, i) => (
-                                      <Badge key={i} variant={completedLessons[topic.id] ? 'default' : 'secondary'} className="font-normal">
+                                      <Badge key={i} variant={completedLessons[topic.id] ? 'default' : 'secondary'} className="font-normal text-sm">
                                         {completedLessons[topic.id] && <CheckCircle className="w-3 h-3 mr-1"/>}
                                         {topic.title}
                                       </Badge>
                                   ))}
                                   {topics.length > 3 && (
-                                      <Badge variant="secondary" className="font-normal">+{topics.length - 3} more</Badge>
+                                      <Badge variant="secondary" className="font-normal text-sm">+{topics.length - 3} more</Badge>
                                   )}
                               </div>
                           </CardContent>
