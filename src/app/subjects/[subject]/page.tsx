@@ -3,9 +3,8 @@ import { notFound } from 'next/navigation';
 import { subjects } from '@/lib/data';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { ArrowLeft, BookText, Bot, FileQuestion } from 'lucide-react';
+import { ArrowLeft, BookText, Bot } from 'lucide-react';
 import AITutorClient from './ai-tutor-client';
-import QuizGeneratorClient from './quiz-generator-client';
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
@@ -77,7 +76,7 @@ export default function SubjectPage({ params }: SubjectPageProps) {
       </header>
       
       <Tabs defaultValue="textbook" className="w-full">
-        <TabsList className="grid w-full grid-cols-3 max-w-md mx-auto mb-6">
+        <TabsList className="grid w-full grid-cols-2 max-w-sm mx-auto mb-6">
           <TabsTrigger value="textbook">
             <BookText className="w-4 h-4 mr-2" />
             Textbook
@@ -85,10 +84,6 @@ export default function SubjectPage({ params }: SubjectPageProps) {
           <TabsTrigger value="tutor">
             <Bot className="w-4 h-4 mr-2" />
             AI Tutor
-          </TabsTrigger>
-          <TabsTrigger value="quiz">
-            <FileQuestion className="w-4 h-4 mr-2" />
-            Quiz
           </TabsTrigger>
         </TabsList>
 
@@ -146,9 +141,6 @@ export default function SubjectPage({ params }: SubjectPageProps) {
           <AITutorClient textbookContent={subject.textbookContent} />
         </TabsContent>
 
-        <TabsContent value="quiz">
-          <QuizGeneratorClient textbookContent={subject.textbookContent} />
-        </TabsContent>
       </Tabs>
     </div>
   );
