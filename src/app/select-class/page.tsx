@@ -54,7 +54,8 @@ export default function SelectClassPage() {
         </header>
 
         <div className="flex justify-center">
-            <Card className="w-full max-w-md bg-card border-border/50 p-6">
+          <Link href="/dashboard" className="w-full max-w-md group">
+            <Card className="w-full bg-card border-border/50 p-6 group-hover:border-primary transition-colors duration-300">
               <CardHeader className="text-center p-0">
                 <div className="flex justify-center mb-4">
                   <div className="p-4 rounded-full bg-primary/10">
@@ -72,17 +73,16 @@ export default function SelectClassPage() {
                 <p className="text-sm text-muted-foreground mt-2">
                     Tamil • English • Mathematics • Science • Social Science
                 </p>
-                <Button asChild size="lg" className="w-full mt-6 bg-blue-900/50 text-white hover:bg-blue-900/70 border border-blue-700">
-                  <Link href="/dashboard">
+                <div className="w-full mt-6 rounded-md bg-blue-900/50 text-white group-hover:bg-blue-900/70 border border-blue-700 px-8 py-2 flex items-center justify-center">
                     <Star className="w-4 h-4 mr-2 text-yellow-400" />
                     <div>
                       <p className="font-bold text-sm">New 2024-25 Syllabus</p>
                       <p className="font-normal text-xs text-muted-foreground">Official TN Textbooks</p>
                     </div>
-                  </Link>
-                </Button>
+                </div>
               </CardContent>
             </Card>
+          </Link>
         </div>
       </div>
     </div>
