@@ -1,22 +1,25 @@
 
+'use client';
+
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, useSearchParams } from 'next/navigation';
 import { subjects } from '@/lib/data';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { ArrowLeft, BookText, Bot } from 'lucide-react';
+import { ArrowLeft, BookText, Bot, CheckCircle } from 'lucide-react';
 import AITutorClient from './ai-tutor-client';
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { useProgress } from '@/hooks/use-progress';
 
 type SubjectPageProps = {
   params: {
     subject: string;
   };
-  searchParams: { [key: string]: string | string[] | undefined }
 };
 
 type Topic = {
+  id: string;
   title: string;
   content: string;
 };
@@ -25,8 +28,10 @@ type CategorizedTopics = {
   [key: string]: Topic[];
 };
 
-export default function SubjectPage({ params, searchParams }: SubjectPageProps) {
+export default function SubjectPage({ params }: SubjectPageProps) {
+  const searchParams = useSearchParams();
   const subject = subjects.find((s) => s.slug === params.subject);
+  const { completedLessons, toggleLesson, isLoaded } = useProgress();
 
   if (!subject) {
     notFound();
@@ -40,8 +45,10 @@ export default function SubjectPage({ params, searchParams }: SubjectPageProps) 
     .filter(paragraph => paragraph)
     .map(paragraph => {
       const lines = paragraph.split('\n');
+      const title = lines[0].trim();
       return {
-        title: lines[0].trim(),
+        id: `${subject.slug}-${title.toLowerCase().replace(/\s+/g, '-')}`,
+        title: title,
         content: lines.slice(1).join('\n').trim(),
       };
     }).filter(topic => topic.content);
@@ -50,15 +57,16 @@ export default function SubjectPage({ params, searchParams }: SubjectPageProps) 
     topics.reduce((acc: CategorizedTopics, topic) => {
       const [category, ...titleParts] = topic.title.split(' - ');
       const cleanTitle = titleParts.join(' - ');
+      const topicId = `${subject.slug}-${category.toLowerCase().replace(/\s+/g, '-')}-${cleanTitle.toLowerCase().replace(/\s+/g, '-')}`;
       if (!acc[category]) {
         acc[category] = [];
       }
-      acc[category].push({ ...topic, title: cleanTitle });
+      acc[category].push({ ...topic, title: cleanTitle, id: topicId });
       return acc;
     }, {})
     : null;
 
-  const tab = searchParams?.tab as string | undefined;
+  const tab = searchParams.get('tab');
 
   const getCategorySlug = (category: string) => {
     return category.toLowerCase().replace(/\s+/g, '-');
@@ -108,7 +116,7 @@ export default function SubjectPage({ params, searchParams }: SubjectPageProps) 
             <CardContent>
               {isCategorized && categorizedTopics ? (
                  <Tabs defaultValue={defaultTabValue} className="w-full">
-                    {!tab && (
+                    {Object.keys(categorizedTopics).length > 1 && !tab && (
                       <TabsList className={`grid w-full grid-cols-${Object.keys(categorizedTopics).length} max-w-2xl mx-auto mb-4`}>
                           {Object.keys(categorizedTopics).map(category => (
                               <TabsTrigger key={category} value={category}>
@@ -120,32 +128,50 @@ export default function SubjectPage({ params, searchParams }: SubjectPageProps) 
                     {Object.entries(categorizedTopics).map(([category, categoryTopics]) => (
                         <TabsContent key={category} value={category}>
                              <Accordion type="single" collapsible className="w-full">
-                                {categoryTopics.map((topic, index) => (
-                                <AccordionItem value={`item-${category}-${index}`} key={index}>
-                                    <AccordionTrigger className="text-lg font-semibold hover:no-underline">
-                                    {topic.title}
-                                    </AccordionTrigger>
-                                    <AccordionContent className="whitespace-pre-wrap font-body text-base leading-relaxed text-muted-foreground p-2">
-                                    {topic.content}
-                                    </AccordionContent>
-                                </AccordionItem>
-                                ))}
+                                {categoryTopics.map((topic, index) => {
+                                  const isCompleted = completedLessons[topic.id];
+                                  return (
+                                    <AccordionItem value={`item-${category}-${index}`} key={index}>
+                                        <AccordionTrigger className="text-lg font-semibold hover:no-underline">
+                                        <span className="flex items-center gap-2">
+                                          {isCompleted && <CheckCircle className="w-5 h-5 text-primary" />}
+                                          {topic.title}
+                                        </span>
+                                        </AccordionTrigger>
+                                        <AccordionContent className="whitespace-pre-wrap font-body text-base leading-relaxed text-muted-foreground p-2">
+                                          {topic.content}
+                                          <Button onClick={() => toggleLesson(topic.id)} className="mt-4">
+                                            {isCompleted ? 'Mark as Incomplete' : 'Mark as Complete'}
+                                          </Button>
+                                        </AccordionContent>
+                                    </AccordionItem>
+                                  )
+                                })}
                             </Accordion>
                         </TabsContent>
                     ))}
                  </Tabs>
               ) : (
                 <Accordion type="single" collapsible className="w-full">
-                    {topics.map((topic, index) => (
-                    <AccordionItem value={`item-${index}`} key={index}>
-                        <AccordionTrigger className="text-lg font-semibold hover:no-underline">
-                        {topic.title}
-                        </AccordionTrigger>
-                        <AccordionContent className="whitespace-pre-wrap font-body text-base leading-relaxed text-muted-foreground p-2">
-                        {topic.content}
-                        </AccordionContent>
-                    </AccordionItem>
-                    ))}
+                    {topics.map((topic, index) => {
+                      const isCompleted = completedLessons[topic.id];
+                      return (
+                        <AccordionItem value={`item-${index}`} key={index}>
+                            <AccordionTrigger className="text-lg font-semibold hover:no-underline">
+                              <span className="flex items-center gap-2">
+                                {isCompleted && <CheckCircle className="w-5 h-5 text-primary" />}
+                                {topic.title}
+                              </span>
+                            </AccordionTrigger>
+                            <AccordionContent className="whitespace-pre-wrap font-body text-base leading-relaxed text-muted-foreground p-2">
+                              {topic.content}
+                              <Button onClick={() => toggleLesson(topic.id)} className="mt-4">
+                                {isCompleted ? 'Mark as Incomplete' : 'Mark as Complete'}
+                              </Button>
+                            </AccordionContent>
+                        </AccordionItem>
+                      )
+                    })}
                 </Accordion>
               )}
             </CardContent>
@@ -161,8 +187,9 @@ export default function SubjectPage({ params, searchParams }: SubjectPageProps) 
   );
 }
 
-export async function generateStaticParams() {
-    return subjects.map((subject) => ({
-      subject: subject.slug,
-    }));
-}
+// Keeping this commented out as generateStaticParams can't be used with useSearchParams
+// export async function generateStaticParams() {
+//     return subjects.map((subject) => ({
+//       subject: subject.slug,
+//     }));
+// }
