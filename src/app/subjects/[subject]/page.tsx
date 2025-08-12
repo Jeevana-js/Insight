@@ -87,7 +87,7 @@ export default function SubjectPage({ params }: SubjectPageProps) {
       case 4: return 'grid-cols-4';
       case 5: return 'grid-cols-5';
       case 6: return 'grid-cols-6';
-      default: return 'grid-cols-1';
+      default: return 'grid-cols-1 md:grid-cols-4';
     }
   }
   
@@ -103,7 +103,7 @@ export default function SubjectPage({ params }: SubjectPageProps) {
           <div className="p-3 rounded-full bg-primary/20 text-primary">
             <subject.icon className="w-7 h-7" />
           </div>
-          <h1 className="font-headline text-3xl sm:text-4xl font-bold text-primary-foreground">
+          <h1 className="font-headline text-3xl sm:text-4xl font-bold">
             {subject.name}
           </h1>
         </div>
@@ -130,7 +130,7 @@ export default function SubjectPage({ params }: SubjectPageProps) {
               {isCategorized && categorizedTopics ? (
                  <Tabs defaultValue={defaultTabValue} className="w-full">
                     {!tab && (
-                      <TabsList className={`grid w-full ${getGridColsClass(Object.keys(categorizedTopics).length)} max-w-2xl mx-auto mb-4`}>
+                      <TabsList className={`grid w-full ${getGridColsClass(Object.keys(categorizedTopics).length)} max-w-full lg:max-w-3xl mx-auto mb-4`}>
                           {Object.keys(categorizedTopics).map(category => (
                               <TabsTrigger key={category} value={category}>
                                   {category}
@@ -140,18 +140,19 @@ export default function SubjectPage({ params }: SubjectPageProps) {
                     )}
                     {Object.entries(categorizedTopics).map(([category, categoryTopics]) => (
                         <TabsContent key={category} value={category}>
+                            <h3 className="text-xl font-bold font-headline mb-4">{category}</h3>
                              <Accordion type="single" collapsible className="w-full">
                                 {categoryTopics.map((topic, index) => {
                                   const isCompleted = completedLessons[topic.id];
                                   return (
                                     <AccordionItem value={`item-${category}-${index}`} key={index}>
-                                        <AccordionTrigger className="text-lg font-semibold hover:no-underline">
+                                        <AccordionTrigger className="text-lg font-semibold hover:no-underline text-left">
                                         <span className="flex items-center gap-2">
-                                          {isCompleted && <CheckCircle className="w-5 h-5 text-primary" />}
+                                          {isCompleted && <CheckCircle className="w-5 h-5 text-primary flex-shrink-0" />}
                                           {topic.title}
                                         </span>
                                         </AccordionTrigger>
-                                        <AccordionContent className="whitespace-pre-wrap font-body text-base leading-relaxed text-muted-foreground p-2">
+                                        <AccordionContent className="whitespace-pre-wrap font-body text-base leading-relaxed text-muted-foreground p-4 bg-secondary/20 rounded-md">
                                           {topic.content}
                                           <Button onClick={() => toggleLesson(topic.id)} className="mt-4">
                                             {isCompleted ? 'Mark as Incomplete' : 'Mark as Complete'}
@@ -170,13 +171,13 @@ export default function SubjectPage({ params }: SubjectPageProps) {
                       const isCompleted = completedLessons[topic.id];
                       return (
                         <AccordionItem value={`item-${index}`} key={index}>
-                            <AccordionTrigger className="text-lg font-semibold hover:no-underline">
+                            <AccordionTrigger className="text-lg font-semibold hover:no-underline text-left">
                               <span className="flex items-center gap-2">
-                                {isCompleted && <CheckCircle className="w-5 h-5 text-primary" />}
+                                {isCompleted && <CheckCircle className="w-5 h-5 text-primary flex-shrink-0" />}
                                 {topic.title}
                               </span>
                             </AccordionTrigger>
-                            <AccordionContent className="whitespace-pre-wrap font-body text-base leading-relaxed text-muted-foreground p-2">
+                            <AccordionContent className="whitespace-pre-wrap font-body text-base leading-relaxed text-muted-foreground p-4 bg-secondary/20 rounded-md">
                               {topic.content}
                               <Button onClick={() => toggleLesson(topic.id)} className="mt-4">
                                 {isCompleted ? 'Mark as Incomplete' : 'Mark as Complete'}
@@ -199,10 +200,3 @@ export default function SubjectPage({ params }: SubjectPageProps) {
     </div>
   );
 }
-
-// Keeping this commented out as generateStaticParams can't be used with useSearchParams
-// export async function generateStaticParams() {
-//     return subjects.map((subject) => ({
-//       subject: subject.slug,
-//     }));
-// }
