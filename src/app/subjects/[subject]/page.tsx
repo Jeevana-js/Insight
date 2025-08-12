@@ -3,7 +3,7 @@
 'use client';
 
 import Link from 'next/link';
-import { notFound, useSearchParams } from 'next/navigation';
+import { notFound, useSearchParams, useParams } from 'next/navigation';
 import { subjects } from '@/lib/data';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -17,9 +17,7 @@ import { summarizeChapter, type SummarizeChapterOutput } from '@/ai/flows/summar
 import { useToast } from '@/hooks/use-toast';
 
 type SubjectPageProps = {
-  params: {
-    subject: string;
-  };
+  // params are now read from the hook
 };
 
 type Topic = {
@@ -42,7 +40,7 @@ type ChapterSummary = {
 const ChapterContent = ({ topic }: { topic: Topic }) => {
   const { completedLessons, toggleLesson } = useProgress();
   const [summary, setSummary] = useState<ChapterSummary>({
-    isLoading: true,
+    isLoading: false, // Set to false initially
     data: null,
     error: null,
     showMore: false,
@@ -66,18 +64,18 @@ const ChapterContent = ({ topic }: { topic: Topic }) => {
       setSummary({ isLoading: false, data: null, error: 'Failed to load summary.', showMore: false });
     }
   };
-
+  
   const handleAccordionToggle = (isOpen: boolean) => {
     if (isOpen && !summary.data && !summary.isLoading) {
       fetchSummary();
     }
   };
 
+
   return (
      <AccordionItem value={topic.id}>
       <AccordionTrigger 
         className="text-lg font-semibold hover:no-underline text-left"
-        onClick={() => handleAccordionToggle(!summary.data)} // A bit of a hack to detect opening
       >
         <span className="flex items-center gap-2">
           {isCompleted && <CheckCircle className="w-5 h-5 text-primary flex-shrink-0" />}
@@ -85,63 +83,67 @@ const ChapterContent = ({ topic }: { topic: Topic }) => {
         </span>
       </AccordionTrigger>
       <AccordionContent className="whitespace-pre-wrap font-body text-base leading-relaxed text-muted-foreground p-4 bg-secondary/20 rounded-md">
-        {summary.isLoading && !summary.data && (
-          <div className="flex items-center gap-2 text-muted-foreground">
-            <Loader2 className="w-5 h-5 animate-spin" />
-            <span>Generating summary...</span>
-          </div>
-        )}
-        {summary.error && <p className="text-destructive">{summary.error}</p>}
-        {summary.data && (
-          <div className="space-y-4">
-            <div>
-              <h4 className="font-semibold text-foreground mb-2 flex items-center gap-2"><Sparkles className="text-primary"/> Summary</h4>
-              <p>{summary.data.summary}</p>
+        <div className="flex flex-col items-start gap-4">
+          <p className="text-muted-foreground">{topic.content}</p>
+          {summary.isLoading && (
+            <div className="flex items-center gap-2 text-muted-foreground">
+              <Loader2 className="w-5 h-5 animate-spin" />
+              <span>Generating summary...</span>
             </div>
-            
-            {summary.showMore && (
-              <>
-                <div>
-                  <h4 className="font-semibold text-foreground mb-2 flex items-center gap-2"><Lightbulb className="text-yellow-400" /> Highlights</h4>
-                  <ul className="list-disc pl-5 space-y-1">
-                    {summary.data.highlights.map((highlight, i) => <li key={i}>{highlight}</li>)}
-                  </ul>
-                </div>
-                <div>
-                  <h4 className="font-semibold text-foreground mb-2 flex items-center gap-2"><Star className="text-amber-400" /> Important Points</h4>
-                  <ul className="list-disc pl-5 space-y-1">
-                    {summary.data.importantPoints.map((point, i) => <li key={i}>{point}</li>)}
-                  </ul>
-                </div>
-              </>
-            )}
+          )}
+          {summary.error && <p className="text-destructive">{summary.error}</p>}
+          {summary.data && (
+            <div className="space-y-4">
+              <div>
+                <h4 className="font-semibold text-foreground mb-2 flex items-center gap-2"><Sparkles className="text-primary"/> Summary</h4>
+                <p>{summary.data.summary}</p>
+              </div>
+              
+              {summary.showMore && (
+                <>
+                  <div>
+                    <h4 className="font-semibold text-foreground mb-2 flex items-center gap-2"><Lightbulb className="text-yellow-400" /> Highlights</h4>
+                    <ul className="list-disc pl-5 space-y-1">
+                      {summary.data.highlights.map((highlight, i) => <li key={i}>{highlight}</li>)}
+                    </ul>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-foreground mb-2 flex items-center gap-2"><Star className="text-amber-400" /> Important Points</h4>
+                    <ul className="list-disc pl-5 space-y-1">
+                      {summary.data.importantPoints.map((point, i) => <li key={i}>{point}</li>)}
+                    </ul>
+                  </div>
+                </>
+              )}
+            </div>
+          )}
+          
+          <div className="flex gap-2 items-center mt-4 flex-wrap">
+             {!summary.data && !summary.isLoading && (
+                <Button onClick={fetchSummary}>
+                  <Sparkles className="mr-2"/> Generate Summary
+                </Button>
+              )}
+              {summary.data && (
+                <Button onClick={() => setSummary(s => ({...s, showMore: !s.showMore}))}>
+                    {summary.showMore ? 'Show Less' : 'Show More Details'}
+                  </Button>
+              )}
+              <Button onClick={() => toggleLesson(topic.id)} variant="outline">
+                {isCompleted ? 'Mark as Incomplete' : 'Mark as Complete'}
+              </Button>
+          </div>
 
-            <div className="flex gap-2 items-center mt-4">
-               <Button onClick={() => setSummary(s => ({...s, showMore: !s.showMore}))}>
-                  {summary.showMore ? 'Show Less' : 'Show More Details'}
-                </Button>
-                <Button onClick={() => toggleLesson(topic.id)} variant="outline">
-                  {isCompleted ? 'Mark as Incomplete' : 'Mark as Complete'}
-                </Button>
-            </div>
-          </div>
-        )}
-         {!summary.data && !summary.isLoading && !summary.error && (
-            <div className="flex flex-col items-start gap-4">
-                <p className="text-muted-foreground">{topic.content}</p>
-                 <Button onClick={() => toggleLesson(topic.id)} className="mt-4">
-                  {isCompleted ? 'Mark as Incomplete' : 'Mark as Complete'}
-                </Button>
-            </div>
-        )}
+        </div>
       </AccordionContent>
     </AccordionItem>
   )
 }
 
 
-export default function SubjectPage({ params }: SubjectPageProps) {
+export default function SubjectPage() {
   const searchParams = useSearchParams();
+  const params = useParams();
   const subject = subjects.find((s) => s.slug === params.subject);
   const { isLoaded } = useProgress();
 
