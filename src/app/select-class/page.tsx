@@ -46,7 +46,7 @@ export default function SelectClassPage() {
             <div className="flex justify-center">
               <Button asChild size="lg" className="text-lg py-6 px-8">
                 <Link href="/dashboard">
-                  Explore Dashboard
+                  Class 10
                 </Link>
               </Button>
             </div>
