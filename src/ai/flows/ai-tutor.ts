@@ -16,6 +16,7 @@ const AiTutorInputSchema = z.object({
     .string()
     .describe('The content of the official textbook.'),
   question: z.string().describe('The question from the student.'),
+  subjectName: z.string().describe('The name of the subject.'),
 });
 export type AiTutorInput = z.infer<typeof AiTutorInputSchema>;
 
@@ -32,10 +33,10 @@ const prompt = ai.definePrompt({
   name: 'aiTutorPrompt',
   input: {schema: AiTutorInputSchema},
   output: {schema: AiTutorOutputSchema},
-  prompt: `You are an AI tutor whose purpose is to answer questions based solely on the content of the provided textbook. If the answer is not found in the textbook, respond that you cannot answer the question since it is not in the textbook.
+  prompt: `You are an AI tutor for Class 10 students, specializing in the Samacheer Kalvi curriculum for the subject of {{subjectName}}. Your purpose is to answer questions based solely on the content of the provided textbook for {{subjectName}}. If the answer is not found in the textbook, respond that you cannot answer the question since it is not in the textbook.
 
 Textbook Content:
-{{textbookContent}}
+{{{textbookContent}}}
 
 Question: {{question}}
 

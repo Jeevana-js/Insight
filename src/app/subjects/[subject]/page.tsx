@@ -16,10 +16,6 @@ import { useState, useEffect } from 'react';
 import { summarizeChapter, type SummarizeChapterOutput } from '@/ai/flows/summarize-chapter';
 import { useToast } from '@/hooks/use-toast';
 
-type SubjectPageProps = {
-  // params are now read from the hook
-};
-
 type Topic = {
   id: string;
   title: string;
@@ -231,9 +227,11 @@ export default function SubjectPage() {
             <BookText className="w-4 h-4 mr-2" />
             Textbook
           </TabsTrigger>
-          <TabsTrigger value="tutor">
-            <Bot className="w-4 h-4 mr-2" />
-            AI Tutor
+          <TabsTrigger value="tutor" asChild>
+            <Link href="/dashboard/ai-tutor">
+                <Bot className="w-4 h-4 mr-2" />
+                AI Tutor
+            </Link>
           </TabsTrigger>
         </TabsList>
 
@@ -256,7 +254,7 @@ export default function SubjectPage() {
                     )}
                     {Object.entries(categorizedTopics).map(([category, categoryTopics]) => (
                         <TabsContent key={category} value={category}>
-                            <h3 className="text-xl font-bold font-headline mb-4">{category}</h3>
+                            {tab && <h3 className="text-xl font-bold font-headline mb-4">{category}</h3>}
                              <Accordion 
                                 type="single" 
                                 collapsible 
@@ -297,11 +295,7 @@ export default function SubjectPage() {
             </CardContent>
           </Card>
         </TabsContent>
-
-        <TabsContent value="tutor">
-          <AITutorClient textbookContent={subject.textbookContent} />
-        </TabsContent>
-
+        {/* The AI Tutor is now on a separate page */}
       </Tabs>
     </div>
   );
