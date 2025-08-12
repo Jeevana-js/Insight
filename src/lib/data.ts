@@ -44,73 +44,73 @@ export const subjects: Subject[] = [
     slug: 'science',
     icon: FlaskConical,
     textbookContent: `
-      Unit 1: Laws of Motion
+      Physics - Unit 1: Laws of Motion
       This unit covers the fundamental principles governing the motion of objects. It starts with the concepts of force and inertia, leading to Newton's three laws of motion. It also discusses momentum, impulse, and the law of conservation of linear momentum.
 
-      Unit 2: Optics
+      Physics - Unit 2: Optics
       This unit explores the behavior of light. It covers reflection and refraction, properties of spherical mirrors and lenses, and the lens maker's formula. It also explains the functioning of the human eye, discusses vision defects like myopia and hypermetropia, and their correction.
 
-      Unit 3: Thermal Physics
+      Physics - Unit 3: Thermal Physics
       This unit introduces the concepts of heat and temperature. It discusses the effects of heat, including thermal expansion in solids, liquids, and gases. It also covers calorimetry, specific heat capacity, and the gas laws (Boyle's Law, Charles' Law, Avogadro's Law) leading to the ideal gas equation.
 
-      Unit 4: Electricity
+      Physics - Unit 4: Electricity
       This unit deals with the fundamentals of electric circuits. It covers electric current, potential difference, Ohm's law, resistance, and resistivity. It also discusses the combination of resistors, Joule's law of heating, electric power, and domestic electric circuits.
 
-      Unit 5: Acoustics
+      Physics - Unit 5: Acoustics
       This unit is dedicated to the study of sound. It explains the nature of sound waves, their production, and propagation. It also covers the reflection of sound, echoes, reverberation, and the application of ultrasonic waves, including SONAR.
 
-      Unit 6: Nuclear Physics
+      Physics - Unit 6: Nuclear Physics
       This unit delves into the structure of the atomic nucleus. It covers radioactivity, alpha, beta, and gamma decay, and the concept of half-life. It also discusses nuclear fission and fusion, chain reactions, and the principles of nuclear reactors and atomic bombs.
 
-      Unit 7: Atoms and Molecules
+      Chemistry - Unit 7: Atoms and Molecules
       This unit introduces the basic building blocks of matter. It covers modern atomic theory, the concepts of atoms, molecules, and ions. It explains relative atomic mass, relative molecular mass, and the mole concept, along with Avogadro's number.
 
-      Unit 8: Periodic Classification of Elements
+      Chemistry - Unit 8: Periodic Classification of Elements
       This unit discusses the arrangement of elements in the periodic table. It covers the modern periodic law and the features of the modern periodic table, including periods and groups. It also explains periodic trends in properties like atomic radius, ionization energy, and electronegativity.
 
-      Unit 9: Solutions
+      Chemistry - Unit 9: Solutions
       This unit focuses on mixtures, particularly solutions. It defines solutions, solutes, and solvents, and discusses the types of solutions. It also covers solubility, factors affecting it, and the concentration of solutions in terms of mass percentage and volume percentage.
 
-      Unit 10: Types of Chemical Reactions
+      Chemistry - Unit 10: Types of Chemical Reactions
       This unit explores the different ways substances interact chemically. It covers combination, decomposition, single displacement, and double displacement reactions. It also discusses the factors influencing the rate of a chemical reaction, such as temperature, concentration, and catalysts.
 
-      Unit 11: Carbon and its Compounds
+      Chemistry - Unit 11: Carbon and its Compounds
       This unit is dedicated to the study of carbon, the basis of organic chemistry. It explains the unique properties of carbon, such as catenation and tetravalency. It covers the classification of organic compounds, homologous series, and the IUPAC nomenclature of simple hydrocarbons.
 
-      Unit 12: Plant Anatomy and Plant Physiology
+      Biology - Unit 12: Plant Anatomy and Plant Physiology
       This unit examines the internal structure and functions of plants. It covers plant tissues, the internal structure of roots, stems, and leaves. It also delves into plant physiology, including transpiration, photosynthesis, and the transport of water and food.
 
-      Unit 13: Structural Organisation of Animals
+      Biology - Unit 13: Structural Organisation of Animals
       This unit explores the levels of organization in animals, from cells to organ systems. It provides an overview of different animal tissues (epithelial, connective, muscular, and nervous) and their functions, laying the foundation for understanding animal physiology.
 
-      Unit 14: Transportation in Plants and Circulation in Animals
+      Biology - Unit 14: Transportation in Plants and Circulation in Animals
       This unit discusses the transport systems in living organisms. In plants, it covers the transport of water and minerals (xylem) and food (phloem). In animals, it focuses on the human circulatory system, including the structure and function of the heart, blood, and blood vessels.
 
-      Unit 15: Nervous System
+      Biology - Unit 15: Nervous System
       This unit explains the system of coordination and control in animals. It covers the structure and function of neurons, the central nervous system (brain and spinal cord), the peripheral nervous system, and the autonomic nervous system. It also discusses reflex actions.
 
-      Unit 16: Plant and Animal Hormones
+      Biology - Unit 16: Plant and Animal Hormones
       This unit deals with chemical coordination in plants and animals. It discusses plant hormones (auxins, gibberellins, cytokinins) and their roles in growth. It also covers the endocrine glands in humans and the functions of hormones like insulin, adrenaline, and thyroid hormones.
 
-      Unit 17: Reproduction in Plants and Animals
+      Biology - Unit 17: Reproduction in Plants and Animals
       This unit explores the process by which living organisms produce offspring. It covers asexual and sexual reproduction in plants, including pollination and fertilization. In animals, it focuses on the human reproductive system and the process of fertilization and development.
 
-      Unit 18: Heredity
+      Biology - Unit 18: Heredity
       This unit introduces the principles of genetics. It covers Mendel's laws of inheritance (law of dominance, segregation, and independent assortment). It also explains the concepts of chromosomes, DNA as the genetic material, and the basic structure of a gene.
 
-      Unit 19: Origin and Evolution of Life
+      Biology - Unit 19: Origin and Evolution of Life
       This unit explores the scientific theories about the beginning of life and its diversification. It discusses theories of evolution, including Lamarckism and Darwinism (natural selection). It also covers the evidence for evolution, such as fossils and homologous structures.
 
-      Unit 20: Breeding and Biotechnology
+      Biology - Unit 20: Breeding and Biotechnology
       This unit discusses modern techniques for improving plant and animal varieties. It covers plant breeding methods for developing high-yielding and disease-resistant crops. It also introduces biotechnology and its applications, including genetic engineering and DNA fingerprinting.
 
-      Unit 21: Health and Diseases
+      Biology - Unit 21: Health and Diseases
       This unit focuses on human health and the causes of diseases. It discusses communicable and non-communicable diseases, their modes of transmission, and preventive measures. It also covers the importance of a balanced diet and the impact of lifestyle on health.
 
-      Unit 22: Environmental Management
+      Biology - Unit 22: Environmental Management
       This unit deals with the conservation and sustainable use of natural resources. It covers the types of natural resources, the importance of their conservation, and methods like rainwater harvesting and watershed management. It also discusses different forms of energy.
 
-      Unit 23: Visual Communication
+      Biology - Unit 23: Visual Communication
       This unit introduces the basics of computer-aided design and communication. It covers the fundamentals of using software for creating and editing images and documents. It explains the role of visual elements in conveying information effectively.
     `,
   },

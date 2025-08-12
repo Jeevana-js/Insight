@@ -31,7 +31,7 @@ export default function SubjectPage({ params }: SubjectPageProps) {
     notFound();
   }
 
-  const isSocialScience = subject.slug === 'social-science';
+  const isCategorized = subject.slug === 'social-science' || subject.slug === 'science';
 
   const topics: Topic[] = subject.textbookContent
     .split('\n\n')
@@ -45,7 +45,7 @@ export default function SubjectPage({ params }: SubjectPageProps) {
       };
     }).filter(topic => topic.content);
 
-  const categorizedTopics: CategorizedTopics | null = isSocialScience ?
+  const categorizedTopics: CategorizedTopics | null = isCategorized ?
     topics.reduce((acc: CategorizedTopics, topic) => {
       const [category, ...titleParts] = topic.title.split(' - ');
       const cleanTitle = titleParts.join(' - ');
@@ -102,9 +102,9 @@ export default function SubjectPage({ params }: SubjectPageProps) {
               </Button>
             </CardHeader>
             <CardContent>
-              {isSocialScience && categorizedTopics ? (
-                 <Tabs defaultValue="History" className="w-full">
-                    <TabsList className="grid w-full grid-cols-4 max-w-2xl mx-auto mb-4">
+              {isCategorized && categorizedTopics ? (
+                 <Tabs defaultValue={Object.keys(categorizedTopics)[0]} className="w-full">
+                    <TabsList className={`grid w-full grid-cols-${Object.keys(categorizedTopics).length} max-w-2xl mx-auto mb-4`}>
                         {Object.keys(categorizedTopics).map(category => (
                             <TabsTrigger key={category} value={category}>
                                 {category}
