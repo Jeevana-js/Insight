@@ -13,14 +13,20 @@ export const subjects: Subject[] = [
     slug: 'mathematics',
     icon: Calculator,
     textbookContent: `
-      Chapter 1: Real Numbers
-      Euclid's division lemma states that for any two positive integers a and b, there exist unique integers q and r such that a = bq + r, 0 <= r < b. This is essentially the long division process. The Fundamental Theorem of Arithmetic states that every composite number can be expressed as a product of primes, and this factorization is unique, apart from the order in which the prime factors occur. We can use this to find the HCF and LCM of numbers. For any two positive integers a and b, HCF(a, b) * LCM(a, b) = a * b.
+      Chapter 1: Relations and Functions
+      An introduction to relations and functions, types of relations, types of functions, special functions, and composition of functions. The concept of a function as a special type of relation is a key topic. Real-valued functions and their properties are explored.
 
-      Chapter 2: Polynomials
-      A polynomial is an expression of the form p(x) = a_n * x^n + ... + a_1 * x + a_0, where a_i are real numbers and n is a non-negative integer. The degree of the polynomial is the highest power of x. A quadratic polynomial is of degree 2, and its graph is a parabola. The zeroes of a polynomial are the values of x for which p(x) = 0. For a quadratic polynomial ax^2 + bx + c, if alpha and beta are the zeroes, then sum of zeroes (alpha + beta) = -b/a and product of zeroes (alpha * beta) = c/a. The division algorithm for polynomials is similar to Euclid's division lemma.
+      Chapter 2: Numbers and Sequences
+      This chapter covers Euclid's Division Lemma, the Fundamental Theorem of Arithmetic, and modular arithmetic. It delves into sequences, arithmetic progression (AP), and geometric progression (GP), including their general forms, sums of terms, and applications.
 
-      Chapter 3: Pairs of Linear Equations in Two Variables
-      A pair of linear equations in two variables can be represented as a1x + b1y + c1 = 0 and a2x + b2y + c2 = 0. These can be solved graphically or algebraically. Graphically, the lines can intersect at a point (unique solution), be parallel (no solution), or be coincident (infinitely many solutions). The condition for these cases depends on the ratios of coefficients: a1/a2, b1/b2, and c1/c2. Algebraic methods include the substitution method, elimination method, and cross-multiplication method.
+      Chapter 3: Algebra
+      Focuses on solving systems of linear equations in three variables, finding the GCD and LCM of polynomials, and simplifying rational expressions. It also covers square roots of polynomials, quadratic equations, and the properties of quadratic graphs. The chapter concludes with an introduction to matrices, their types, and operations.
+
+      Chapter 4: Geometry
+      This section introduces concepts of similarity in triangles, Thales' theorem (Basic Proportionality Theorem) and its converse, and the angle bisector theorem. It also covers Pythagoras' theorem, circles, and tangents, exploring their properties and applications in solving geometric problems.
+
+      Chapter 5: Coordinate Geometry
+      This chapter is about the geometry of points and lines in a Cartesian plane. It covers finding the area of a triangle and quadrilateral, determining the slope of a line, and finding the equation of a straight line in various forms (slope-intercept, point-slope, two-point, and intercept form).
     `,
   },
   {
@@ -28,14 +34,20 @@ export const subjects: Subject[] = [
     slug: 'science',
     icon: FlaskConical,
     textbookContent: `
-      Chapter 1: Chemical Reactions and Equations
-      A chemical reaction is a process that leads to the chemical transformation of one set of chemical substances to another. Chemical equations are the symbolic representation of chemical reactions. A balanced chemical equation has an equal number of atoms of each element on both sides of the equation. Types of chemical reactions include: combination, decomposition, displacement, double displacement, and oxidation-reduction (redox) reactions. Corrosion and rancidity are examples of oxidation in daily life.
+      Chapter 1: Laws of Motion
+      This chapter deals with the fundamental concepts of motion, inertia, and force. It covers Newton's three laws of motion, the law of conservation of linear momentum, and their applications. It also introduces the concept of impulse and friction.
 
-      Chapter 2: Acids, Bases and Salts
-      Acids are sour, turn blue litmus red, and give H+ ions in aqueous solution. Bases are bitter, turn red litmus blue, and give OH- ions in aqueous solution. The strength of an acid or base depends on the concentration of H+ or OH- ions. The pH scale measures this strength, from 0 (very acidic) to 14 (very alkaline), with 7 being neutral. Salts are formed from the reaction of an acid and a base. Important chemicals from common salt include sodium hydroxide, bleaching powder, baking soda, and washing soda.
+      Chapter 2: Optics
+      This section explores the properties of light, including reflection and refraction. It covers spherical mirrors and lenses, the lens formula, power of a lens, and the human eye. The chapter discusses defects of vision like myopia and hypermetropia and how they are corrected. Dispersion of light and the scattering of light are also explained.
 
-      Chapter 6: Life Processes
-      Life processes are the basic functions performed by living organisms to maintain their life on this earth. These include nutrition, respiration, transport, and excretion. In autotrophic nutrition, organisms like plants produce their own food using photosynthesis. In heterotrophic nutrition, organisms obtain food from other organisms. Respiration is the process of acquiring oxygen and using it to break down food for energy. Transport involves the movement of substances via blood or lymph. Excretion is the removal of metabolic waste products.
+      Chapter 3: Thermal Physics
+      This chapter introduces the concepts of heat and temperature. It covers thermal expansion of solids, liquids, and gases, and defines specific heat capacity. The ideal gas laws, including Boyle's Law, Charles' Law, and Avogadro's Law, are explained, leading to the ideal gas equation.
+
+      Chapter 4: Electricity
+      This section deals with electric current, potential difference, and Ohm's law. It discusses resistance, resistivity, and the combination of resistors in series and parallel. The chapter also covers the heating effect of electric current (Joule's law), electric power, and domestic electric circuits.
+
+      Chapter 5: Acoustics
+      This chapter is about the science of sound. It covers the production and propagation of sound waves, reflection of sound, and the concepts of echo and reverberation. It also discusses the audible range, ultrasonic sounds, and their applications, including the SONAR system.
     `,
   },
   {
@@ -43,14 +55,17 @@ export const subjects: Subject[] = [
     slug: 'social-science',
     icon: Globe,
     textbookContent: `
-      Chapter 1: The Rise of Nationalism in Europe
-      This chapter traces the development of nationalism in Europe from the French Revolution to the unification of Germany and Italy. It covers key concepts like the nation-state and the role of culture and language in creating a national identity. Key figures like Napoleon, Mazzini, and Bismarck are discussed.
+      History - Chapter 1: Outbreak of World War I and Its Aftermath
+      This chapter analyzes the causes of the First World War, including the rise of aggressive nationalism, imperialism, and the system of alliances. It covers the course of the war, the Russian Revolution, the entry of the USA, and the Treaty of Versailles. The chapter concludes with the formation and impact of the League of Nations.
 
-      Chapter 2: Nationalism in India
-      This chapter focuses on the growth of nationalism in India during the colonial period. It covers the First World War's impact, the ideas of satyagraha, the non-cooperation and civil disobedience movements led by Mahatma Gandhi, and the role of different social groups in the freedom struggle.
+      Geography - Chapter 1: India - Location, Relief and Drainage
+      This section provides a comprehensive overview of India's geographical features. It details India's location on the globe, its major physical divisions (the Himalayas, the Great Northern Plains, the Peninsular Plateau, the Coastal Plains, and the Islands), and the main river systems (the Himalayan rivers and the Peninsular rivers).
 
-      Chapter 3: Water Resources
-      This chapter discusses the importance of water, its sources, and the problem of water scarcity. It examines various methods of water conservation and management, including rainwater harvesting and the construction of dams and multipurpose river valley projects, and the social and environmental issues associated with them.
+      Civics - Chapter 1: Indian Constitution
+      This chapter focuses on the making of the Indian Constitution and its salient features. It explains the preamble and key principles like sovereignty, socialism, secularism, and democracy. It also details the fundamental rights and duties of Indian citizens and the Directive Principles of State Policy.
+
+      Economics - Chapter 1: Gross Domestic Product (GDP) and its Growth
+      This chapter introduces the concept of Gross Domestic Product (GDP) as a measure of a country's economic output. It explains the different methods of calculating GDP (production, income, and expenditure methods) and discusses the composition and growth of different sectors of the Indian economy (agriculture, industry, and service sectors).
     `,
   },
   {
@@ -58,14 +73,14 @@ export const subjects: Subject[] = [
     slug: 'english',
     icon: BookOpenText,
     textbookContent: `
-      Prose - A Letter to God
-      A story about Lencho, a farmer with immense faith in God. After a hailstorm destroys his crops, he writes a letter to God asking for 100 pesos. The postmaster, impressed by his faith, collects money from his employees and sends it to Lencho. Lencho gets angry when he receives only 70 pesos and writes another letter accusing the post office employees of being "a bunch of crooks".
+      Prose - His First Flight by Liam O’Flaherty
+      The story is about a young seagull who is afraid to fly. His parents, brothers, and sister try to encourage him, but he lacks the courage. Finally, maddened by hunger, he dives for a piece of fish, and in the process, overcomes his fear and makes his first flight. The story beautifully illustrates the theme of overcoming fear through necessity and self-belief.
 
-      Poetry - Dust of Snow by Robert Frost
-      A short poem with a deep meaning. The poet is in a sorrowful mood when a crow shakes off snow from a hemlock tree onto him. This simple act changes his mood and saves his day from being wasted. It shows how small, seemingly insignificant events can have a large impact on our state of mind.
+      Poem - Life by Henry Van Dyke
+      In this inspirational poem, the poet shares his philosophy of life. He wants to live a joyful and courageous life without hesitation or mourning for the past. He believes in facing the future with a happy heart, traveling on his chosen path, and seeking new experiences and friendships. The poem conveys a message of optimism and active engagement with life.
 
-      Poetry - Fire and Ice by Robert Frost
-      Another short poem by Robert Frost that contemplates the end of the world. The poet considers two possibilities: destruction by 'fire' (representing desire, passion, greed) or by 'ice' (representing hatred, coldness, indifference). The poem suggests that both human emotions, when in excess, are powerful enough to bring about the world's end.
+      Supplementary - The Tempest (Extracts from Tales from Shakespeare by Charles and Mary Lamb)
+      This story is a simplified version of Shakespeare's play. It tells the story of Prospero, the rightful Duke of Milan, who is stranded on an island with his daughter Miranda. Using his magical powers, Prospero creates a storm (the tempest) to bring his usurping brother Antonio and his allies to the island. The story revolves around themes of revenge, forgiveness, and reconciliation as Prospero orchestrates events to restore his dukedom and secure a happy future for his daughter.
     `,
   },
 ];
