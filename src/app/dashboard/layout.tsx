@@ -1,12 +1,16 @@
 
 'use client';
-import { Sidebar, SidebarProvider, SidebarTrigger, SidebarContent, SidebarHeader, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarInset, useSidebar } from '@/components/ui/sidebar';
+import { Sidebar, SidebarProvider, SidebarContent, SidebarHeader, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarInset } from '@/components/ui/sidebar';
 import Link from 'next/link';
-import { ArrowLeft, Book, Bot, FileQuestion, Home, ListTodo } from 'lucide-react';
+import { ArrowLeft, Book, Bot, FileQuestion, Home, ListTodo, User, Settings, LogOut, ChevronDown, Trophy, Target, Clock, Star, Calendar } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
-
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Progress } from '@/components/ui/progress';
+import { Badge } from '@/components/ui/badge';
+import { Separator } from '@/components/ui/separator';
 
 const navItems = [
     { name: 'Subjects', href: '/dashboard', icon: Home },
@@ -15,6 +19,108 @@ const navItems = [
     { name: 'Textbooks', href: '/dashboard/textbooks', icon: Book },
     { name: 'Homework', href: '/dashboard/homework', icon: ListTodo },
 ];
+
+const UserProfileCard = () => (
+    <div className="p-4 bg-card text-card-foreground rounded-lg w-80">
+        <div className="flex items-center gap-4">
+            <Avatar className="h-12 w-12">
+                <AvatarImage src="https://placehold.co/100x100.png" />
+                <AvatarFallback>DS</AvatarFallback>
+            </Avatar>
+            <div>
+                <p className="font-bold text-lg">Demo Student</p>
+                <p className="text-sm text-muted-foreground">student@demo.com</p>
+            </div>
+        </div>
+        <Separator className="my-4" />
+        <div className="grid grid-cols-2 gap-4 text-sm mb-4">
+            <div className="flex items-center gap-2">
+                <Book className="w-4 h-4 text-muted-foreground" />
+                <span>Class 10</span>
+            </div>
+             <div className="flex items-center gap-2">
+                <Calendar className="w-4 h-4 text-muted-foreground" />
+                <span>12 day streak</span>
+            </div>
+        </div>
+        <div>
+            <div className="flex justify-between items-center mb-1">
+                <p className="text-sm font-medium">Overall Progress</p>
+                <p className="text-sm font-bold">77%</p>
+            </div>
+            <Progress value={77} />
+        </div>
+        <Separator className="my-4" />
+        <div className="grid grid-cols-3 gap-2 text-center mb-4">
+            <div>
+                <div className="p-2 bg-yellow-400/10 rounded-md inline-block mb-1">
+                    <Trophy className="w-6 h-6 text-yellow-500" />
+                </div>
+                <p className="font-bold">3</p>
+                <p className="text-xs text-muted-foreground">Achievements</p>
+            </div>
+             <div>
+                <div className="p-2 bg-green-400/10 rounded-md inline-block mb-1">
+                    <Target className="w-6 h-6 text-green-500" />
+                </div>
+                <p className="font-bold">35</p>
+                <p className="text-xs text-muted-foreground">Quizzes Done</p>
+            </div>
+            <div>
+                <div className="p-2 bg-blue-400/10 rounded-md inline-block mb-1">
+                    <Clock className="w-6 h-6 text-blue-500" />
+                </div>
+                <p className="font-bold">24h</p>
+                <p className="text-xs text-muted-foreground">Study Time</p>
+            </div>
+        </div>
+        <Separator className="my-4" />
+        <div>
+            <p className="font-semibold mb-2">Subject Progress</p>
+            <div className="space-y-3">
+                <div className="flex items-center gap-2">
+                    <span className="w-20 text-sm">Tamil</span>
+                    <Progress value={90} className="flex-1" />
+                    <span className="text-sm font-bold">90%</span>
+                </div>
+                <div className="flex items-center gap-2">
+                    <span className="w-20 text-sm">English</span>
+                    <Progress value={68} className="flex-1" />
+                    <span className="text-sm font-bold">68%</span>
+                </div>
+                <div className="flex items-center gap-2">
+                    <span className="w-20 text-sm">Mathematics</span>
+                    <Progress value={75} className="flex-1" />
+                    <span className="text-sm font-bold">75%</span>
+                </div>
+            </div>
+        </div>
+        <Separator className="my-4" />
+        <div>
+            <p className="font-semibold mb-2">Recent Achievements</p>
+            <div className="space-y-2 text-sm">
+                <div className="flex items-center gap-2">
+                    <Star className="w-4 h-4 text-yellow-500" />
+                    <span>First Quiz</span>
+                </div>
+                <div className="flex items-center gap-2">
+                    <Star className="w-4 h-4 text-yellow-500" />
+                    <span>Study Streak</span>
+                </div>
+            </div>
+        </div>
+
+        <Separator className="my-4" />
+        <div className="flex gap-2">
+            <Button variant="outline" className="w-full">
+                <Settings className="mr-2" /> Settings
+            </Button>
+            <Button variant="destructive" className="w-full" asChild>
+                <Link href="/login"><LogOut className="mr-2" /> Logout</Link>
+            </Button>
+        </div>
+    </div>
+);
 
 
 export default function DashboardLayout({
@@ -50,6 +156,29 @@ export default function DashboardLayout({
             </SidebarContent>
         </Sidebar>
         <SidebarInset>
+            <header className="flex items-center justify-between p-4 border-b">
+                <div>
+                     {/* Placeholder for breadcrumbs or page title if needed */}
+                </div>
+                <div className="flex items-center gap-4">
+                    <Badge variant="outline">2024-25 Syllabus</Badge>
+                    <Popover>
+                        <PopoverTrigger asChild>
+                            <Button variant="ghost" className="flex items-center gap-2">
+                                <Avatar className="h-8 w-8">
+                                    <AvatarImage src="https://placehold.co/100x100.png" />
+                                    <AvatarFallback>DS</AvatarFallback>
+                                </Avatar>
+                                <span className="font-medium">Demo Student</span>
+                                <ChevronDown className="h-4 w-4 text-muted-foreground" />
+                            </Button>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-auto p-0" align="end">
+                           <UserProfileCard />
+                        </PopoverContent>
+                    </Popover>
+                </div>
+            </header>
             <div className="p-4 sm:p-6 md:p-8">
                  {children}
             </div>
