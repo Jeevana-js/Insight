@@ -58,14 +58,29 @@ export const subjects: Subject[] = [
       History - Chapter 1: Outbreak of World War I and Its Aftermath
       This chapter analyzes the causes of the First World War, including the rise of aggressive nationalism, imperialism, and the system of alliances. It covers the course of the war, the Russian Revolution, the entry of the USA, and the Treaty of Versailles. The chapter concludes with the formation and impact of the League of Nations.
 
+      History - Chapter 2: The World between two World Wars
+      This chapter explores the major global developments between 1919 and 1939. Key topics include the Great Depression and its impact, the rise of fascism in Italy under Mussolini, Nazism in Germany under Hitler, and the anti-colonial movements that began to gain momentum across Asia and Africa during this period.
+
+      History - Chapter 3: World War II
+      This chapter details the causes, course, and consequences of the Second World War. It examines the aggressive policies of the Axis powers, the concept of appeasement, and key events like the invasion of Poland, the Battle of Britain, and the attack on Pearl Harbor. The chapter concludes with the defeat of the Axis powers and the devastating effects of the war, including the Holocaust.
+
       Geography - Chapter 1: India - Location, Relief and Drainage
       This section provides a comprehensive overview of India's geographical features. It details India's location on the globe, its major physical divisions (the Himalayas, the Great Northern Plains, the Peninsular Plateau, the Coastal Plains, and the Islands), and the main river systems (the Himalayan rivers and the Peninsular rivers).
+
+      Geography - Chapter 2: Climate and Natural Vegetation of India
+      This chapter focuses on the factors influencing India's climate, including the monsoon seasons (South-West and North-East). It also describes the different types of natural vegetation found across the country, from tropical evergreen forests to mangrove forests, and their distribution.
 
       Civics - Chapter 1: Indian Constitution
       This chapter focuses on the making of the Indian Constitution and its salient features. It explains the preamble and key principles like sovereignty, socialism, secularism, and democracy. It also details the fundamental rights and duties of Indian citizens and the Directive Principles of State Policy.
 
+      Civics - Chapter 2: Central Government
+      This chapter explains the structure and functions of the Union Executive, which includes the President, Vice-President, and the Council of Ministers headed by the Prime Minister. It also covers the Union Legislature (Parliament), detailing the composition and powers of the Lok Sabha and Rajya Sabha.
+
       Economics - Chapter 1: Gross Domestic Product (GDP) and its Growth
-      This chapter introduces the concept of Gross Domestic Product (GDP) as a measure of a country's economic output. It explains the different methods of calculating GDP (production, income, and expenditure methods) and discusses the composition and growth of different sectors of the Indian economy (agriculture, industry, and service sectors).
+      This chapter introduces the concept of Gross Domestic Product (GDP) as a measure of a country's economic output. It explains the different methods of calculating GDP and discusses the composition and growth of different sectors of the Indian economy.
+
+      Economics - Chapter 2: Globalization and Trade
+      This chapter explores the concept of globalization, its history, and its impact on the Indian economy. It discusses the role of Multinational Corporations (MNCs) and the importance of international trade, highlighting the functions of organizations like the World Trade Organization (WTO).
     `,
   },
   {
