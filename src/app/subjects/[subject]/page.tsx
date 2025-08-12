@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { subjects } from '@/lib/data';
@@ -12,6 +13,7 @@ type SubjectPageProps = {
   params: {
     subject: string;
   };
+  searchParams: { [key: string]: string | string[] | undefined }
 };
 
 type Topic = {
@@ -23,7 +25,7 @@ type CategorizedTopics = {
   [key: string]: Topic[];
 };
 
-export default function SubjectPage({ params }: SubjectPageProps) {
+export default function SubjectPage({ params, searchParams }: SubjectPageProps) {
   const subject = subjects.find((s) => s.slug === params.subject);
 
   if (!subject) {
@@ -56,6 +58,17 @@ export default function SubjectPage({ params }: SubjectPageProps) {
     }, {})
     : null;
 
+  const tab = searchParams?.tab as string | undefined;
+
+  const getCategorySlug = (category: string) => {
+    return category.toLowerCase().replace(/\s+/g, '-');
+  }
+
+  const defaultTabValue = categorizedTopics 
+    ? tab && Object.keys(categorizedTopics).map(getCategorySlug).includes(tab)
+      ? Object.keys(categorizedTopics).find(c => getCategorySlug(c) === tab)
+      : Object.keys(categorizedTopics)[0]
+    : undefined;
 
   return (
     <div className="min-h-screen p-4 sm:p-6 md:p-8">
@@ -94,7 +107,7 @@ export default function SubjectPage({ params }: SubjectPageProps) {
             </CardHeader>
             <CardContent>
               {isCategorized && categorizedTopics ? (
-                 <Tabs defaultValue={Object.keys(categorizedTopics)[0]} className="w-full">
+                 <Tabs defaultValue={defaultTabValue} className="w-full">
                     <TabsList className={`grid w-full grid-cols-${Object.keys(categorizedTopics).length} max-w-2xl mx-auto mb-4`}>
                         {Object.keys(categorizedTopics).map(category => (
                             <TabsTrigger key={category} value={category}>

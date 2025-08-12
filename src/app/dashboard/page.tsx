@@ -106,6 +106,7 @@ export default function DashboardPage() {
                 <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
                   {Object.entries(categorizedTopics).map(([category, topics]) => {
                      const CategoryIcon = categoryIcons[category] || Book;
+                     const categorySlug = category.toLowerCase().replace(/\s+/g, '-');
                      return (
                       <Card key={category} className="bg-card-foreground/5 p-4">
                           <CardHeader className="p-2 flex-row items-center gap-3">
@@ -128,12 +129,12 @@ export default function DashboardPage() {
                           </CardContent>
                           <div className="p-2 flex gap-2 mt-4">
                               <Button asChild className="w-full">
-                                <Link href={`/subjects/social-science`}>
+                                <Link href={`/subjects/social-science?tab=${categorySlug}`}>
                                   <Play className="mr-2"/> Start
                                 </Link>
                               </Button>
                               <Button asChild variant="outline" size="icon">
-                                <Link href={`/subjects/social-science`}>
+                                <Link href={`/subjects/social-science?tab=${categorySlug}`}>
                                   <Eye/>
                                 </Link>
                               </Button>
