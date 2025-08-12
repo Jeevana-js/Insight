@@ -1,3 +1,4 @@
+
 import { Calculator, FlaskConical, Globe, BookOpenText, type LucideIcon } from 'lucide-react';
 
 export interface Subject {
@@ -34,20 +35,74 @@ export const subjects: Subject[] = [
     slug: 'science',
     icon: FlaskConical,
     textbookContent: `
-      Chapter 1: Laws of Motion
-      This chapter deals with the fundamental concepts of motion, inertia, and force. It covers Newton's three laws of motion, the law of conservation of linear momentum, and their applications. It also introduces the concept of impulse and friction.
+      Unit 1: Laws of Motion
+      This unit covers the fundamental principles governing the motion of objects. It starts with the concepts of force and inertia, leading to Newton's three laws of motion. It also discusses momentum, impulse, and the law of conservation of linear momentum.
 
-      Chapter 2: Optics
-      This section explores the properties of light, including reflection and refraction. It covers spherical mirrors and lenses, the lens formula, power of a lens, and the human eye. The chapter discusses defects of vision like myopia and hypermetropia and how they are corrected. Dispersion of light and the scattering of light are also explained.
+      Unit 2: Optics
+      This unit explores the behavior of light. It covers reflection and refraction, properties of spherical mirrors and lenses, and the lens maker's formula. It also explains the functioning of the human eye, discusses vision defects like myopia and hypermetropia, and their correction.
 
-      Chapter 3: Thermal Physics
-      This chapter introduces the concepts of heat and temperature. It covers thermal expansion of solids, liquids, and gases, and defines specific heat capacity. The ideal gas laws, including Boyle's Law, Charles' Law, and Avogadro's Law, are explained, leading to the ideal gas equation.
+      Unit 3: Thermal Physics
+      This unit introduces the concepts of heat and temperature. It discusses the effects of heat, including thermal expansion in solids, liquids, and gases. It also covers calorimetry, specific heat capacity, and the gas laws (Boyle's Law, Charles' Law, Avogadro's Law) leading to the ideal gas equation.
 
-      Chapter 4: Electricity
-      This section deals with electric current, potential difference, and Ohm's law. It discusses resistance, resistivity, and the combination of resistors in series and parallel. The chapter also covers the heating effect of electric current (Joule's law), electric power, and domestic electric circuits.
+      Unit 4: Electricity
+      This unit deals with the fundamentals of electric circuits. It covers electric current, potential difference, Ohm's law, resistance, and resistivity. It also discusses the combination of resistors, Joule's law of heating, electric power, and domestic electric circuits.
 
-      Chapter 5: Acoustics
-      This chapter is about the science of sound. It covers the production and propagation of sound waves, reflection of sound, and the concepts of echo and reverberation. It also discusses the audible range, ultrasonic sounds, and their applications, including the SONAR system.
+      Unit 5: Acoustics
+      This unit is dedicated to the study of sound. It explains the nature of sound waves, their production, and propagation. It also covers the reflection of sound, echoes, reverberation, and the application of ultrasonic waves, including SONAR.
+
+      Unit 6: Nuclear Physics
+      This unit delves into the structure of the atomic nucleus. It covers radioactivity, alpha, beta, and gamma decay, and the concept of half-life. It also discusses nuclear fission and fusion, chain reactions, and the principles of nuclear reactors and atomic bombs.
+
+      Unit 7: Atoms and Molecules
+      This unit introduces the basic building blocks of matter. It covers modern atomic theory, the concepts of atoms, molecules, and ions. It explains relative atomic mass, relative molecular mass, and the mole concept, along with Avogadro's number.
+
+      Unit 8: Periodic Classification of Elements
+      This unit discusses the arrangement of elements in the periodic table. It covers the modern periodic law and the features of the modern periodic table, including periods and groups. It also explains periodic trends in properties like atomic radius, ionization energy, and electronegativity.
+
+      Unit 9: Solutions
+      This unit focuses on mixtures, particularly solutions. It defines solutions, solutes, and solvents, and discusses the types of solutions. It also covers solubility, factors affecting it, and the concentration of solutions in terms of mass percentage and volume percentage.
+
+      Unit 10: Types of Chemical Reactions
+      This unit explores the different ways substances interact chemically. It covers combination, decomposition, single displacement, and double displacement reactions. It also discusses the factors influencing the rate of a chemical reaction, such as temperature, concentration, and catalysts.
+
+      Unit 11: Carbon and its Compounds
+      This unit is dedicated to the study of carbon, the basis of organic chemistry. It explains the unique properties of carbon, such as catenation and tetravalency. It covers the classification of organic compounds, homologous series, and the IUPAC nomenclature of simple hydrocarbons.
+
+      Unit 12: Plant Anatomy and Plant Physiology
+      This unit examines the internal structure and functions of plants. It covers plant tissues, the internal structure of roots, stems, and leaves. It also delves into plant physiology, including transpiration, photosynthesis, and the transport of water and food.
+
+      Unit 13: Structural Organisation of Animals
+      This unit explores the levels of organization in animals, from cells to organ systems. It provides an overview of different animal tissues (epithelial, connective, muscular, and nervous) and their functions, laying the foundation for understanding animal physiology.
+
+      Unit 14: Transportation in Plants and Circulation in Animals
+      This unit discusses the transport systems in living organisms. In plants, it covers the transport of water and minerals (xylem) and food (phloem). In animals, it focuses on the human circulatory system, including the structure and function of the heart, blood, and blood vessels.
+
+      Unit 15: Nervous System
+      This unit explains the system of coordination and control in animals. It covers the structure and function of neurons, the central nervous system (brain and spinal cord), the peripheral nervous system, and the autonomic nervous system. It also discusses reflex actions.
+
+      Unit 16: Plant and Animal Hormones
+      This unit deals with chemical coordination in plants and animals. It discusses plant hormones (auxins, gibberellins, cytokinins) and their roles in growth. It also covers the endocrine glands in humans and the functions of hormones like insulin, adrenaline, and thyroid hormones.
+
+      Unit 17: Reproduction in Plants and Animals
+      This unit explores the process by which living organisms produce offspring. It covers asexual and sexual reproduction in plants, including pollination and fertilization. In animals, it focuses on the human reproductive system and the process of fertilization and development.
+
+      Unit 18: Heredity
+      This unit introduces the principles of genetics. It covers Mendel's laws of inheritance (law of dominance, segregation, and independent assortment). It also explains the concepts of chromosomes, DNA as the genetic material, and the basic structure of a gene.
+
+      Unit 19: Origin and Evolution of Life
+      This unit explores the scientific theories about the beginning of life and its diversification. It discusses theories of evolution, including Lamarckism and Darwinism (natural selection). It also covers the evidence for evolution, such as fossils and homologous structures.
+
+      Unit 20: Breeding and Biotechnology
+      This unit discusses modern techniques for improving plant and animal varieties. It covers plant breeding methods for developing high-yielding and disease-resistant crops. It also introduces biotechnology and its applications, including genetic engineering and DNA fingerprinting.
+
+      Unit 21: Health and Diseases
+      This unit focuses on human health and the causes of diseases. It discusses communicable and non-communicable diseases, their modes of transmission, and preventive measures. It also covers the importance of a balanced diet and the impact of lifestyle on health.
+
+      Unit 22: Environmental Management
+      This unit deals with the conservation and sustainable use of natural resources. It covers the types of natural resources, the importance of their conservation, and methods like rainwater harvesting and watershed management. It also discusses different forms of energy.
+
+      Unit 23: Visual Communication
+      This unit introduces the basics of computer-aided design and communication. It covers the fundamentals of using software for creating and editing images and documents. It explains the role of visual elements in conveying information effectively.
     `,
   },
   {
@@ -64,11 +119,26 @@ export const subjects: Subject[] = [
       History - Chapter 3: World War II
       This chapter details the causes, course, and consequences of the Second World War. It examines the aggressive policies of the Axis powers, the concept of appeasement, and key events like the invasion of Poland, the Battle of Britain, and the attack on Pearl Harbor. The chapter concludes with the defeat of the Axis powers and the devastating effects of the war, including the Holocaust.
 
+      History - Chapter 4: The World after World War II
+      This chapter deals with the post-war period, focusing on the Cold War between the USA and the USSR. It covers the formation of military alliances like NATO and the Warsaw Pact, the Non-Aligned Movement, and key events like the Korean and Vietnam Wars. It also discusses the disintegration of the Soviet Union.
+
+      History - Chapter 5: Social and Religious Reform Movements in the 19th Century
+      This chapter highlights the efforts of various reformers to address social evils and religious superstitions in 19th-century India. It covers the contributions of figures like Raja Ram Mohan Roy, Ishwar Chandra Vidyasagar, and Swami Dayanand Saraswati, and movements like the Brahmo Samaj and Arya Samaj.
+
       Geography - Chapter 1: India - Location, Relief and Drainage
       This section provides a comprehensive overview of India's geographical features. It details India's location on the globe, its major physical divisions (the Himalayas, the Great Northern Plains, the Peninsular Plateau, the Coastal Plains, and the Islands), and the main river systems (the Himalayan rivers and the Peninsular rivers).
 
       Geography - Chapter 2: Climate and Natural Vegetation of India
       This chapter focuses on the factors influencing India's climate, including the monsoon seasons (South-West and North-East). It also describes the different types of natural vegetation found across the country, from tropical evergreen forests to mangrove forests, and their distribution.
+
+      Geography - Chapter 3: India - Agriculture
+      This chapter examines the backbone of the Indian economy. It discusses the types of farming, major crops (food crops, cash crops), and agricultural seasons (Kharif, Rabi). It also covers key developments like the Green Revolution and the challenges faced by Indian agriculture.
+
+      Geography - Chapter 4: India - Resources and Industries
+      This chapter deals with India's rich mineral and energy resources, their distribution, and importance. It also provides an overview of major industries like iron and steel, cotton textiles, and software, discussing their location factors and contribution to the economy.
+
+      Geography - Chapter 5: India - Population, Transport, Communication & Trade
+      This chapter analyzes India's demographic profile, including population distribution, density, and growth. It also covers the major modes of transport (roadways, railways, waterways, airways) and communication, and discusses the composition and direction of India's foreign trade.
 
       Civics - Chapter 1: Indian Constitution
       This chapter focuses on the making of the Indian Constitution and its salient features. It explains the preamble and key principles like sovereignty, socialism, secularism, and democracy. It also details the fundamental rights and duties of Indian citizens and the Directive Principles of State Policy.
@@ -76,11 +146,29 @@ export const subjects: Subject[] = [
       Civics - Chapter 2: Central Government
       This chapter explains the structure and functions of the Union Executive, which includes the President, Vice-President, and the Council of Ministers headed by the Prime Minister. It also covers the Union Legislature (Parliament), detailing the composition and powers of the Lok Sabha and Rajya Sabha.
 
+      Civics - Chapter 3: State Government
+      This chapter describes the machinery of government at the state level. It details the roles and powers of the Governor, the Chief Minister, and the State Council of Ministers. It also explains the structure and functions of the State Legislature (Vidhan Sabha and Vidhan Parishad).
+
+      Civics - Chapter 4: India's Foreign Policy
+      This chapter provides an overview of the principles and objectives of India's foreign policy. It discusses concepts like Panchsheel, the Non-Aligned Movement (NAM), and India's relationship with its neighbors and major world powers.
+
+      Civics - Chapter 5: India's International Relations
+      This chapter delves deeper into India's engagement with the world. It covers India's role in international organizations like the UN and SAARC. It also discusses contemporary issues in international relations and India's stance on them.
+
       Economics - Chapter 1: Gross Domestic Product (GDP) and its Growth
       This chapter introduces the concept of Gross Domestic Product (GDP) as a measure of a country's economic output. It explains the different methods of calculating GDP and discusses the composition and growth of different sectors of the Indian economy.
 
       Economics - Chapter 2: Globalization and Trade
       This chapter explores the concept of globalization, its history, and its impact on the Indian economy. It discusses the role of Multinational Corporations (MNCs) and the importance of international trade, highlighting the functions of organizations like the World Trade Organization (WTO).
+
+      Economics - Chapter 3: Food Security and Nutrition
+      This chapter addresses the challenge of ensuring food for all. It explains the concept of food security, the role of the government in procuring and distributing food grains (Public Distribution System), and the importance of nutrition for public health.
+
+      Economics - Chapter 4: Government and Taxes
+      This chapter explains the role of the government in the economy and the importance of taxation. It discusses the different types of taxes (direct and indirect) and the reasons why governments levy them. It also touches upon the concept of the government budget.
+
+      Economics - Chapter 5: Industrial Clusters in Tamil Nadu
+      This chapter focuses on the industrial landscape of the state. It identifies major industrial clusters, such as the textile cluster in Tiruppur and the automotive cluster in Chennai, and analyzes the factors contributing to their growth and significance.
     `,
   },
   {
