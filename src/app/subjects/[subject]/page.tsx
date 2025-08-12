@@ -96,7 +96,9 @@ const ChapterContent = ({ topic }: { topic: Topic }) => {
             <div className="space-y-4">
               <div>
                 <h4 className="font-semibold text-foreground mb-2 flex items-center gap-2"><Sparkles className="text-primary"/> Summary</h4>
-                <p>{summary.data.summary}</p>
+                <ul className="list-disc pl-5 space-y-1">
+                  {summary.data.summary.map((point, i) => <li key={i}>{point}</li>)}
+                </ul>
               </div>
               
               {summary.showMore && (
