@@ -206,40 +206,68 @@ export const subjects: Subject[] = [
     slug: 'english',
     icon: BookOpenText,
     textbookContent: `
-      Unit 1: His First Flight
-      Prose: His First Flight by Liam O’Flaherty. This is a story about a young seagull's fear of flying and how he overcomes it.
-      Poem: Life by Henry Van Dyke. An optimistic poem about living life to the fullest.
-      Supplementary: The Tempest (an extract from Tales from Shakespeare by Charles and Mary Lamb). A simplified version of Shakespeare's famous play about magic, revenge, and forgiveness.
+      Prose - Unit 1: His First Flight
+      This is a story by Liam O’Flaherty about a young seagull's fear of flying and how he overcomes it.
 
-      Unit 2: The Night the Ghost Got In
-      Prose: The Night the Ghost Got In by James Thurber. A humorous story about a misunderstanding that causes chaos in a family.
-      Poem: A Poison Tree by William Blake. A poem that explores the destructive nature of suppressed anger.
-      Supplementary: Zigzag by Asha Nehemiah. A funny story about a multilingual talking bird that causes confusion in a household.
+      Prose - Unit 2: The Night the Ghost Got In
+      A humorous story by James Thurber about a misunderstanding that causes chaos in a family.
 
-      Unit 3: Empowered Women Navigating the World
-      Prose: Empowered Women Navigating the World. This lesson celebrates the achievements of women, focusing on an all-woman Indian Navy crew who circumnavigated the globe.
-      Poem: I am Every Woman by Rakhi Nariani Shirke. A poem that highlights the strength and resilience of women.
-      Supplementary: The Story of Mulan (a Chinese legend). The classic tale of a young woman who disguises herself as a man to take her father's place in the army.
+      Prose - Unit 3: Empowered Women Navigating the World
+      This lesson celebrates the achievements of women, focusing on an all-woman Indian Navy crew who circumnavigated the globe.
 
-      Unit 4: The Attic
-      Prose: The Attic by Satyajit Ray. A story about a man who revisits his ancestral home and is haunted by memories of his childhood.
-      Poem: The Ant and the Cricket (adapted from Aesop's fables). A fable in verse form that teaches the importance of hard work and planning.
-      Supplementary: The Aged Mother (a Japanese folktale). A story that emphasizes the wisdom and value of the elderly.
+      Prose - Unit 4: The Attic
+      A story by Satyajit Ray about a man who revisits his ancestral home and is haunted by memories of his childhood.
 
-      Unit 5: Tech Bloomers
-      Prose: Tech Bloomers. This lesson explores the impact of technology on our lives and discusses the pros and cons of our increasing reliance on it.
-      Poem: The Secret of the Machines by Rudyard Kipling. A poem where machines describe their power and their dependence on humans.
-      Supplementary: A Day in 2889 of an American Journalist by Jules Verne. A futuristic story that imagines life and technology in the 29th century.
+      Prose - Unit 5: Tech Bloomers
+      This lesson explores the impact of technology on our lives and discusses the pros and cons of our increasing reliance on it.
 
-      Unit 6: The Last Lesson
-      Prose: The Last Lesson by Alphonse Daudet. A poignant story set during the Franco-Prussian war, about a young boy's final French lesson before German becomes the official language.
-      Poem: No Men Are Foreign by James Kirkup. A poem that emphasizes the universal brotherhood of all people, regardless of their nationality.
-      Supplementary: The Little Hero of Holland (retold by Mary Mapes Dodge). The famous story of a boy who saves his town by plugging a hole in a dyke with his finger.
+      Prose - Unit 6: The Last Lesson
+      A poignant story by Alphonse Daudet set during the Franco-Prussian war, about a young boy's final French lesson before German becomes the official language.
 
-      Unit 7: The Dying Detective
-      Prose: The Dying Detective by Arthur Conan Doyle. A Sherlock Holmes story where the famous detective fakes a fatal illness to trap a murderer.
-      Poem: The House on Elm Street by Nadia Bush. A mysterious poem about a strange, abandoned house.
-      Supplementary: A Dilemma by Silas Weir Mitchell. A story about a man who inherits a vast fortune but must adhere to a strange and restrictive condition.
+      Prose - Unit 7: The Dying Detective
+      A Sherlock Holmes story by Arthur Conan Doyle where the famous detective fakes a fatal illness to trap a murderer.
+
+      Poem - Unit 1: Life
+      An optimistic poem by Henry Van Dyke about living life to the fullest.
+
+      Poem - Unit 2: A Poison Tree
+      A poem by William Blake that explores the destructive nature of suppressed anger.
+
+      Poem - Unit 3: I am Every Woman
+      A poem by Rakhi Nariani Shirke that highlights the strength and resilience of women.
+
+      Poem - Unit 4: The Ant and the Cricket
+      A fable in verse form, adapted from Aesop's fables, that teaches the importance of hard work and planning.
+
+      Poem - Unit 5: The Secret of the Machines
+      A poem by Rudyard Kipling where machines describe their power and their dependence on humans.
+
+      Poem - Unit 6: No Men Are Foreign
+      A poem by James Kirkup that emphasizes the universal brotherhood of all people, regardless of their nationality.
+
+      Poem - Unit 7: The House on Elm Street
+      A mysterious poem by Nadia Bush about a strange, abandoned house.
+
+      Supplementary - Unit 1: The Tempest
+      An extract from Tales from Shakespeare by Charles and Mary Lamb. A simplified version of Shakespeare's famous play about magic, revenge, and forgiveness.
+
+      Supplementary - Unit 2: Zigzag
+      A funny story by Asha Nehemiah about a multilingual talking bird that causes confusion in a household.
+
+      Supplementary - Unit 3: The Story of Mulan
+      The classic Chinese legend of a young woman who disguises herself as a man to take her father's place in the army.
+
+      Supplementary - Unit 4: The Aged Mother
+      A Japanese folktale that emphasizes the wisdom and value of the elderly.
+
+      Supplementary - Unit 5: A Day in 2889 of an American Journalist
+      A futuristic story by Jules Verne that imagines life and technology in the 29th century.
+
+      Supplementary - Unit 6: The Little Hero of Holland
+      The famous story, retold by Mary Mapes Dodge, of a boy who saves his town by plugging a hole in a dyke with his finger.
+
+      Supplementary - Unit 7: A Dilemma
+      A story by Silas Weir Mitchell about a man who inherits a vast fortune but must adhere to a strange and restrictive condition.
     `,
   },
 ];

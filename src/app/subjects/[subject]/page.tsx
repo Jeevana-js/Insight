@@ -31,7 +31,7 @@ export default function SubjectPage({ params }: SubjectPageProps) {
     notFound();
   }
 
-  const isCategorized = subject.slug === 'social-science' || subject.slug === 'science';
+  const isCategorized = subject.slug === 'social-science' || subject.slug === 'science' || subject.slug === 'english';
 
   const topics: Topic[] = subject.textbookContent
     .split('\n\n')
