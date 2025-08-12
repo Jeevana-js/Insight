@@ -28,6 +28,15 @@ export const subjects: Subject[] = [
 
       Chapter 5: Coordinate Geometry
       This chapter is about the geometry of points and lines in a Cartesian plane. It covers finding the area of a triangle and quadrilateral, determining the slope of a line, and finding the equation of a straight line in various forms (slope-intercept, point-slope, two-point, and intercept form).
+
+      Chapter 6: Trigonometry
+      This chapter introduces trigonometric identities and their applications. It covers heights and distances, using trigonometric ratios to solve problems involving angles of elevation and depression.
+
+      Chapter 7: Mensuration
+      This chapter deals with the measurement of geometric figures. It covers surface area and volume of solids like spheres, hemispheres, cylinders, and cones. It also includes problems involving the combination of these solids.
+
+      Chapter 8: Statistics and Probability
+      This chapter introduces measures of dispersion, such as range, standard deviation, and variance for ungrouped and grouped data. It also covers the concept of probability, including addition and multiplication theorems of probability.
     `,
   },
   {
