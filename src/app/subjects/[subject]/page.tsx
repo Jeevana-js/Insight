@@ -24,9 +24,11 @@ export default function SubjectPage({ params }: SubjectPageProps) {
   return (
     <div className="min-h-screen p-4 sm:p-6 md:p-8">
       <header className="mb-6 flex items-center gap-4">
-        <Link href="/" className="p-2 rounded-md hover:bg-secondary">
-          <ArrowLeft className="w-6 h-6" />
-        </Link>
+        <Button asChild variant="outline" size="icon">
+            <Link href="/dashboard">
+              <ArrowLeft className="w-4 h-4" />
+            </Link>
+        </Button>
         <div className="flex items-center gap-3">
           <div className="p-3 rounded-full bg-primary/20 text-primary">
             <subject.icon className="w-7 h-7" />
