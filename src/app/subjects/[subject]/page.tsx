@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import Link from 'next/link';
@@ -74,10 +75,22 @@ export default function SubjectPage({ params }: SubjectPageProps) {
 
   const defaultTabValue = categorizedTopics 
     ? tab && Object.keys(categorizedTopics).map(getCategorySlug).includes(tab)
-      ? Object.keys(categorizedTopics).find(c => getCategorySlug(c) === tab)
+      ? Object.keys(categorizedTopics).find(c => getCategorySlug(c) === tab) ?? Object.keys(categorizedTopics)[0]
       : Object.keys(categorizedTopics)[0]
     : undefined;
 
+  const getGridColsClass = (count: number) => {
+    switch (count) {
+      case 1: return 'grid-cols-1';
+      case 2: return 'grid-cols-2';
+      case 3: return 'grid-cols-3';
+      case 4: return 'grid-cols-4';
+      case 5: return 'grid-cols-5';
+      case 6: return 'grid-cols-6';
+      default: return 'grid-cols-1';
+    }
+  }
+  
   return (
     <div className="min-h-screen p-4 sm:p-6 md:p-8">
       <header className="mb-6 flex items-center gap-4">
@@ -116,8 +129,8 @@ export default function SubjectPage({ params }: SubjectPageProps) {
             <CardContent>
               {isCategorized && categorizedTopics ? (
                  <Tabs defaultValue={defaultTabValue} className="w-full">
-                    {Object.keys(categorizedTopics).length > 1 && !tab && (
-                      <TabsList className={`grid w-full grid-cols-${Object.keys(categorizedTopics).length} max-w-2xl mx-auto mb-4`}>
+                    {!tab && (
+                      <TabsList className={`grid w-full ${getGridColsClass(Object.keys(categorizedTopics).length)} max-w-2xl mx-auto mb-4`}>
                           {Object.keys(categorizedTopics).map(category => (
                               <TabsTrigger key={category} value={category}>
                                   {category}
