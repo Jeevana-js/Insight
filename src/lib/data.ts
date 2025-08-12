@@ -15,28 +15,28 @@ export const subjects: Subject[] = [
     icon: Calculator,
     textbookContent: `
       Chapter 1: Relations and Functions
-      An introduction to relations and functions, types of relations, types of functions, special functions, and composition of functions. The concept of a function as a special type of relation is a key topic. Real-valued functions and their properties are explored.
+      This chapter introduces the core concepts of relations and functions. It covers different types of relations, such as reflexive, symmetric, and transitive relations, leading to the definition of an equivalence relation. The chapter then explores various types of functions, including one-to-one, onto, and bijective functions. It also delves into the composition of functions and the concept of invertible functions, which are fundamental to higher mathematics.
 
       Chapter 2: Numbers and Sequences
-      This chapter covers Euclid's Division Lemma, the Fundamental Theorem of Arithmetic, and modular arithmetic. It delves into sequences, arithmetic progression (AP), and geometric progression (GP), including their general forms, sums of terms, and applications.
+      This chapter builds a strong foundation in number theory. It begins with Euclid's Division Lemma and its application in finding the Highest Common Factor (HCF) of integers. The Fundamental Theorem of Arithmetic is introduced to explain the unique factorization of numbers into primes. The chapter then transitions to sequences, with a detailed study of Arithmetic Progressions (AP) and Geometric Progressions (GP), including their general terms, sum of n terms, and practical applications.
 
       Chapter 3: Algebra
-      Focuses on solving systems of linear equations in three variables, finding the GCD and LCM of polynomials, and simplifying rational expressions. It also covers square roots of polynomials, quadratic equations, and the properties of quadratic graphs. The chapter concludes with an introduction to matrices, their types, and operations.
+      This comprehensive chapter on algebra covers a wide range of topics. It starts with methods for solving systems of linear equations in three variables. It then moves to polynomials, covering operations like finding the Greatest Common Divisor (GCD) and Least Common Multiple (LCM), and simplifying rational expressions. A significant portion is dedicated to quadratic equations, including finding their roots, understanding the nature of roots, and graphing quadratic functions. The chapter concludes with an introduction to matrices, their types, and basic operations like addition and multiplication.
 
       Chapter 4: Geometry
-      This section introduces concepts of similarity in triangles, Thales' theorem (Basic Proportionality Theorem) and its converse, and the angle bisector theorem. It also covers Pythagoras' theorem, circles, and tangents, exploring their properties and applications in solving geometric problems.
+      This chapter focuses on the principles of Euclidean geometry, particularly concerning triangles and circles. It begins with the concept of similar triangles and introduces key theorems like Thales' theorem (Basic Proportionality Theorem) and its converse, along with the Angle Bisector Theorem. The chapter provides a rigorous proof and applications of the Pythagorean theorem. It also explores the properties of circles and their tangents, including theorems related to tangent lengths and angles.
 
       Chapter 5: Coordinate Geometry
-      This chapter is about the geometry of points and lines in a Cartesian plane. It covers finding the area of a triangle and quadrilateral, determining the slope of a line, and finding the equation of a straight line in various forms (slope-intercept, point-slope, two-point, and intercept form).
+      This chapter connects algebra and geometry through the use of the Cartesian coordinate system. It provides formulas and methods for finding the area of triangles and quadrilaterals given their vertices. A major focus is on the study of straight lines, including calculating the slope of a line, and deriving the equation of a straight line in various forms such as slope-intercept, point-slope, two-point, and intercept form.
 
       Chapter 6: Trigonometry
-      This chapter introduces trigonometric identities and their applications. It covers heights and distances, using trigonometric ratios to solve problems involving angles of elevation and depression.
+      This chapter is dedicated to the study of trigonometric identities and their applications. It builds on previous knowledge of trigonometric ratios to establish fundamental identities like sin²θ + cos²θ = 1. The chapter then applies these concepts to solve problems involving heights and distances, where angles of elevation and depression are used to calculate the heights of objects and distances between them without direct measurement.
 
       Chapter 7: Mensuration
-      This chapter deals with the measurement of geometric figures. It covers surface area and volume of solids like spheres, hemispheres, cylinders, and cones. It also includes problems involving the combination of these solids.
+      This chapter deals with the measurement of surface area and volume of three-dimensional objects. It covers formulas for calculating the surface area and volume of common solids such as the cylinder, cone, sphere, and hemisphere. A key part of the chapter involves solving problems on combined solids, where students learn to calculate the capacity and surface area of objects formed by joining two or more of these basic shapes.
 
       Chapter 8: Statistics and Probability
-      This chapter introduces measures of dispersion, such as range, standard deviation, and variance for ungrouped and grouped data. It also covers the concept of probability, including addition and multiplication theorems of probability.
+      This chapter introduces students to the analysis and interpretation of data. In statistics, it covers measures of dispersion, including range, standard deviation, and variance, which are used to understand the spread of data. The second part of the chapter deals with probability, explaining basic concepts, terminologies, and the key theorems of addition and multiplication in probability, which are used to calculate the chances of occurrence of events.
     `,
   },
   {
@@ -206,14 +206,40 @@ export const subjects: Subject[] = [
     slug: 'english',
     icon: BookOpenText,
     textbookContent: `
-      Prose - His First Flight by Liam O’Flaherty
-      The story is about a young seagull who is afraid to fly. His parents, brothers, and sister try to encourage him, but he lacks the courage. Finally, maddened by hunger, he dives for a piece of fish, and in the process, overcomes his fear and makes his first flight. The story beautifully illustrates the theme of overcoming fear through necessity and self-belief.
+      Unit 1: His First Flight
+      Prose: His First Flight by Liam O’Flaherty. This is a story about a young seagull's fear of flying and how he overcomes it.
+      Poem: Life by Henry Van Dyke. An optimistic poem about living life to the fullest.
+      Supplementary: The Tempest (an extract from Tales from Shakespeare by Charles and Mary Lamb). A simplified version of Shakespeare's famous play about magic, revenge, and forgiveness.
 
-      Poem - Life by Henry Van Dyke
-      In this inspirational poem, the poet shares his philosophy of life. He wants to live a joyful and courageous life without hesitation or mourning for the past. He believes in facing the future with a happy heart, traveling on his chosen path, and seeking new experiences and friendships. The poem conveys a message of optimism and active engagement with life.
+      Unit 2: The Night the Ghost Got In
+      Prose: The Night the Ghost Got In by James Thurber. A humorous story about a misunderstanding that causes chaos in a family.
+      Poem: A Poison Tree by William Blake. A poem that explores the destructive nature of suppressed anger.
+      Supplementary: Zigzag by Asha Nehemiah. A funny story about a multilingual talking bird that causes confusion in a household.
 
-      Supplementary - The Tempest (Extracts from Tales from Shakespeare by Charles and Mary Lamb)
-      This story is a simplified version of Shakespeare's play. It tells the story of Prospero, the rightful Duke of Milan, who is stranded on an island with his daughter Miranda. Using his magical powers, Prospero creates a storm (the tempest) to bring his usurping brother Antonio and his allies to the island. The story revolves around themes of revenge, forgiveness, and reconciliation as Prospero orchestrates events to restore his dukedom and secure a happy future for his daughter.
+      Unit 3: Empowered Women Navigating the World
+      Prose: Empowered Women Navigating the World. This lesson celebrates the achievements of women, focusing on an all-woman Indian Navy crew who circumnavigated the globe.
+      Poem: I am Every Woman by Rakhi Nariani Shirke. A poem that highlights the strength and resilience of women.
+      Supplementary: The Story of Mulan (a Chinese legend). The classic tale of a young woman who disguises herself as a man to take her father's place in the army.
+
+      Unit 4: The Attic
+      Prose: The Attic by Satyajit Ray. A story about a man who revisits his ancestral home and is haunted by memories of his childhood.
+      Poem: The Ant and the Cricket (adapted from Aesop's fables). A fable in verse form that teaches the importance of hard work and planning.
+      Supplementary: The Aged Mother (a Japanese folktale). A story that emphasizes the wisdom and value of the elderly.
+
+      Unit 5: Tech Bloomers
+      Prose: Tech Bloomers. This lesson explores the impact of technology on our lives and discusses the pros and cons of our increasing reliance on it.
+      Poem: The Secret of the Machines by Rudyard Kipling. A poem where machines describe their power and their dependence on humans.
+      Supplementary: A Day in 2889 of an American Journalist by Jules Verne. A futuristic story that imagines life and technology in the 29th century.
+
+      Unit 6: The Last Lesson
+      Prose: The Last Lesson by Alphonse Daudet. A poignant story set during the Franco-Prussian war, about a young boy's final French lesson before German becomes the official language.
+      Poem: No Men Are Foreign by James Kirkup. A poem that emphasizes the universal brotherhood of all people, regardless of their nationality.
+      Supplementary: The Little Hero of Holland (retold by Mary Mapes Dodge). The famous story of a boy who saves his town by plugging a hole in a dyke with his finger.
+
+      Unit 7: The Dying Detective
+      Prose: The Dying Detective by Arthur Conan Doyle. A Sherlock Holmes story where the famous detective fakes a fatal illness to trap a murderer.
+      Poem: The House on Elm Street by Nadia Bush. A mysterious poem about a strange, abandoned house.
+      Supplementary: A Dilemma by Silas Weir Mitchell. A story about a man who inherits a vast fortune but must adhere to a strange and restrictive condition.
     `,
   },
 ];
