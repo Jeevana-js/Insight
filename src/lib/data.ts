@@ -125,6 +125,21 @@ export const subjects: Subject[] = [
       History - Chapter 5: Social and Religious Reform Movements in the 19th Century
       This chapter highlights the efforts of various reformers to address social evils and religious superstitions in 19th-century India. It covers the contributions of figures like Raja Ram Mohan Roy, Ishwar Chandra Vidyasagar, and Swami Dayanand Saraswati, and movements like the Brahmo Samaj and Arya Samaj.
 
+      History - Chapter 6: Early Revolts against British Rule in Tamil Nadu
+      This chapter focuses on the early resistance to British colonialism in the region of Tamil Nadu. It covers the Palaiyakkarar (Poligar) Wars, highlighting the roles of figures like Puli Thevar, Veerapandiya Kattabomman, and the Marudhu brothers. It also discusses the Vellore Mutiny of 1806 as a significant early uprising against the British.
+
+      History - Chapter 7: Anti-Colonial Movements and the Birth of Nationalism
+      This chapter provides a broader view of the rise of nationalism in India. It examines the causes for the rise of nationalism, the formation of early political associations, and the founding of the Indian National Congress. It discusses the contributions of early nationalist leaders and the socio-economic impact of British rule that fueled the movement.
+
+      History - Chapter 8: Nationalism: Gandhian Phase
+      This chapter covers the period when Mahatma Gandhi led the Indian freedom struggle. It details his methods of non-violent resistance (Satyagraha) and key movements like the Non-Cooperation Movement, the Civil Disobedience Movement (including the Dandi Salt March), and the Quit India Movement.
+
+      History - Chapter 9: Freedom Struggle in Tamil Nadu
+      This chapter focuses on the significant role played by Tamil Nadu in the Indian independence movement. It highlights the contributions of nationalist leaders from the region, such as C. Rajagopalachari, K. Kamaraj, and Tiruppur Kumaran. It also covers events like the Vedaranyam Salt Satyagraha and the role of the press in mobilizing public opinion.
+
+      History - Chapter 10: Social Transformation in Tamil Nadu
+      This chapter examines the social reform movements that shaped modern Tamil Nadu. It discusses the Dravidian movement, the contributions of leaders like Periyar E.V. Ramasamy and C.N. Annadurai, and their efforts towards social equality, women's rights, and the eradication of caste-based discrimination.
+
       Geography - Chapter 1: India - Location, Relief and Drainage
       This section provides a comprehensive overview of India's geographical features. It details India's location on the globe, its major physical divisions (the Himalayas, the Great Northern Plains, the Peninsular Plateau, the Coastal Plains, and the Islands), and the main river systems (the Himalayan rivers and the Peninsular rivers).
 
@@ -139,6 +154,12 @@ export const subjects: Subject[] = [
 
       Geography - Chapter 5: India - Population, Transport, Communication & Trade
       This chapter analyzes India's demographic profile, including population distribution, density, and growth. It also covers the major modes of transport (roadways, railways, waterways, airways) and communication, and discusses the composition and direction of India's foreign trade.
+
+      Geography - Chapter 6: Physical Geography of Tamil Nadu
+      This lesson focuses on the physical features of the state of Tamil Nadu. It covers its location, boundaries, major physiographic divisions, and drainage systems, including key rivers like the Cauvery and Vaigai. It also discusses the climate and soils of the state.
+
+      Geography - Chapter 7: Human Geography of Tamil Nadu
+      This lesson explores the human aspects of Tamil Nadu's geography. Topics include agriculture, major crops, mineral resources, industries, and population distribution within the state. It also touches upon the transport and communication network of Tamil Nadu.
 
       Civics - Chapter 1: Indian Constitution
       This chapter focuses on the making of the Indian Constitution and its salient features. It explains the preamble and key principles like sovereignty, socialism, secularism, and democracy. It also details the fundamental rights and duties of Indian citizens and the Directive Principles of State Policy.
