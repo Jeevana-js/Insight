@@ -15,6 +15,15 @@ type SubjectPageProps = {
   };
 };
 
+type Topic = {
+  title: string;
+  content: string;
+};
+
+type CategorizedTopics = {
+  [key: string]: Topic[];
+};
+
 export default function SubjectPage({ params }: SubjectPageProps) {
   const subject = subjects.find((s) => s.slug === params.subject);
 
@@ -22,7 +31,9 @@ export default function SubjectPage({ params }: SubjectPageProps) {
     notFound();
   }
 
-  const topics = subject.textbookContent
+  const isSocialScience = subject.slug === 'social-science';
+
+  const topics: Topic[] = subject.textbookContent
     .split('\n\n')
     .map(paragraph => paragraph.trim())
     .filter(paragraph => paragraph)
@@ -33,6 +44,18 @@ export default function SubjectPage({ params }: SubjectPageProps) {
         content: lines.slice(1).join('\n').trim(),
       };
     }).filter(topic => topic.content);
+
+  const categorizedTopics: CategorizedTopics | null = isSocialScience ?
+    topics.reduce((acc: CategorizedTopics, topic) => {
+      const [category, ...titleParts] = topic.title.split(' - ');
+      const cleanTitle = titleParts.join(' - ');
+      if (!acc[category]) {
+        acc[category] = [];
+      }
+      acc[category].push({ ...topic, title: cleanTitle });
+      return acc;
+    }, {})
+    : null;
 
 
   return (
@@ -79,18 +102,46 @@ export default function SubjectPage({ params }: SubjectPageProps) {
               </Button>
             </CardHeader>
             <CardContent>
-              <Accordion type="single" collapsible className="w-full">
-                {topics.map((topic, index) => (
-                  <AccordionItem value={`item-${index}`} key={index}>
-                    <AccordionTrigger className="text-lg font-semibold hover:no-underline">
-                      {topic.title}
-                    </AccordionTrigger>
-                    <AccordionContent className="whitespace-pre-wrap font-body text-base leading-relaxed text-muted-foreground p-2">
-                      {topic.content}
-                    </AccordionContent>
-                  </AccordionItem>
-                ))}
-              </Accordion>
+              {isSocialScience && categorizedTopics ? (
+                 <Tabs defaultValue="History" className="w-full">
+                    <TabsList className="grid w-full grid-cols-4 max-w-2xl mx-auto mb-4">
+                        {Object.keys(categorizedTopics).map(category => (
+                            <TabsTrigger key={category} value={category}>
+                                {category}
+                            </TabsTrigger>
+                        ))}
+                    </TabsList>
+                    {Object.entries(categorizedTopics).map(([category, categoryTopics]) => (
+                        <TabsContent key={category} value={category}>
+                             <Accordion type="single" collapsible className="w-full">
+                                {categoryTopics.map((topic, index) => (
+                                <AccordionItem value={`item-${category}-${index}`} key={index}>
+                                    <AccordionTrigger className="text-lg font-semibold hover:no-underline">
+                                    {topic.title}
+                                    </AccordionTrigger>
+                                    <AccordionContent className="whitespace-pre-wrap font-body text-base leading-relaxed text-muted-foreground p-2">
+                                    {topic.content}
+                                    </AccordionContent>
+                                </AccordionItem>
+                                ))}
+                            </Accordion>
+                        </TabsContent>
+                    ))}
+                 </Tabs>
+              ) : (
+                <Accordion type="single" collapsible className="w-full">
+                    {topics.map((topic, index) => (
+                    <AccordionItem value={`item-${index}`} key={index}>
+                        <AccordionTrigger className="text-lg font-semibold hover:no-underline">
+                        {topic.title}
+                        </AccordionTrigger>
+                        <AccordionContent className="whitespace-pre-wrap font-body text-base leading-relaxed text-muted-foreground p-2">
+                        {topic.content}
+                        </AccordionContent>
+                    </AccordionItem>
+                    ))}
+                </Accordion>
+              )}
             </CardContent>
           </Card>
         </TabsContent>
