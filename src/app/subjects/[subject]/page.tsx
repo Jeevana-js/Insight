@@ -12,7 +12,7 @@ import AITutorClient from './ai-tutor-client';
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { useProgress } from '@/hooks/use-progress';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { summarizeChapter, type SummarizeChapterOutput } from '@/ai/flows/summarize-chapter';
 import { useToast } from '@/hooks/use-toast';
 
@@ -37,10 +37,10 @@ type ChapterSummary = {
   showMore: boolean;
 };
 
-const ChapterContent = ({ topic }: { topic: Topic }) => {
+const ChapterContent = ({ topic, isOpen, onToggle }: { topic: Topic, isOpen: boolean, onToggle: () => void }) => {
   const { completedLessons, toggleLesson } = useProgress();
   const [summary, setSummary] = useState<ChapterSummary>({
-    isLoading: false, // Set to false initially
+    isLoading: false,
     data: null,
     error: null,
     showMore: false,
@@ -50,6 +50,8 @@ const ChapterContent = ({ topic }: { topic: Topic }) => {
   const isCompleted = completedLessons[topic.id];
 
   const fetchSummary = async () => {
+    if (summary.data || summary.isLoading) return; // Don't fetch if already have data or loading
+
     setSummary({ isLoading: true, data: null, error: null, showMore: false });
     try {
       const result = await summarizeChapter({ chapterContent: topic.content });
@@ -64,18 +66,19 @@ const ChapterContent = ({ topic }: { topic: Topic }) => {
       setSummary({ isLoading: false, data: null, error: 'Failed to load summary.', showMore: false });
     }
   };
-  
-  const handleAccordionToggle = (isOpen: boolean) => {
-    if (isOpen && !summary.data && !summary.isLoading) {
+
+  useEffect(() => {
+    if (isOpen) {
       fetchSummary();
     }
-  };
+  }, [isOpen]);
 
 
   return (
      <AccordionItem value={topic.id}>
       <AccordionTrigger 
         className="text-lg font-semibold hover:no-underline text-left"
+        onClick={onToggle}
       >
         <span className="flex items-center gap-2">
           {isCompleted && <CheckCircle className="w-5 h-5 text-primary flex-shrink-0" />}
@@ -121,11 +124,6 @@ const ChapterContent = ({ topic }: { topic: Topic }) => {
           )}
           
           <div className="flex gap-2 items-center mt-4 flex-wrap">
-             {!summary.data && !summary.isLoading && (
-                <Button onClick={fetchSummary}>
-                  <Sparkles className="mr-2"/> Generate Summary
-                </Button>
-              )}
               {summary.data && (
                 <Button onClick={() => setSummary(s => ({...s, showMore: !s.showMore}))}>
                     {summary.showMore ? 'Show Less' : 'Show More Details'}
@@ -194,7 +192,7 @@ export default function SubjectPage() {
       : Object.keys(categorizedTopics)[0]
     : undefined;
   
-  const [activeAccordionItem, setActiveAccordionItem] = useState<string | string[] | undefined>();
+  const [activeAccordionItem, setActiveAccordionItem] = useState<string | undefined>();
 
 
   const getGridColsClass = (count: number) => {
@@ -263,11 +261,16 @@ export default function SubjectPage() {
                                 type="single" 
                                 collapsible 
                                 className="w-full"
-                                value={typeof activeAccordionItem === 'string' ? activeAccordionItem : undefined}
+                                value={activeAccordionItem}
                                 onValueChange={(value) => setActiveAccordionItem(value || undefined)}
                              >
                                 {categoryTopics.map((topic, index) => (
-                                    <ChapterContent topic={topic} key={index} />
+                                    <ChapterContent 
+                                      topic={topic} 
+                                      key={index} 
+                                      isOpen={activeAccordionItem === topic.id} 
+                                      onToggle={() => setActiveAccordionItem(activeAccordionItem === topic.id ? undefined : topic.id)}
+                                    />
                                 ))}
                             </Accordion>
                         </TabsContent>
@@ -278,11 +281,16 @@ export default function SubjectPage() {
                     type="single" 
                     collapsible 
                     className="w-full"
-                    value={typeof activeAccordionItem === 'string' ? activeAccordionItem : undefined}
+                    value={activeAccordionItem}
                     onValueChange={(value) => setActiveAccordionItem(value || undefined)}
                 >
                     {topics.map((topic, index) => (
-                        <ChapterContent topic={topic} key={index} />
+                         <ChapterContent 
+                            topic={topic} 
+                            key={index} 
+                            isOpen={activeAccordionItem === topic.id} 
+                            onToggle={() => setActiveAccordionItem(activeAccordionItem === topic.id ? undefined : topic.id)}
+                         />
                     ))}
                 </Accordion>
               )}
