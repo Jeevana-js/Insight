@@ -16,7 +16,10 @@ const GenerateQuizInputSchema = z.object({
 export type GenerateQuizInput = z.infer<typeof GenerateQuizInputSchema>;
 
 const GenerateQuizOutputSchema = z.object({
-  quiz: z.string().describe('The generated quiz questions and answers.'),
+  flashcards: z.array(z.object({
+    front: z.string().describe('The front of the flashcard, containing a key term or a question.'),
+    back: z.string().describe('The back of the flashcard, containing the definition or answer.'),
+  })).describe('An array of flashcards generated from the textbook content.'),
 });
 export type GenerateQuizOutput = z.infer<typeof GenerateQuizOutputSchema>;
 
@@ -28,11 +31,18 @@ const prompt = ai.definePrompt({
   name: 'generateQuizPrompt',
   input: {schema: GenerateQuizInputSchema},
   output: {schema: GenerateQuizOutputSchema},
-  prompt: `You are a quiz generator that creates quizzes from textbook content.
+  prompt: `You are a flashcard generator. Your task is to create a set of flashcards based on the provided textbook content.
 
-  Generate a quiz with questions and answers based on the following textbook content:
-  {{textbookContent}}
-  `,
+First, identify the key concepts, definitions, and important facts from the text. Then, for each key point, create a flashcard with a 'front' and a 'back'.
+
+- The 'front' should contain a question, a key term, or a concept.
+- The 'back' should contain the corresponding answer, definition, or explanation.
+
+Extract at least 5 key points and create flashcards for them.
+
+Textbook Content:
+{{textbookContent}}
+`,
 });
 
 const generateQuizFlow = ai.defineFlow(
