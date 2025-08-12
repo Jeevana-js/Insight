@@ -7,11 +7,14 @@ import { notFound, useSearchParams } from 'next/navigation';
 import { subjects } from '@/lib/data';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { ArrowLeft, BookText, Bot, CheckCircle } from 'lucide-react';
+import { ArrowLeft, BookText, Bot, CheckCircle, Sparkles, Loader2, Lightbulb, Star } from 'lucide-react';
 import AITutorClient from './ai-tutor-client';
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { useProgress } from '@/hooks/use-progress';
+import { useState } from 'react';
+import { summarizeChapter, type SummarizeChapterOutput } from '@/ai/flows/summarize-chapter';
+import { useToast } from '@/hooks/use-toast';
 
 type SubjectPageProps = {
   params: {
@@ -29,10 +32,118 @@ type CategorizedTopics = {
   [key: string]: Topic[];
 };
 
+type ChapterSummary = {
+  isLoading: boolean;
+  data: SummarizeChapterOutput | null;
+  error: string | null;
+  showMore: boolean;
+};
+
+const ChapterContent = ({ topic }: { topic: Topic }) => {
+  const { completedLessons, toggleLesson } = useProgress();
+  const [summary, setSummary] = useState<ChapterSummary>({
+    isLoading: true,
+    data: null,
+    error: null,
+    showMore: false,
+  });
+  const { toast } = useToast();
+
+  const isCompleted = completedLessons[topic.id];
+
+  const fetchSummary = async () => {
+    setSummary({ isLoading: true, data: null, error: null, showMore: false });
+    try {
+      const result = await summarizeChapter({ chapterContent: topic.content });
+      setSummary({ isLoading: false, data: result, error: null, showMore: false });
+    } catch (err) {
+      console.error(err);
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: 'Failed to generate chapter summary.',
+      });
+      setSummary({ isLoading: false, data: null, error: 'Failed to load summary.', showMore: false });
+    }
+  };
+
+  const handleAccordionToggle = (isOpen: boolean) => {
+    if (isOpen && !summary.data && !summary.isLoading) {
+      fetchSummary();
+    }
+  };
+
+  return (
+     <AccordionItem value={topic.id}>
+      <AccordionTrigger 
+        className="text-lg font-semibold hover:no-underline text-left"
+        onClick={() => handleAccordionToggle(!summary.data)} // A bit of a hack to detect opening
+      >
+        <span className="flex items-center gap-2">
+          {isCompleted && <CheckCircle className="w-5 h-5 text-primary flex-shrink-0" />}
+          {topic.title}
+        </span>
+      </AccordionTrigger>
+      <AccordionContent className="whitespace-pre-wrap font-body text-base leading-relaxed text-muted-foreground p-4 bg-secondary/20 rounded-md">
+        {summary.isLoading && !summary.data && (
+          <div className="flex items-center gap-2 text-muted-foreground">
+            <Loader2 className="w-5 h-5 animate-spin" />
+            <span>Generating summary...</span>
+          </div>
+        )}
+        {summary.error && <p className="text-destructive">{summary.error}</p>}
+        {summary.data && (
+          <div className="space-y-4">
+            <div>
+              <h4 className="font-semibold text-foreground mb-2 flex items-center gap-2"><Sparkles className="text-primary"/> Summary</h4>
+              <p>{summary.data.summary}</p>
+            </div>
+            
+            {summary.showMore && (
+              <>
+                <div>
+                  <h4 className="font-semibold text-foreground mb-2 flex items-center gap-2"><Lightbulb className="text-yellow-400" /> Highlights</h4>
+                  <ul className="list-disc pl-5 space-y-1">
+                    {summary.data.highlights.map((highlight, i) => <li key={i}>{highlight}</li>)}
+                  </ul>
+                </div>
+                <div>
+                  <h4 className="font-semibold text-foreground mb-2 flex items-center gap-2"><Star className="text-amber-400" /> Important Points</h4>
+                  <ul className="list-disc pl-5 space-y-1">
+                    {summary.data.importantPoints.map((point, i) => <li key={i}>{point}</li>)}
+                  </ul>
+                </div>
+              </>
+            )}
+
+            <div className="flex gap-2 items-center mt-4">
+               <Button onClick={() => setSummary(s => ({...s, showMore: !s.showMore}))}>
+                  {summary.showMore ? 'Show Less' : 'Show More Details'}
+                </Button>
+                <Button onClick={() => toggleLesson(topic.id)} variant="outline">
+                  {isCompleted ? 'Mark as Incomplete' : 'Mark as Complete'}
+                </Button>
+            </div>
+          </div>
+        )}
+         {!summary.data && !summary.isLoading && !summary.error && (
+            <div className="flex flex-col items-start gap-4">
+                <p className="text-muted-foreground">{topic.content}</p>
+                 <Button onClick={() => toggleLesson(topic.id)} className="mt-4">
+                  {isCompleted ? 'Mark as Incomplete' : 'Mark as Complete'}
+                </Button>
+            </div>
+        )}
+      </AccordionContent>
+    </AccordionItem>
+  )
+}
+
+
 export default function SubjectPage({ params }: SubjectPageProps) {
   const searchParams = useSearchParams();
   const subject = subjects.find((s) => s.slug === params.subject);
-  const { completedLessons, toggleLesson, isLoaded } = useProgress();
+  const { isLoaded } = useProgress();
 
   if (!subject) {
     notFound();
@@ -78,6 +189,9 @@ export default function SubjectPage({ params }: SubjectPageProps) {
       ? Object.keys(categorizedTopics).find(c => getCategorySlug(c) === tab) ?? Object.keys(categorizedTopics)[0]
       : Object.keys(categorizedTopics)[0]
     : undefined;
+  
+  const [activeAccordionItem, setActiveAccordionItem] = useState<string | string[] | undefined>();
+
 
   const getGridColsClass = (count: number) => {
     switch (count) {
@@ -141,51 +255,31 @@ export default function SubjectPage({ params }: SubjectPageProps) {
                     {Object.entries(categorizedTopics).map(([category, categoryTopics]) => (
                         <TabsContent key={category} value={category}>
                             <h3 className="text-xl font-bold font-headline mb-4">{category}</h3>
-                             <Accordion type="single" collapsible className="w-full">
-                                {categoryTopics.map((topic, index) => {
-                                  const isCompleted = completedLessons[topic.id];
-                                  return (
-                                    <AccordionItem value={`item-${category}-${index}`} key={index}>
-                                        <AccordionTrigger className="text-lg font-semibold hover:no-underline text-left">
-                                        <span className="flex items-center gap-2">
-                                          {isCompleted && <CheckCircle className="w-5 h-5 text-primary flex-shrink-0" />}
-                                          {topic.title}
-                                        </span>
-                                        </AccordionTrigger>
-                                        <AccordionContent className="whitespace-pre-wrap font-body text-base leading-relaxed text-muted-foreground p-4 bg-secondary/20 rounded-md">
-                                          {topic.content}
-                                          <Button onClick={() => toggleLesson(topic.id)} className="mt-4">
-                                            {isCompleted ? 'Mark as Incomplete' : 'Mark as Complete'}
-                                          </Button>
-                                        </AccordionContent>
-                                    </AccordionItem>
-                                  )
-                                })}
+                             <Accordion 
+                                type="single" 
+                                collapsible 
+                                className="w-full"
+                                value={typeof activeAccordionItem === 'string' ? activeAccordionItem : undefined}
+                                onValueChange={(value) => setActiveAccordionItem(value || undefined)}
+                             >
+                                {categoryTopics.map((topic, index) => (
+                                    <ChapterContent topic={topic} key={index} />
+                                ))}
                             </Accordion>
                         </TabsContent>
                     ))}
                  </Tabs>
               ) : (
-                <Accordion type="single" collapsible className="w-full">
-                    {topics.map((topic, index) => {
-                      const isCompleted = completedLessons[topic.id];
-                      return (
-                        <AccordionItem value={`item-${index}`} key={index}>
-                            <AccordionTrigger className="text-lg font-semibold hover:no-underline text-left">
-                              <span className="flex items-center gap-2">
-                                {isCompleted && <CheckCircle className="w-5 h-5 text-primary flex-shrink-0" />}
-                                {topic.title}
-                              </span>
-                            </AccordionTrigger>
-                            <AccordionContent className="whitespace-pre-wrap font-body text-base leading-relaxed text-muted-foreground p-4 bg-secondary/20 rounded-md">
-                              {topic.content}
-                              <Button onClick={() => toggleLesson(topic.id)} className="mt-4">
-                                {isCompleted ? 'Mark as Incomplete' : 'Mark as Complete'}
-                              </Button>
-                            </AccordionContent>
-                        </AccordionItem>
-                      )
-                    })}
+                <Accordion 
+                    type="single" 
+                    collapsible 
+                    className="w-full"
+                    value={typeof activeAccordionItem === 'string' ? activeAccordionItem : undefined}
+                    onValueChange={(value) => setActiveAccordionItem(value || undefined)}
+                >
+                    {topics.map((topic, index) => (
+                        <ChapterContent topic={topic} key={index} />
+                    ))}
                 </Accordion>
               )}
             </CardContent>
