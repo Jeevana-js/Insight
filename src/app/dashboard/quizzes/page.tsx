@@ -5,24 +5,27 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Book, CheckCircle, Copy, Play, Target, TrendingUp, RefreshCw, ArrowLeft, ArrowRight, Lightbulb, FileQuestion, Loader2 } from 'lucide-react';
+import { Book, CheckCircle, Copy, Play, Target, TrendingUp, RefreshCw, ArrowLeft, ArrowRight, Lightbulb, FileQuestion, Loader2, XCircle } from 'lucide-react';
 import { subjects } from '@/lib/data';
-import { generateQuiz } from '@/ai/flows/generate-quiz';
+import { generateQuiz, type GenerateQuizOutput } from '@/ai/flows/generate-quiz';
 import { useToast } from '@/hooks/use-toast';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Label } from '@/components/ui/label';
+import { Progress } from '@/components/ui/progress';
 
-type Flashcard = {
-  front: string;
-  back: string;
-};
+type QuizQuestion = GenerateQuizOutput['questions'][0];
 
 export default function QuizzesPage() {
   const [selectedSubjectSlug, setSelectedSubjectSlug] = useState('social-science');
-  const [flashcards, setFlashcards] = useState<Flashcard[] | null>(null);
+  const [questionCount, setQuestionCount] = useState(5);
+  const [quizData, setQuizData] = useState<GenerateQuizOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [currentCardIndex, setCurrentCardIndex] = useState(0);
-  const [isFlipped, setIsFlipped] = useState(false);
+  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+  const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
+  const [isAnswered, setIsAnswered] = useState(false);
+  const [score, setScore] = useState(0);
   const { toast } = useToast();
 
   const handleGenerateQuiz = async () => {
@@ -37,45 +40,168 @@ export default function QuizzesPage() {
     }
 
     setIsLoading(true);
-    setFlashcards(null);
-    setCurrentCardIndex(0);
-    setIsFlipped(false);
+    setQuizData(null);
+    setCurrentQuestionIndex(0);
+    setSelectedAnswer(null);
+    setIsAnswered(false);
+    setScore(0);
 
     try {
-      const response = await generateQuiz({ textbookContent: subject.textbookContent });
-      if (response.flashcards && response.flashcards.length > 0) {
-        setFlashcards(response.flashcards);
+      const response = await generateQuiz({ textbookContent: subject.textbookContent, questionCount });
+      if (response.questions && response.questions.length > 0) {
+        setQuizData(response);
       } else {
-        throw new Error("Failed to generate flashcards.");
+        throw new Error("Failed to generate quiz questions.");
       }
     } catch (error) {
       console.error(error);
       toast({
         variant: "destructive",
         title: "Error",
-        description: "Could not generate flashcards. Please try again.",
+        description: "Could not generate quiz. Please try again.",
       });
     } finally {
       setIsLoading(false);
     }
   };
 
-  const handleNextCard = () => {
-    if (flashcards && currentCardIndex < flashcards.length - 1) {
-      setCurrentCardIndex(prev => prev + 1);
-      setIsFlipped(false);
+  const handleAnswerSubmit = () => {
+    if (selectedAnswer === null) {
+      toast({
+        variant: "destructive",
+        title: "No answer selected",
+        description: "Please select an answer before submitting.",
+      });
+      return;
     }
+    const currentQuestion = quizData!.questions[currentQuestionIndex];
+    if (selectedAnswer === currentQuestion.correctAnswerIndex) {
+      setScore(prev => prev + 1);
+    }
+    setIsAnswered(true);
   };
 
-  const handlePrevCard = () => {
-    if (currentCardIndex > 0) {
-      setCurrentCardIndex(prev => prev - 1);
-      setIsFlipped(false);
-    }
+  const handleNextQuestion = () => {
+    setIsAnswered(false);
+    setSelectedAnswer(null);
+    setCurrentQuestionIndex(prev => prev + 1);
   };
-
+  
+  const restartQuiz = () => {
+    setQuizData(null);
+    setCurrentQuestionIndex(0);
+    setSelectedAnswer(null);
+    setIsAnswered(false);
+    setScore(0);
+  };
+  
   const currentSubject = subjects.find(s => s.slug === selectedSubjectSlug);
+  
+  if (isLoading) {
+    return (
+       <Card className="max-w-4xl mx-auto">
+          <CardContent className="text-center min-h-[400px] flex flex-col justify-center items-center">
+            <div className="space-y-4 py-8 w-full max-w-md">
+              <div className="flex items-center justify-center">
+                  <Loader2 className="w-12 h-12 animate-spin text-primary"/>
+              </div>
+              <p className="text-muted-foreground">Generating your quiz for {currentSubject?.name}, please wait...</p>
+              <div className="space-y-2">
+                <Skeleton className="h-8 w-full" />
+                <Skeleton className="h-24 w-full" />
+                <Skeleton className="h-8 w-1/2 mx-auto" />
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+    )
+  }
 
+  if (quizData) {
+    const isQuizFinished = currentQuestionIndex >= quizData.questions.length;
+    
+    if (isQuizFinished) {
+      return (
+        <Card className="max-w-2xl mx-auto text-center">
+            <CardHeader>
+                <CardTitle className="font-headline text-3xl">Quiz Complete!</CardTitle>
+            </CardHeader>
+            <CardContent>
+                <p className="text-lg">Your score:</p>
+                <p className="text-5xl font-bold my-4">{score} / {quizData.questions.length}</p>
+                <Progress value={(score / quizData.questions.length) * 100} className="w-full" />
+            </CardContent>
+            <CardFooter className="flex justify-center gap-4">
+                <Button onClick={restartQuiz}>
+                    <RefreshCw className="mr-2" />
+                    Take Another Quiz
+                </Button>
+            </CardFooter>
+        </Card>
+      )
+    }
+
+    const currentQuestion = quizData.questions[currentQuestionIndex];
+    const progress = ((currentQuestionIndex) / quizData.questions.length) * 100;
+
+    return (
+       <Card className="max-w-4xl mx-auto">
+         <CardHeader>
+           <CardTitle className="font-headline text-2xl">{currentSubject?.name} Quiz</CardTitle>
+           <div className="flex items-center gap-4 mt-2">
+                <Progress value={progress} className="w-full" />
+                <span>{currentQuestionIndex + 1} / {quizData.questions.length}</span>
+           </div>
+         </CardHeader>
+         <CardContent className="min-h-[350px]">
+            <p className="text-lg font-semibold mb-4">{currentQuestion.question}</p>
+            <RadioGroup 
+              value={selectedAnswer !== null ? String(selectedAnswer) : undefined} 
+              onValueChange={(val) => setSelectedAnswer(Number(val))}
+              disabled={isAnswered}
+              className="space-y-3"
+            >
+              {currentQuestion.options.map((option, index) => {
+                const isCorrect = index === currentQuestion.correctAnswerIndex;
+                const isSelected = index === selectedAnswer;
+                return (
+                  <Label 
+                    key={index} 
+                    className={cn(
+                      "flex items-center gap-3 p-4 rounded-lg border cursor-pointer transition-colors",
+                      isAnswered && isCorrect && "bg-green-500/10 border-green-500 text-green-700",
+                      isAnswered && isSelected && !isCorrect && "bg-red-500/10 border-red-500 text-red-700",
+                      !isAnswered && "hover:bg-secondary/50"
+                    )}
+                  >
+                    <RadioGroupItem value={String(index)} id={`option-${index}`} />
+                    <span>{option}</span>
+                    {isAnswered && isSelected && !isCorrect && <XCircle className="w-5 h-5 text-red-500 ml-auto"/>}
+                    {isAnswered && isCorrect && <CheckCircle className="w-5 h-5 text-green-500 ml-auto"/>}
+                  </Label>
+                )
+              })}
+            </RadioGroup>
+            {isAnswered && (
+                <div className="mt-4 p-4 rounded-md bg-secondary">
+                    <h4 className="font-bold">Explanation:</h4>
+                    <p className="text-muted-foreground">{currentQuestion.explanation}</p>
+                </div>
+            )}
+         </CardContent>
+         <CardFooter className="justify-end">
+          {!isAnswered ? (
+             <Button onClick={handleAnswerSubmit} disabled={selectedAnswer === null}>Submit Answer</Button>
+          ) : (
+            <Button onClick={handleNextQuestion}>
+                Next Question <ArrowRight className="ml-2" />
+            </Button>
+          )}
+         </CardFooter>
+      </Card>
+    )
+  }
+  
   return (
     <div className="max-w-7xl mx-auto">
       <header className="text-center mb-12">
@@ -84,16 +210,14 @@ export default function QuizzesPage() {
           Test your knowledge with AI-generated questions from your textbook
         </p>
       </header>
-
-      {!flashcards && !isLoading && (
         <>
-          <Card className="mb-8">
+          <Card className="mb-8 max-w-2xl mx-auto">
             <CardHeader className="flex-row items-center gap-4">
                 <Target className="w-6 h-6 text-primary"/>
                 <CardTitle className="font-headline text-xl">Quiz Settings</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-end">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-end">
                 <div>
                   <label className="text-sm font-medium text-muted-foreground mb-2 block">Subject</label>
                   <Select value={selectedSubjectSlug} onValueChange={setSelectedSubjectSlug}>
@@ -109,7 +233,7 @@ export default function QuizzesPage() {
                 </div>
                 <div>
                   <label className="text-sm font-medium text-muted-foreground mb-2 block">Number of Questions</label>
-                  <Select defaultValue="10">
+                  <Select value={String(questionCount)} onValueChange={(val) => setQuestionCount(Number(val))}>
                     <SelectTrigger className="w-full">
                       <SelectValue placeholder="Select number of questions" />
                     </SelectTrigger>
@@ -117,17 +241,6 @@ export default function QuizzesPage() {
                       <SelectItem value="5">5 Questions</SelectItem>
                       <SelectItem value="10">10 Questions</SelectItem>
                       <SelectItem value="15">15 Questions</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div>
-                  <label className="text-sm font-medium text-muted-foreground mb-2 block">Topic (Optional)</label>
-                  <Select defaultValue="all">
-                    <SelectTrigger className="w-full">
-                      <SelectValue placeholder="Select a topic" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="all">All Topics</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
@@ -140,7 +253,7 @@ export default function QuizzesPage() {
                 </div>
             </CardContent>
           </Card>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
             <Card>
               <CardContent className="p-6 flex items-start gap-4">
                 <div className="p-3 rounded-md bg-blue-500/10 text-blue-400">
@@ -179,76 +292,6 @@ export default function QuizzesPage() {
             </Card>
           </div>
         </>
-      )}
-
-      {isLoading && (
-        <Card>
-          <CardContent className="text-center min-h-[400px] flex flex-col justify-center items-center">
-            <div className="space-y-4 py-8 w-full max-w-md">
-              <div className="flex items-center justify-center">
-                  <Loader2 className="w-12 h-12 animate-spin text-primary"/>
-              </div>
-              <p className="text-muted-foreground">Generating your flashcards for {currentSubject?.name}, please wait...</p>
-              <Skeleton className="h-48 w-full" />
-            </div>
-          </CardContent>
-        </Card>
-      )}
-
-      {flashcards && flashcards.length > 0 && (
-        <Card>
-           <CardHeader>
-             <CardTitle className="font-headline text-2xl">Flashcards for {currentSubject?.name}</CardTitle>
-           </CardHeader>
-           <CardContent className="text-center min-h-[350px] flex flex-col justify-center items-center">
-              <div className="w-full max-w-2xl">
-                <div 
-                  className="relative w-full h-64 perspective-1000"
-                  onClick={() => setIsFlipped(!isFlipped)}
-                >
-                  <div 
-                    className={cn(
-                      "absolute w-full h-full transition-transform duration-700 transform-style-3d cursor-pointer",
-                      isFlipped ? "rotate-y-180" : ""
-                    )}
-                  >
-                    {/* Front of the card */}
-                    <div className="absolute w-full h-full backface-hidden flex items-center justify-center p-6 rounded-lg border bg-card shadow-lg">
-                      <p className="text-xl font-semibold">{flashcards[currentCardIndex].front}</p>
-                    </div>
-                    {/* Back of the card */}
-                    <div className="absolute w-full h-full backface-hidden rotate-y-180 flex items-center justify-center p-6 rounded-lg border bg-secondary shadow-lg">
-                      <p className="text-lg text-secondary-foreground">{flashcards[currentCardIndex].back}</p>
-                    </div>
-                  </div>
-                </div>
-                <div className="flex items-center justify-center gap-4 mt-6">
-                    <span className="text-sm font-medium text-muted-foreground">
-                        Card {currentCardIndex + 1} of {flashcards.length}
-                    </span>
-                </div>
-                 <div className="flex items-center justify-center gap-4 mt-2">
-                    <Button onClick={handlePrevCard} disabled={currentCardIndex === 0} size="icon" variant="outline">
-                        <ArrowLeft />
-                    </Button>
-                     <Button onClick={() => setIsFlipped(!isFlipped)} size="icon">
-                        <RefreshCw />
-                    </Button>
-                    <Button onClick={handleNextCard} disabled={currentCardIndex === flashcards.length - 1} size="icon" variant="outline">
-                        <ArrowRight />
-                    </Button>
-                </div>
-              </div>
-           </CardContent>
-           <CardFooter className="justify-center">
-             <Button onClick={() => setFlashcards(null)} disabled={isLoading} className="mt-4">
-                {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Book className="mr-2 h-4 w-4" />}
-                Back to Quiz Settings
-              </Button>
-           </CardFooter>
-        </Card>
-      )}
-
     </div>
   );
 }
