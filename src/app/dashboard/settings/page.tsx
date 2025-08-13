@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Brush, Save } from 'lucide-react';
+import { Brush, Save, LockKeyhole } from 'lucide-react';
 
 export default function SettingsPage() {
   return (
@@ -16,8 +16,8 @@ export default function SettingsPage() {
         <p className="text-muted-foreground">Manage your account and preferences</p>
       </header>
       
-      <form>
-        <Card className="mb-8">
+      <form className="space-y-8">
+        <Card>
           <CardHeader>
             <CardTitle>Profile</CardTitle>
             <CardDescription>Update your personal information.</CardDescription>
@@ -32,6 +32,12 @@ export default function SettingsPage() {
               <Input id="email" type="email" defaultValue="student@demo.com" />
             </div>
           </CardContent>
+           <CardFooter className="border-t pt-6">
+             <Button>
+                <Save className="mr-2" />
+                Save Profile
+             </Button>
+          </CardFooter>
         </Card>
 
         <Card>
@@ -69,10 +75,38 @@ export default function SettingsPage() {
           <CardFooter className="border-t pt-6">
              <Button>
                 <Save className="mr-2" />
-                Save Changes
+                Save Preferences
              </Button>
           </CardFooter>
         </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Change Password</CardTitle>
+            <CardDescription>For security, please choose a strong password.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="grid gap-2">
+              <Label htmlFor="current-password">Current Password</Label>
+              <Input id="current-password" type="password" />
+            </div>
+            <div className="grid gap-2">
+              <Label htmlFor="new-password">New Password</Label>
+              <Input id="new-password" type="password" />
+            </div>
+             <div className="grid gap-2">
+              <Label htmlFor="confirm-password">Confirm New Password</Label>
+              <Input id="confirm-password" type="password" />
+            </div>
+          </CardContent>
+          <CardFooter className="border-t pt-6">
+             <Button>
+                <LockKeyhole className="mr-2" />
+                Change Password
+             </Button>
+          </CardFooter>
+        </Card>
+
       </form>
     </div>
   );
