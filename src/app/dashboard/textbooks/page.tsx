@@ -1,109 +1,113 @@
 
 'use client';
 
-import { useState } from 'react';
-import { Button } from '@/components/ui/button';
+import { subjects } from '@/lib/data';
+import { notFound } from 'next/navigation';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import {
-  ChevronLeft,
-  ChevronRight,
-  Download,
-  FileText,
-  Maximize,
-  Minus,
-  Plus,
-  RefreshCw,
-  Search,
-} from 'lucide-react';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { useState } from 'react';
+import { FileText } from 'lucide-react';
+
+
+type Topic = {
+  id: string;
+  title: string;
+  content: string;
+};
+
+type CategorizedTopics = {
+  [key: string]: Topic[];
+};
+
+const SimpleChapterContent = ({ topic }: { topic: Topic }) => {
+    return (
+        <AccordionItem value={topic.id}>
+            <AccordionTrigger 
+                className="text-lg font-semibold hover:no-underline text-left"
+            >
+                {topic.title}
+            </AccordionTrigger>
+            <AccordionContent className="whitespace-pre-wrap font-body text-base leading-relaxed text-muted-foreground p-4 bg-secondary/20 rounded-md">
+                {topic.content}
+            </AccordionContent>
+        </AccordionItem>
+    );
+}
+
 
 export default function TextbooksPage() {
-  const [pageNumber, setPageNumber] = useState(1);
-  const [zoom, setZoom] = useState(100);
-  const totalPages = 280;
+  const subject = subjects.find((s) => s.slug === 'social-science');
 
-  const handleZoomIn = () => setZoom(z => Math.min(z + 10, 200));
-  const handleZoomOut = () => setZoom(z => Math.max(z - 10, 50));
+  if (!subject) {
+    notFound();
+  }
 
+  const topics: Topic[] = subject.textbookContent
+    .split('\n\n')
+    .map(paragraph => paragraph.trim())
+    .filter(paragraph => paragraph)
+    .map(paragraph => {
+      const lines = paragraph.split('\n');
+      const title = lines[0].trim();
+      return {
+        id: `${subject.slug}-${title.toLowerCase().replace(/\s+/g, '-')}`,
+        title: title,
+        content: lines.slice(1).join('\n').trim(),
+      };
+    }).filter(topic => topic.content);
 
+  const categorizedTopics: CategorizedTopics = 
+    topics.reduce((acc: CategorizedTopics, topic) => {
+      const [category, ...titleParts] = topic.title.split(' - ');
+      const cleanTitle = titleParts.join(' - ');
+      const topicId = `${subject.slug}-${category.toLowerCase().replace(/\s+/g, '-')}-${cleanTitle.toLowerCase().replace(/\s+/g, '-')}`;
+      if (!acc[category]) {
+        acc[category] = [];
+      }
+      acc[category].push({ ...topic, title: cleanTitle, id: topicId });
+      return acc;
+    }, {});
+
+  const [activeAccordionItem, setActiveAccordionItem] = useState<string | undefined>();
+  
   return (
-    <div className="flex flex-col h-[85vh]">
+    <div className="flex flex-col h-full">
+        <header className="mb-8">
+            <h1 className="text-3xl font-bold font-headline">Textbooks</h1>
+            <p className="text-muted-foreground">Read the official Samacheer Kalvi textbooks</p>
+        </header>
       <Card className="flex-grow flex flex-col">
         <CardHeader className="flex-row items-center justify-between">
           <div className="flex items-center gap-4">
             <FileText className="w-8 h-8 text-primary" />
             <div>
-              <CardTitle className="font-headline text-xl">Tamil Nadu Class 10 Social Science Textbook</CardTitle>
+              <CardTitle className="font-headline text-xl">{subject.name} Textbook</CardTitle>
               <CardDescription>Official textbook from Tamil Nadu State Board (2024-25 Edition)</CardDescription>
             </div>
           </div>
-          <div className="flex items-center gap-2">
-            <Button variant="outline" size="icon">
-              <Maximize className="w-4 h-4" />
-            </Button>
-            <Button>
-              <Download className="w-4 h-4 mr-2" />
-              Download
-            </Button>
-          </div>
         </CardHeader>
-        <CardContent className="flex-grow flex flex-col p-0">
-          <div className="bg-muted/50 border-y px-4 py-2 flex items-center justify-between gap-4 flex-wrap">
-            <div className="flex items-center gap-2">
-              <Button
-                variant="outline"
-                size="icon"
-                disabled={pageNumber <= 1}
-                onClick={() => setPageNumber(p => p - 1)}
-                aria-label="Previous Page"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </Button>
-              <div className="flex items-center gap-2">
-                <Input
-                  type="number"
-                  value={pageNumber}
-                  onChange={(e) => {
-                    const val = parseInt(e.target.value);
-                    if (val > 0 && val <= totalPages) setPageNumber(val);
-                  }}
-                  className="w-16 text-center h-9"
-                />
-                <span className="text-sm text-muted-foreground">of {totalPages}</span>
-              </div>
-              <Button
-                variant="outline"
-                size="icon"
-                disabled={pageNumber >= totalPages}
-                onClick={() => setPageNumber(p => p + 1)}
-                aria-label="Next Page"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </Button>
+        <CardContent className="flex-grow p-6">
+            <div className="space-y-6">
+                {Object.entries(categorizedTopics).map(([category, categoryTopics]) => (
+                    <div key={category}>
+                        <h2 className="text-2xl font-bold font-headline mb-4 pb-2 border-b">{category}</h2>
+                        <Accordion 
+                            type="single" 
+                            collapsible 
+                            className="w-full"
+                            value={activeAccordionItem}
+                            onValueChange={(value) => setActiveAccordionItem(value || undefined)}
+                        >
+                            {categoryTopics.map((topic, index) => (
+                                <SimpleChapterContent 
+                                    topic={topic} 
+                                    key={index} 
+                                />
+                            ))}
+                        </Accordion>
+                    </div>
+                ))}
             </div>
-            
-            <div className="flex items-center gap-2">
-                <Button variant="outline" size="icon" onClick={handleZoomOut} aria-label="Zoom Out">
-                    <Minus className="w-4 h-4" />
-                </Button>
-                <span className="text-sm font-medium w-16 text-center">{zoom}%</span>
-                <Button variant="outline" size="icon" onClick={handleZoomIn} aria-label="Zoom In">
-                    <Plus className="w-4 h-4" />
-                </Button>
-                 <Button variant="outline" size="icon" aria-label="Reset Zoom">
-                    <RefreshCw className="w-4 h-4" />
-                </Button>
-            </div>
-            <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-              <Input placeholder="Search in textbook..." className="pl-10 w-64 h-9" />
-            </div>
-          </div>
-          <div className="flex-grow bg-secondary/20 flex items-center justify-center p-4">
-            <div className="w-full h-full bg-background rounded-md shadow-inner flex items-center justify-center text-muted-foreground">
-              <p>PDF viewer placeholder</p>
-            </div>
-          </div>
         </CardContent>
       </Card>
     </div>

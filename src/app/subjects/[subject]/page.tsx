@@ -33,7 +33,7 @@ type ChapterSummary = {
   showMore: boolean;
 };
 
-const ChapterContent = ({ topic, isOpen, onToggle }: { topic: Topic, isOpen: boolean, onToggle: () => void }) => {
+export const ChapterContent = ({ topic, isOpen, onToggle }: { topic: Topic, isOpen: boolean, onToggle: () => void }) => {
   const { completedLessons, toggleLesson } = useProgress();
   const [summary, setSummary] = useState<ChapterSummary>({
     isLoading: false,
