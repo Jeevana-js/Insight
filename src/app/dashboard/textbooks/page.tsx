@@ -15,16 +15,19 @@ import {
   Plus,
   RefreshCw,
   Search,
-  ArrowUp,
-  ArrowDown,
 } from 'lucide-react';
 
 export default function TextbooksPage() {
   const [pageNumber, setPageNumber] = useState(1);
+  const [zoom, setZoom] = useState(100);
   const totalPages = 280;
 
+  const handleZoomIn = () => setZoom(z => Math.min(z + 10, 200));
+  const handleZoomOut = () => setZoom(z => Math.max(z - 10, 50));
+
+
   return (
-    <div className="flex flex-col h-full">
+    <div className="flex flex-col h-[85vh]">
       <Card className="flex-grow flex flex-col">
         <CardHeader className="flex-row items-center justify-between">
           <div className="flex items-center gap-4">
@@ -45,13 +48,14 @@ export default function TextbooksPage() {
           </div>
         </CardHeader>
         <CardContent className="flex-grow flex flex-col p-0">
-          <div className="bg-muted/50 border-y px-4 py-2 flex items-center justify-between gap-4">
+          <div className="bg-muted/50 border-y px-4 py-2 flex items-center justify-between gap-4 flex-wrap">
             <div className="flex items-center gap-2">
               <Button
                 variant="outline"
                 size="icon"
                 disabled={pageNumber <= 1}
                 onClick={() => setPageNumber(p => p - 1)}
+                aria-label="Previous Page"
               >
                 <ChevronLeft className="w-4 h-4" />
               </Button>
@@ -65,34 +69,28 @@ export default function TextbooksPage() {
                   }}
                   className="w-16 text-center h-9"
                 />
-                <span>of {totalPages}</span>
+                <span className="text-sm text-muted-foreground">of {totalPages}</span>
               </div>
               <Button
                 variant="outline"
                 size="icon"
                 disabled={pageNumber >= totalPages}
                 onClick={() => setPageNumber(p => p + 1)}
+                aria-label="Next Page"
               >
                 <ChevronRight className="w-4 h-4" />
               </Button>
             </div>
-            <div className='flex items-center gap-2'>
-              <Button variant="outline" size="icon">
-                <ArrowUp className="w-4 h-4" />
-              </Button>
-              <Button variant="outline" size="icon">
-                <ArrowDown className="w-4 h-4" />
-              </Button>
-            </div>
+            
             <div className="flex items-center gap-2">
-                <Button variant="outline" size="icon">
+                <Button variant="outline" size="icon" onClick={handleZoomOut} aria-label="Zoom Out">
                     <Minus className="w-4 h-4" />
                 </Button>
-                <span className="text-sm font-medium w-16 text-center">100%</span>
-                <Button variant="outline" size="icon">
+                <span className="text-sm font-medium w-16 text-center">{zoom}%</span>
+                <Button variant="outline" size="icon" onClick={handleZoomIn} aria-label="Zoom In">
                     <Plus className="w-4 h-4" />
                 </Button>
-                 <Button variant="outline" size="icon">
+                 <Button variant="outline" size="icon" aria-label="Reset Zoom">
                     <RefreshCw className="w-4 h-4" />
                 </Button>
             </div>
