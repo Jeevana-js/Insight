@@ -27,7 +27,7 @@ export default function HomeworkPage() {
   const [question, setQuestion] = useState('');
   const { toast } = useToast();
 
-  const { register, handleSubmit, reset, formState: { errors } } = useForm<FormValues>({
+  const { register, handleSubmit, reset, formState: { errors }, trigger } = useForm<FormValues>({
     resolver: zodResolver(formSchema),
   });
 
@@ -67,6 +67,16 @@ export default function HomeworkPage() {
     }
   };
 
+  const handleKeyDown = async (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (event.key === 'Enter' && !event.shiftKey) {
+      event.preventDefault();
+      const isValid = await trigger('question');
+      if (isValid) {
+        handleSubmit(onSubmit)();
+      }
+    }
+  };
+
   return (
     <div>
       <header className="mb-8">
@@ -85,6 +95,7 @@ export default function HomeworkPage() {
             <CardContent>
               <Textarea
                 {...register('question')}
+                onKeyDown={handleKeyDown}
                 placeholder="Type your homework question here... (e.g., 'Explain the causes of World War I', 'What are the functions of the Prime Minister?')"
                 className="min-h-[150px] text-base"
                 disabled={isLoading}

@@ -34,7 +34,7 @@ export default function AITutorPage() {
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
 
-  const { register, handleSubmit, reset, formState: { errors } } = useForm<FormValues>({
+  const { register, handleSubmit, reset, formState: { errors }, trigger } = useForm<FormValues>({
     resolver: zodResolver(formSchema),
   });
 
@@ -75,6 +75,16 @@ export default function AITutorPage() {
       setMessages((prev) => prev.slice(0, -1)); // Remove user message on error
     } finally {
       setIsLoading(false);
+    }
+  };
+  
+  const handleKeyDown = async (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === 'Enter' && !event.shiftKey) {
+      event.preventDefault();
+      const isValid = await trigger('question');
+      if (isValid) {
+        handleSubmit(onSubmit)();
+      }
     }
   };
 
@@ -168,6 +178,7 @@ export default function AITutorPage() {
           <div className="flex-1">
             <Input
               {...register('question')}
+              onKeyDown={handleKeyDown}
               placeholder={selectedSubject ? `Ask anything from ${selectedSubject.name}...` : 'Please select a subject first'}
               disabled={isLoading || !selectedSubject}
               className="bg-card"
