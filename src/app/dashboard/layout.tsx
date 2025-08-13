@@ -21,6 +21,7 @@ const navItems = [
     { name: 'Quizzes', href: '/dashboard/quizzes', icon: FileQuestion },
     { name: 'Textbooks', href: '/dashboard/textbooks', icon: Book },
     { name: 'Homework', href: '/dashboard/homework', icon: ListTodo },
+    { name: 'Settings', href: '/dashboard/settings', icon: Settings },
 ];
 
 const UserProfileCard = () => {
@@ -136,8 +137,8 @@ const UserProfileCard = () => {
 
             <Separator className="my-4" />
             <div className="flex gap-2">
-                <Button variant="outline" className="w-full">
-                    <Settings className="mr-2" /> Settings
+                <Button variant="outline" className="w-full" asChild>
+                    <Link href="/dashboard/settings"><Settings className="mr-2" /> Settings</Link>
                 </Button>
                 <Button variant="destructive" className="w-full" asChild>
                     <Link href="/login"><LogOut className="mr-2" /> Logout</Link>
