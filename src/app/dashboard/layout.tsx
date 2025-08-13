@@ -2,7 +2,7 @@
 'use client';
 import { Sidebar, SidebarProvider, SidebarContent, SidebarHeader, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarInset } from '@/components/ui/sidebar';
 import Link from 'next/link';
-import { ArrowLeft, Book, Bot, FileQuestion, Home, ListTodo, User, Settings, LogOut, ChevronDown, Trophy, Target, Clock, Star, Calendar } from 'lucide-react';
+import { ArrowLeft, Book, Bot, FileQuestion, Home, ListTodo, User, Settings, LogOut, ChevronDown, Trophy, Target, Clock, Star, Calendar, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
@@ -11,6 +11,9 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
+import { useProgress } from '@/hooks/use-progress';
+import { subjects } from '@/lib/data';
+import { useMemo } from 'react';
 
 const navItems = [
     { name: 'Subjects', href: '/dashboard', icon: Home },
@@ -20,107 +23,129 @@ const navItems = [
     { name: 'Homework', href: '/dashboard/homework', icon: ListTodo },
 ];
 
-const UserProfileCard = () => (
-    <div className="p-4 bg-card text-card-foreground rounded-lg w-80">
-        <div className="flex items-center gap-4">
-            <Avatar className="h-12 w-12">
-                <AvatarImage src="https://placehold.co/100x100.png" />
-                <AvatarFallback>DS</AvatarFallback>
-            </Avatar>
-            <div>
-                <p className="font-bold text-lg">Demo Student</p>
-                <p className="text-sm text-muted-foreground">student@demo.com</p>
-            </div>
-        </div>
-        <Separator className="my-4" />
-        <div className="grid grid-cols-2 gap-4 text-sm mb-4">
-            <div className="flex items-center gap-2">
-                <Book className="w-4 h-4 text-muted-foreground" />
-                <span>Class 10</span>
-            </div>
-             <div className="flex items-center gap-2">
-                <Calendar className="w-4 h-4 text-muted-foreground" />
-                <span>12 day streak</span>
-            </div>
-        </div>
-        <div>
-            <div className="flex justify-between items-center mb-1">
-                <p className="text-sm font-medium">Overall Progress</p>
-                <p className="text-sm font-bold">77%</p>
-            </div>
-            <Progress value={77} />
-        </div>
-        <Separator className="my-4" />
-        <div className="grid grid-cols-3 gap-2 text-center mb-4">
-            <div>
-                <div className="p-2 bg-yellow-400/10 rounded-md inline-block mb-1">
-                    <Trophy className="w-6 h-6 text-yellow-500" />
-                </div>
-                <p className="font-bold">3</p>
-                <p className="text-xs text-muted-foreground">Achievements</p>
-            </div>
-             <div>
-                <div className="p-2 bg-green-400/10 rounded-md inline-block mb-1">
-                    <Target className="w-6 h-6 text-green-500" />
-                </div>
-                <p className="font-bold">35</p>
-                <p className="text-xs text-muted-foreground">Quizzes Done</p>
-            </div>
-            <div>
-                <div className="p-2 bg-blue-400/10 rounded-md inline-block mb-1">
-                    <Clock className="w-6 h-6 text-blue-500" />
-                </div>
-                <p className="font-bold">24h</p>
-                <p className="text-xs text-muted-foreground">Study Time</p>
-            </div>
-        </div>
-        <Separator className="my-4" />
-        <div>
-            <p className="font-semibold mb-2">Subject Progress</p>
-            <div className="space-y-3">
-                <div className="flex items-center gap-2">
-                    <span className="w-20 text-sm">Tamil</span>
-                    <Progress value={90} className="flex-1" />
-                    <span className="text-sm font-bold">90%</span>
-                </div>
-                <div className="flex items-center gap-2">
-                    <span className="w-20 text-sm">English</span>
-                    <Progress value={68} className="flex-1" />
-                    <span className="text-sm font-bold">68%</span>
-                </div>
-                <div className="flex items-center gap-2">
-                    <span className="w-20 text-sm">Mathematics</span>
-                    <Progress value={75} className="flex-1" />
-                    <span className="text-sm font-bold">75%</span>
-                </div>
-            </div>
-        </div>
-        <Separator className="my-4" />
-        <div>
-            <p className="font-semibold mb-2">Recent Achievements</p>
-            <div className="space-y-2 text-sm">
-                <div className="flex items-center gap-2">
-                    <Star className="w-4 h-4 text-yellow-500" />
-                    <span>First Quiz</span>
-                </div>
-                <div className="flex items-center gap-2">
-                    <Star className="w-4 h-4 text-yellow-500" />
-                    <span>Study Streak</span>
-                </div>
-            </div>
-        </div>
+const UserProfileCard = () => {
+    const { completedLessons, isLoaded } = useProgress();
+    const socialScience = subjects.find(s => s.slug === 'social-science');
 
-        <Separator className="my-4" />
-        <div className="flex gap-2">
-            <Button variant="outline" className="w-full">
-                <Settings className="mr-2" /> Settings
-            </Button>
-            <Button variant="destructive" className="w-full" asChild>
-                <Link href="/login"><LogOut className="mr-2" /> Logout</Link>
-            </Button>
+    const { totalLessons, progressPercentage } = useMemo(() => {
+        if (!socialScience) return { totalLessons: 0, progressPercentage: 0 };
+        const topics = socialScience.textbookContent
+          .split('\n\n')
+          .map(p => p.trim())
+          .filter(p => p)
+          .map(p => {
+            const lines = p.split('\n');
+            const title = lines[0].trim();
+            return { title, content: lines.slice(1).join('\n').trim(), id: title.toLowerCase().replace(/\s+/g, '-') };
+          })
+          .filter(topic => topic.content);
+
+        const total = topics.length;
+        
+        const completedCount = Object.keys(completedLessons).filter(id => id.startsWith('social-science-') && completedLessons[id]).length;
+        const percentage = total > 0 ? Math.round((completedCount / total) * 100) : 0;
+        
+        return { totalLessons: total, progressPercentage: percentage };
+
+    }, [socialScience, completedLessons]);
+
+    if (!isLoaded) {
+        return <div className="p-4 bg-card text-card-foreground rounded-lg w-80">Loading...</div>;
+    }
+
+    return (
+        <div className="p-4 bg-card text-card-foreground rounded-lg w-80">
+            <div className="flex items-center gap-4">
+                <Avatar className="h-12 w-12">
+                    <AvatarImage src="https://placehold.co/100x100.png" />
+                    <AvatarFallback>DS</AvatarFallback>
+                </Avatar>
+                <div>
+                    <p className="font-bold text-lg">Demo Student</p>
+                    <p className="text-sm text-muted-foreground">student@demo.com</p>
+                </div>
+            </div>
+            <Separator className="my-4" />
+            <div className="grid grid-cols-2 gap-4 text-sm mb-4">
+                <div className="flex items-center gap-2">
+                    <Book className="w-4 h-4 text-muted-foreground" />
+                    <span>Class 10</span>
+                </div>
+                 <div className="flex items-center gap-2">
+                    <Calendar className="w-4 h-4 text-muted-foreground" />
+                    <span>0 day streak</span>
+                </div>
+            </div>
+            <div>
+                <div className="flex justify-between items-center mb-1">
+                    <p className="text-sm font-medium">Overall Progress</p>
+                    <p className="text-sm font-bold">{progressPercentage}%</p>
+                </div>
+                <Progress value={progressPercentage} />
+            </div>
+            <Separator className="my-4" />
+            <div className="grid grid-cols-3 gap-2 text-center mb-4">
+                <div>
+                    <div className="p-2 bg-yellow-400/10 rounded-md inline-block mb-1">
+                        <Trophy className="w-6 h-6 text-yellow-500" />
+                    </div>
+                    <p className="font-bold">3</p>
+                    <p className="text-xs text-muted-foreground">Achievements</p>
+                </div>
+                 <div>
+                    <div className="p-2 bg-green-400/10 rounded-md inline-block mb-1">
+                        <Target className="w-6 h-6 text-green-500" />
+                    </div>
+                    <p className="font-bold">35</p>
+                    <p className="text-xs text-muted-foreground">Quizzes Done</p>
+                </div>
+                <div>
+                    <div className="p-2 bg-blue-400/10 rounded-md inline-block mb-1">
+                        <Clock className="w-6 h-6 text-blue-500" />
+                    </div>
+                    <p className="font-bold">24h</p>
+                    <p className="text-xs text-muted-foreground">Study Time</p>
+                </div>
+            </div>
+            <Separator className="my-4" />
+            <div>
+                <p className="font-semibold mb-2">Subject Progress</p>
+                <div className="space-y-3">
+                    <div className="flex items-center gap-2">
+                        <Users className="w-4 h-4 text-muted-foreground" />
+                        <span className="w-32 text-sm">Social Science</span>
+                        <Progress value={progressPercentage} className="flex-1" />
+                        <span className="text-sm font-bold">{progressPercentage}%</span>
+                    </div>
+                </div>
+            </div>
+            <Separator className="my-4" />
+            <div>
+                <p className="font-semibold mb-2">Recent Achievements</p>
+                <div className="space-y-2 text-sm">
+                    <div className="flex items-center gap-2">
+                        <Star className="w-4 h-4 text-yellow-500" />
+                        <span>First Quiz</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                        <Star className="w-4 h-4 text-yellow-500" />
+                        <span>Study Streak</span>
+                    </div>
+                </div>
+            </div>
+
+            <Separator className="my-4" />
+            <div className="flex gap-2">
+                <Button variant="outline" className="w-full">
+                    <Settings className="mr-2" /> Settings
+                </Button>
+                <Button variant="destructive" className="w-full" asChild>
+                    <Link href="/login"><LogOut className="mr-2" /> Logout</Link>
+                </Button>
+            </div>
         </div>
-    </div>
-);
+    );
+}
 
 
 export default function DashboardLayout({

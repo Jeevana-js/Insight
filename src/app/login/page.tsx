@@ -27,6 +27,7 @@ export default function LoginPage() {
                 type="email"
                 placeholder="m@example.com"
                 required
+                defaultValue="student@demo.com"
               />
             </div>
             <div className="grid gap-2">
