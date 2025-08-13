@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview Generates a quiz from the official textbook.
@@ -31,17 +32,17 @@ const prompt = ai.definePrompt({
   name: 'generateQuizPrompt',
   input: {schema: GenerateQuizInputSchema},
   output: {schema: GenerateQuizOutputSchema},
-  prompt: `You are a flashcard generator. Your task is to create a set of flashcards based on the provided textbook content.
+  prompt: `You are a flashcard generator. Your task is to create a set of flashcards based **only** on the provided official textbook content. You must not use any external knowledge.
 
 First, identify the key concepts, definitions, and important facts from the text. Then, for each key point, create a flashcard with a 'front' and a 'back'.
 
 - The 'front' should contain a question, a key term, or a concept.
-- The 'back' should contain the corresponding answer, definition, or explanation.
+- The 'back' should contain the corresponding answer, definition, or explanation, sourced directly from the textbook.
 
 Extract at least 5 key points and create flashcards for them.
 
 Textbook Content:
-{{textbookContent}}
+{{{textbookContent}}}
 `,
 });
 
