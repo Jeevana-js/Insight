@@ -1,50 +1,164 @@
 
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+"use client";
+
+import { useState } from 'react';
+import { useForm, type SubmitHandler } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
+import { aiTutor, type AiTutorOutput } from '@/ai/flows/ai-tutor';
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
-import { Pencil, Upload, Camera } from 'lucide-react';
+import { Pencil, Upload, Camera, Bot, User, Loader2, Sparkles } from 'lucide-react';
+import { subjects } from '@/lib/data';
+import { useToast } from '@/hooks/use-toast';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { cn } from '@/lib/utils';
+import { ScrollArea } from '@/components/ui/scroll-area';
+
+const formSchema = z.object({
+  question: z.string().min(10, 'Please enter a question with at least 10 characters.'),
+});
+type FormValues = z.infer<typeof formSchema>;
 
 export default function HomeworkPage() {
+  const [answer, setAnswer] = useState<AiTutorOutput | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [question, setQuestion] = useState('');
+  const { toast } = useToast();
+
+  const { register, handleSubmit, reset, formState: { errors } } = useForm<FormValues>({
+    resolver: zodResolver(formSchema),
+  });
+
+  const socialScienceSubject = subjects.find(s => s.slug === 'social-science');
+
+  const onSubmit: SubmitHandler<FormValues> = async (data) => {
+    if (!socialScienceSubject) {
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: 'Social Science textbook content not found.',
+      });
+      return;
+    }
+
+    setIsLoading(true);
+    setQuestion(data.question);
+    setAnswer(null);
+
+    try {
+      const response = await aiTutor({
+        textbookContent: socialScienceSubject.textbookContent,
+        question: data.question,
+        subjectName: 'Social Science',
+      });
+      setAnswer(response);
+    } catch (error) {
+      console.error(error);
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: 'Could not get an answer. Please try again later.',
+      });
+    } finally {
+      setIsLoading(false);
+      reset();
+    }
+  };
+
   return (
     <div>
       <header className="mb-8">
         <h1 className="text-3xl font-bold font-headline">Homework Helper</h1>
-        <p className="text-muted-foreground">Get AI assistance for Class 10 Social homework</p>
+        <p className="text-muted-foreground">Get AI assistance for Class 10 Social Science homework</p>
       </header>
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Pencil className="w-6 h-6" />
-            <span>Ask Your Question</span>
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <Textarea
-            placeholder="Type your homework question here... (e.g., 'Solve this math problem', 'Explain this concept', 'Help me with this essay')"
-            className="min-h-[120px] text-base"
-          />
-          <div className="mt-4 flex flex-col sm:flex-row gap-2">
-            <Button>
-              Get AI Help
-            </Button>
-            <Button variant="outline">
-              <Upload className="mr-2" />
-              Upload Image
-            </Button>
-            <Button variant="outline">
-              <Camera className="mr-2" />
-              Take Photo
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Pencil className="w-6 h-6" />
+              <span>Ask Your Question</span>
+            </CardTitle>
+          </CardHeader>
+          <form onSubmit={handleSubmit(onSubmit)}>
+            <CardContent>
+              <Textarea
+                {...register('question')}
+                placeholder="Type your homework question here... (e.g., 'Explain the causes of World War I', 'What are the functions of the Prime Minister?')"
+                className="min-h-[150px] text-base"
+                disabled={isLoading}
+              />
+              {errors.question && <p className="text-sm text-destructive mt-2">{errors.question.message}</p>}
+              <div className="mt-4 flex flex-col sm:flex-row gap-2">
+                <Button type="submit" disabled={isLoading}>
+                  {isLoading ? <Loader2 className="mr-2 animate-spin" /> : <Sparkles className="mr-2" />}
+                  Get AI Help
+                </Button>
+                <Button variant="outline" disabled>
+                  <Upload className="mr-2" />
+                  Upload Image
+                </Button>
+                <Button variant="outline" disabled>
+                  <Camera className="mr-2" />
+                  Take Photo
+                </Button>
+              </div>
+            </CardContent>
+          </form>
+        </Card>
 
-      <section className="mt-8">
-        <h2 className="text-2xl font-bold font-headline mb-4">Recent Homework</h2>
-        <div className="text-center text-muted-foreground py-12 border rounded-lg">
-            <p>No recent activity.</p>
-        </div>
-      </section>
+        <Card>
+            <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                    <Bot className="w-6 h-6" />
+                    <span>AI Generated Answer</span>
+                </CardTitle>
+            </CardHeader>
+            <CardContent>
+                <ScrollArea className="h-[40vh] w-full rounded-md border p-4">
+                     {isLoading && (
+                        <div className="flex items-center gap-4">
+                            <Avatar>
+                                <AvatarFallback><Bot /></AvatarFallback>
+                            </Avatar>
+                            <div className="rounded-lg p-3 bg-secondary text-secondary-foreground">
+                                <Loader2 className="w-5 h-5 animate-spin" />
+                            </div>
+                        </div>
+                    )}
+
+                    {!isLoading && answer && (
+                       <div>
+                            <div className="flex justify-end items-start gap-4 mb-4">
+                                <div className="max-w-md rounded-lg p-3 bg-primary text-primary-foreground">
+                                    <p className="whitespace-pre-wrap">{question}</p>
+                                </div>
+                                <Avatar>
+                                    <AvatarFallback><User /></AvatarFallback>
+                                </Avatar>
+                            </div>
+                            <div className="flex items-start gap-4">
+                                <Avatar>
+                                    <AvatarFallback><Bot /></AvatarFallback>
+                                </Avatar>
+                                <div className="max-w-md rounded-lg p-3 bg-secondary text-secondary-foreground">
+                                    <p className="whitespace-pre-wrap">{answer.answer}</p>
+                                </div>
+                            </div>
+                       </div>
+                    )}
+                    
+                    {!isLoading && !answer && (
+                         <div className="flex flex-col items-center justify-center h-full text-center text-muted-foreground">
+                            <Bot className="w-12 h-12 mb-4" />
+                            <p>Your answer will appear here after you ask a question.</p>
+                        </div>
+                    )}
+                </ScrollArea>
+            </CardContent>
+        </Card>
+      </div>
     </div>
-  )
+  );
 }
