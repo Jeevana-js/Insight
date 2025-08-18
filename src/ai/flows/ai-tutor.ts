@@ -47,7 +47,7 @@ const prompt = ai.definePrompt({
 
 Your process must be as follows:
 1.  Carefully analyze the student's question and any provided image.
-2.  Search the provided "Textbook Content" to find passages that are directly relevant to answering the question.
+2.  Search the provided "Textbook Content" to find passages that are directly relevant to anwering the question.
 3.  From these relevant passages, select a few direct quotes that will serve as citations.
 4.  Identify the full chapter title (e.g., "History - Chapter 1: Outbreak of World War I and Its Aftermath") where the answer was found and set it in the 'chapter' output field.
 5.  Synthesize a detailed and comprehensive answer to the question, integrating information **only** from the quotes you selected. The answer should be elaborate and cover the topic in depth.
@@ -74,7 +74,8 @@ const aiTutorFlow = ai.defineFlow(
     const runWithModel = async (modelName: string) => {
       const { output } = await ai.generate({
         model: modelName,
-        prompt: prompt.compile(input) as string,
+        prompt: prompt.prompt, // Pass the prompt template string
+        input: input, // Pass the structured input
         output: { schema: AiTutorOutputSchema },
       });
       return output;
