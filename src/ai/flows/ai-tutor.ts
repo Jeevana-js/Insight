@@ -70,8 +70,38 @@ const aiTutorFlow = ai.defineFlow(
     inputSchema: AiTutorInputSchema,
     outputSchema: AiTutorOutputSchema,
   },
-  async input => {
-    const {output} = await prompt(input);
-    return output!;
+  async (input) => {
+    const runWithModel = async (modelName: string) => {
+      const { output } = await ai.generate({
+        model: modelName,
+        prompt: prompt.compile(input) as string,
+        output: { schema: AiTutorOutputSchema },
+      });
+      return output;
+    };
+
+    try {
+      const output = await runWithModel('gemini-1.5-flash');
+      if (!output) throw new Error("No output from AI Tutor");
+      return output;
+    } catch (err: any) {
+      if (err.message.includes("429")) {
+        console.warn("⚠️ Gemini 1.5 Flash quota exceeded. Falling back to gemini-1.0-pro...");
+        try {
+          const output = await runWithModel('gemini-1.0-pro');
+          if (!output) throw new Error("No output from fallback model");
+          return output;
+        } catch (fallbackErr) {
+          console.error("❌ Fallback model also failed:", fallbackErr);
+          return {
+            answer: "The system has reached its daily quota limits for the AI tutor. Please try again tomorrow or contact support if the issue persists.",
+            citations: [],
+            chapter: "System Limit Reached",
+          };
+        }
+      }
+      // If it's not a quota error, rethrow
+      throw err;
+    }
   }
 );
