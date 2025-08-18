@@ -35,6 +35,7 @@ const prompt = ai.definePrompt({
   name: 'generateQuizPrompt',
   input: {schema: GenerateQuizInputSchema},
   output: {schema: GenerateQuizOutputSchema},
+  model: 'googleai/gemini-1.0-pro',
   prompt: `You are a quiz generator. Your task is to create a set of multiple-choice questions based **only** on the provided official textbook content. You must not use any external knowledge.
 
 Create {{questionCount}} questions. For each question:
