@@ -34,7 +34,7 @@ export default function AITutorPage() {
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
 
-  const { register, handleSubmit, reset, formState: { errors }, trigger } = useForm<FormValues>({
+  const { register, handleSubmit, reset, formState: { errors }, getValues } = useForm<FormValues>({
     resolver: zodResolver(formSchema),
   });
 
@@ -78,13 +78,10 @@ export default function AITutorPage() {
     }
   };
   
-  const handleKeyDown = async (event: React.KeyboardEvent<HTMLInputElement>) => {
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (event.key === 'Enter' && !event.shiftKey) {
       event.preventDefault();
-      const isValid = await trigger('question');
-      if (isValid) {
-        handleSubmit(onSubmit)();
-      }
+      handleSubmit(onSubmit)();
     }
   };
 

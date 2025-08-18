@@ -27,7 +27,7 @@ export default function HomeworkPage() {
   const [question, setQuestion] = useState('');
   const { toast } = useToast();
 
-  const { register, handleSubmit, reset, formState: { errors }, trigger } = useForm<FormValues>({
+  const { register, handleSubmit, reset, formState: { errors } } = useForm<FormValues>({
     resolver: zodResolver(formSchema),
   });
 
@@ -67,13 +67,10 @@ export default function HomeworkPage() {
     }
   };
 
-  const handleKeyDown = async (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (event.key === 'Enter' && !event.shiftKey) {
       event.preventDefault();
-      const isValid = await trigger('question');
-      if (isValid) {
-        handleSubmit(onSubmit)();
-      }
+      handleSubmit(onSubmit)();
     }
   };
 
