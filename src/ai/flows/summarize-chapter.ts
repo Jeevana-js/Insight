@@ -31,7 +31,6 @@ const prompt = ai.definePrompt({
   name: 'summarizeChapterPrompt',
   input: {schema: SummarizeChapterInputSchema},
   output: {schema: SummarizeChapterOutputSchema},
-  model: 'googleai/gemini-1.0-pro',
   prompt: `You are an expert in creating educational content. From the following textbook chapter, please generate:
 1.  A concise summary of the main topics, presented as a list of bullet points.
 2.  A list of 3-5 key highlights.
