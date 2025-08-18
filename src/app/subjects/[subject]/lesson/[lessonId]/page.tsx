@@ -7,11 +7,12 @@ import { useMemo, useState, useEffect } from 'react';
 import { summarizeChapter, type SummarizeChapterOutput } from '@/ai/flows/summarize-chapter';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, BookOpen, Lightbulb, ListChecks, Star, Loader2, CheckCircle } from 'lucide-react';
+import { ArrowLeft, BookOpen, Lightbulb, ListChecks, Star, Loader2, CheckCircle, FileQuestion } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useProgress } from '@/hooks/use-progress';
 import { cn } from '@/lib/utils';
 import { Skeleton } from '@/components/ui/skeleton';
+import Link from 'next/link';
 
 type Topic = {
   id: string;
@@ -189,19 +190,31 @@ export default function LessonPage() {
         </div>
       </div>
       
-       <div className="mt-8 flex justify-between items-center">
-         <Button onClick={handlePrevLesson} disabled={currentIndex === 0}>
-           <ArrowLeft className="mr-2" />
-           Previous Lesson
-         </Button>
-         <Button onClick={() => toggleLesson(currentTopic.id)} variant={isCompleted ? 'secondary' : 'default'}>
-            <CheckCircle className="mr-2" />
-            {isCompleted ? 'Mark as Incomplete' : 'Mark as Complete'}
-        </Button>
-         <Button onClick={handleNextLesson} disabled={currentIndex === topics.length - 1}>
-           Next Lesson
-           <ArrowLeft className="ml-2 transform rotate-180" />
-         </Button>
+       <div className="mt-8 grid grid-cols-3 items-center gap-4">
+         <div className="text-left">
+           <Button onClick={handlePrevLesson} disabled={currentIndex === 0}>
+             <ArrowLeft className="mr-2" />
+             Previous Lesson
+           </Button>
+         </div>
+         <div className="text-center flex flex-col gap-2">
+             <Button onClick={() => toggleLesson(currentTopic.id)} variant={isCompleted ? 'secondary' : 'default'} className="w-full">
+                <CheckCircle className="mr-2" />
+                {isCompleted ? 'Mark as Incomplete' : 'Mark as Complete'}
+            </Button>
+             <Button asChild variant="outline" className="w-full">
+                <Link href={{ pathname: `/dashboard/quizzes/lesson`, query: { lessonId: currentTopic.id, subject: subject.slug } }}>
+                    <FileQuestion className="mr-2" />
+                    Take Quiz
+                </Link>
+            </Button>
+         </div>
+         <div className="text-right">
+           <Button onClick={handleNextLesson} disabled={currentIndex === topics.length - 1}>
+             Next Lesson
+             <ArrowLeft className="ml-2 transform rotate-180" />
+           </Button>
+         </div>
       </div>
     </div>
   );
