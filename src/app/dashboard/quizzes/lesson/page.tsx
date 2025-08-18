@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { CheckCircle, Loader2, XCircle, RefreshCw, ArrowRight, ArrowLeft } from 'lucide-react';
@@ -76,6 +76,13 @@ export default function LessonQuizPage() {
       setIsLoading(false);
     }
   };
+  
+  useEffect(() => {
+    if (lesson) {
+        handleGenerateQuiz();
+    }
+  }, [lesson]);
+
 
   const handleAnswerSubmit = () => {
     if (selectedAnswer === null) {
@@ -105,28 +112,6 @@ export default function LessonQuizPage() {
 
   if (!lesson || !subject) {
     return notFound();
-  }
-
-  if (!quizData && !isLoading) {
-    return (
-        <Card className="max-w-2xl mx-auto text-center">
-            <CardHeader>
-                <CardTitle className="font-headline text-2xl">Quiz for: {lesson.title}</CardTitle>
-            </CardHeader>
-            <CardContent>
-                <p className="text-muted-foreground mb-4">Test your knowledge on the content from this lesson.</p>
-                <Button onClick={handleGenerateQuiz}>Start 5-Question Quiz</Button>
-            </CardContent>
-            <CardFooter>
-                 <Button asChild variant="ghost">
-                    <a onClick={() => router.back()} className="cursor-pointer">
-                      <ArrowLeft className="mr-2" />
-                      Back to Lesson
-                    </a>
-                </Button>
-            </CardFooter>
-        </Card>
-    )
   }
   
   if (isLoading) {
