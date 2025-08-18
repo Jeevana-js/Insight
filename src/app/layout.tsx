@@ -5,8 +5,8 @@ import { cn } from '@/lib/utils';
 import { ProgressProvider } from '@/hooks/use-progress';
 
 export const metadata: Metadata = {
-  title: 'Class 10 Tutor',
-  description: 'An AI-powered tutor for Class 10 students.',
+  title: 'InsightsLM',
+  description: 'An AI-powered learning platform.',
 };
 
 export default function RootLayout({

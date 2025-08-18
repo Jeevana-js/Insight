@@ -91,7 +91,7 @@ export default function AITutorPage() {
       <CardHeader className="flex flex-row justify-between items-center">
         <div>
             <CardTitle className="font-headline text-2xl">AI Tutor</CardTitle>
-            <p className="text-muted-foreground">Class 10</p>
+            <p className="text-muted-foreground">Powered by InsightsLM</p>
         </div>
          <Badge variant={selectedSubject ? 'default' : 'secondary'}>
             {selectedSubject ? 'Online' : 'Offline'}
@@ -124,7 +124,7 @@ export default function AITutorPage() {
                     <AvatarFallback><Bot /></AvatarFallback>
                   </Avatar>
                   <div className="max-w-md rounded-lg p-3 bg-secondary text-secondary-foreground">
-                    <p className="whitespace-pre-wrap">Hello! I'm your AI tutor for Class 10. Please select a subject first to get personalized help with your Samacheer Kalvi curriculum.</p>
+                    <p className="whitespace-pre-wrap">Hello! I'm your AI tutor from InsightsLM. Please select a subject first to get personalized help with your Samacheer Kalvi curriculum.</p>
                 </div>
               </div>
             )}

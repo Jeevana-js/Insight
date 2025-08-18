@@ -19,7 +19,7 @@ export default function SelectClassPage() {
       <header className="flex items-center justify-between p-4 sm:p-6 border-b">
         <div className="flex items-center gap-2">
           <Book className="w-6 h-6 text-primary" />
-          <h1 className="text-xl font-bold font-headline">Class 10 Tutor</h1>
+          <h1 className="text-xl font-bold font-headline">InsightsLM</h1>
         </div>
         <Button asChild>
           <Link href="/login">Logout</Link>
@@ -63,7 +63,7 @@ export default function SelectClassPage() {
       </main>
 
        <footer className="text-center p-4 text-muted-foreground text-sm border-t">
-          &copy; {new Date().getFullYear()} Class 10 Tutor. All rights reserved.
+          &copy; {new Date().getFullYear()} InsightsLM. All rights reserved.
       </footer>
     </div>
   );

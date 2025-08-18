@@ -62,7 +62,7 @@ export default function LoginPage() {
           <div className="flex justify-center mb-4">
             <BookOpenCheck className="w-12 h-12 text-primary" />
           </div>
-          <CardTitle className="text-2xl text-center font-headline">Login to Class 10 Tutor</CardTitle>
+          <CardTitle className="text-2xl text-center font-headline">Login to InsightsLM</CardTitle>
           <CardDescription className="text-center">
             Enter your email below to login to your account
           </CardDescription>
