@@ -28,11 +28,10 @@ export default function SelectClassPage() {
       </header>
 
       <main className="flex-grow flex flex-col items-center justify-center p-4 sm:p-6 lg:p-8">
-        <section className="w-full max-w-6xl mx-auto py-12 md:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-             <div className="text-center lg:text-left">
+        <section className="w-full max-w-6xl mx-auto py-12 md:py-20 text-center">
+          
                 <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold font-headline mb-4 leading-tight">Welcome to Class 10</h2>
-                 <p className="text-lg sm:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto lg:mx-0">
+                 <p className="text-lg sm:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
                     Your AI-powered learning assistant for the Samacheer Kalvi curriculum is ready. Dive in and start learning smarter.
                 </p>
                 <Button asChild size="lg" className="rounded-full">
@@ -40,18 +39,7 @@ export default function SelectClassPage() {
                     Explore Dashboard <ArrowRight className="ml-2" />
                   </Link>
                 </Button>
-            </div>
-            <div className="flex justify-center">
-                <Image 
-                  src="https://placehold.co/600x400.png" 
-                  alt="Students learning" 
-                  width={600} 
-                  height={400}
-                  data-ai-hint="education learning"
-                  className="rounded-xl shadow-2xl"
-                />
-            </div>
-          </div>
+            
         </section>
 
          <section className="w-full max-w-6xl mx-auto py-12 md:py-20">
