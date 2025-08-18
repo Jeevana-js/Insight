@@ -4,19 +4,22 @@ import { useState } from 'react';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { aiTutor } from '@/ai/flows/ai-tutor';
+import { aiTutor, type AiTutorOutput } from '@/ai/flows/ai-tutor';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Bot, Loader2, Send, User } from 'lucide-react';
+import { Bot, Loader2, Send, User, MessageSquareQuote, Bookmark } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
+import type { Subject } from '@/lib/data';
 
 type Message = {
   role: 'user' | 'assistant';
   content: string;
+  citations?: string[];
+  chapter?: string;
 };
 
 const formSchema = z.object({
@@ -24,7 +27,7 @@ const formSchema = z.object({
 });
 type FormValues = z.infer<typeof formSchema>;
 
-export default function AITutorClient({ textbookContent }: { textbookContent: string }) {
+export default function AITutorClient({ subject }: { subject: Subject }) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
@@ -41,12 +44,13 @@ export default function AITutorClient({ textbookContent }: { textbookContent: st
 
     try {
       const response = await aiTutor({
-        textbookContent: textbookContent,
+        textbookContent: subject.textbookContent,
         question: data.question,
+        subjectName: subject.name,
       });
 
       if (response.answer) {
-        const assistantMessage: Message = { role: 'assistant', content: response.answer };
+        const assistantMessage: Message = { role: 'assistant', content: response.answer, citations: response.citations, chapter: response.chapter };
         setMessages((prev) => [...prev, assistantMessage]);
       } else {
         throw new Error("Failed to get a response from the AI tutor.");
@@ -63,11 +67,18 @@ export default function AITutorClient({ textbookContent }: { textbookContent: st
       setIsLoading(false);
     }
   };
+  
+    const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === 'Enter' && !event.shiftKey) {
+      event.preventDefault();
+      handleSubmit(onSubmit)();
+    }
+  };
 
   return (
     <Card className="w-full max-w-3xl mx-auto">
       <CardHeader>
-        <CardTitle className="font-headline text-2xl">AI Tutor</CardTitle>
+        <CardTitle className="font-headline text-2xl">AI Tutor for {subject.name}</CardTitle>
       </CardHeader>
       <CardContent>
         <ScrollArea className="h-[50vh] w-full rounded-md border p-4 pr-6">
@@ -93,13 +104,37 @@ export default function AITutorClient({ textbookContent }: { textbookContent: st
                 )}
                 <div
                   className={cn(
-                    "max-w-md rounded-lg p-3",
+                    "max-w-xl rounded-lg p-3",
                     message.role === 'user'
                       ? "bg-primary text-primary-foreground"
                       : "bg-secondary text-secondary-foreground"
                   )}
                 >
                   <p className="whitespace-pre-wrap">{message.content}</p>
+                   {message.chapter && (
+                     <div className="mt-4 p-3 rounded-md bg-background/50">
+                        <h4 className="font-semibold mb-2 flex items-center gap-2 text-sm">
+                            <Bookmark className="w-4 h-4" />
+                            Source Chapter
+                        </h4>
+                        <p className="text-sm text-muted-foreground">{message.chapter}</p>
+                     </div>
+                   )}
+                   {message.citations && message.citations.length > 0 && (
+                    <div className="mt-4">
+                      <h4 className="font-semibold mb-2 flex items-center gap-2">
+                        <MessageSquareQuote className="w-4 h-4" />
+                        Source Citations
+                      </h4>
+                      <div className="space-y-2">
+                        {message.citations.map((citation, i) => (
+                           <blockquote key={i} className="border-l-4 border-muted-foreground/50 pl-4 text-sm text-muted-foreground italic">
+                            {citation}
+                          </blockquote>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
                 {message.role === 'user' && (
                   <Avatar>
@@ -126,7 +161,8 @@ export default function AITutorClient({ textbookContent }: { textbookContent: st
           <div className="flex-1">
             <Input
               {...register('question')}
-              placeholder="Ask anything from the textbook..."
+              onKeyDown={handleKeyDown}
+              placeholder={`Ask anything from ${subject.name}...`}
               disabled={isLoading}
               className="bg-card"
             />
