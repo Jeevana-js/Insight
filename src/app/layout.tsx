@@ -3,16 +3,11 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 import { cn } from '@/lib/utils';
 import { ProgressProvider } from '@/hooks/use-progress';
-import { Inter, Space_Grotesk } from 'next/font/google';
+import { Noto_Serif } from 'next/font/google';
 
-const inter = Inter({
+const notoSerif = Noto_Serif({
   subsets: ['latin'],
-  variable: '--font-inter',
-});
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
-  variable: '--font-space-grotesk',
+  variable: '--font-noto-serif',
 });
 
 
@@ -27,7 +22,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
+    <html lang="en" className={`${notoSerif.variable}`}>
       <head>
       </head>
       <body className={cn("font-body antialiased", "min-h-screen")}>

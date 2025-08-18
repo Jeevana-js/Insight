@@ -10,8 +10,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['Inter', 'sans-serif'],
-        headline: ['"Space Grotesk"', 'sans-serif'],
+        body: ['"Noto Serif"', 'serif'],
+        headline: ['"Noto Serif"', 'serif'],
         code: ['monospace'],
       },
       colors: {
