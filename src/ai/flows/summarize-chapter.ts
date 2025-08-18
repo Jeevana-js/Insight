@@ -16,7 +16,7 @@ const SummarizeChapterInputSchema = z.object({
 export type SummarizeChapterInput = z.infer<typeof SummarizeChapterInputSchema>;
 
 const SummarizeChapterOutputSchema = z.object({
-  summary: z.array(z.string()).describe('A concise summary of the chapter as a list of key points.'),
+  summary: z.array(z.string()).describe('A concise summary of the chapter as a list of bullet points.'),
   highlights: z.array(z.string()).describe('A list of key highlights from the chapter.'),
   importantPoints: z.array(z.string()).describe('A list of important points or facts from the chapter.'),
 });
