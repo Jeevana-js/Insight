@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import Link from 'next/link';
@@ -23,7 +24,7 @@ type CategorizedTopics = {
   [key: string]: Topic[];
 };
 
-const CategoryCard = ({ category, topics }: { category: string, topics: Topic[] }) => {
+const CategoryCard = ({ category, topics, subjectSlug }: { category: string, topics: Topic[], subjectSlug: string }) => {
     const { completedLessons, isLoaded } = useProgress();
 
     const { progressPercentage, completedCount } = useMemo(() => {
@@ -64,7 +65,7 @@ const CategoryCard = ({ category, topics }: { category: string, topics: Topic[] 
                 <ScrollArea className="flex-grow h-64 pr-4">
                     <div className="space-y-2">
                         {topics.map((topic, index) => (
-                            <Link href={`/subjects/social-science/lesson/${topic.id}`} key={topic.id} passHref>
+                            <Link href={`/subjects/${subjectSlug}/lesson/${topic.id}`} key={topic.id} passHref>
                                <div className="flex items-center justify-between p-3 rounded-md bg-secondary/50 hover:bg-secondary transition-colors cursor-pointer">
                                     <div className="flex items-center gap-4">
                                         <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-secondary-foreground ${completedLessons[topic.id] ? 'bg-primary' : 'bg-muted'}`}>
@@ -79,11 +80,15 @@ const CategoryCard = ({ category, topics }: { category: string, topics: Topic[] 
                     </div>
                 </ScrollArea>
                 <div className="mt-6 flex gap-2">
-                    <Button className="w-full">
-                        <Book className="mr-2" /> Start Learning
+                    <Button asChild className="w-full">
+                        <Link href={`/subjects/${subjectSlug}/lesson/${topics[0].id}`}>
+                            <Book className="mr-2" /> Start Learning
+                        </Link>
                     </Button>
-                    <Button variant="outline" size="icon">
-                        <FileText />
+                    <Button variant="outline" size="icon" asChild>
+                        <Link href="/dashboard/textbooks">
+                          <FileText />
+                        </Link>
                     </Button>
                 </div>
             </CardContent>
@@ -107,12 +112,16 @@ export default function SubjectPage() {
     .map(paragraph => {
       const lines = paragraph.split('\n');
       const title = lines[0].trim();
+      const [category, ...titleParts] = title.split(' - ');
+      const cleanTitle = titleParts.join(' - ');
+      if (!category || !cleanTitle) return null;
+      const id = `${subject.slug}-${category.toLowerCase().replace(/\s+/g, '-')}-${cleanTitle.toLowerCase().replace(/\s+/g, '-')}`;
       return {
-        id: `${subject.slug}-${title.toLowerCase().replace(/\s+/g, '-')}`,
-        title: title,
+        id: id,
+        title: title, // keep original title for categorization
         content: lines.slice(1).join('\n').trim(),
       };
-    }).filter(topic => topic.content), [subject]);
+    }).filter((topic): topic is Topic => topic !== null && !!topic.content), [subject]);
 
   const categorizedTopics: CategorizedTopics = useMemo(() => 
     topics.reduce((acc: CategorizedTopics, topic) => {
@@ -120,13 +129,13 @@ export default function SubjectPage() {
       const cleanTitle = titleParts.join(' - ');
        if (!category || !cleanTitle) return acc;
       
-      const topicId = `${subject.slug}-${category.toLowerCase().replace(/\s+/g, '-')}-${cleanTitle.toLowerCase().replace(/\s+/g, '-')}`;
+      const topicWithCleanTitle = { ...topic, title: cleanTitle };
       if (!acc[category]) {
         acc[category] = [];
       }
-      acc[category].push({ ...topic, title: cleanTitle, id: topicId });
+      acc[category].push(topicWithCleanTitle);
       return acc;
-    }, {}), [topics, subject.slug]);
+    }, {}), [topics]);
 
     const { totalLessons, progressPercentage, totalDuration } = useMemo(() => {
         if (!isLoaded) return { totalLessons: 0, progressPercentage: 0, totalDuration: 0 };
@@ -205,7 +214,7 @@ export default function SubjectPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {Object.entries(categorizedTopics).map(([category, categoryTopics]) => (
-          <CategoryCard key={category} category={category} topics={categoryTopics} />
+          <CategoryCard key={category} category={category} topics={categoryTopics} subjectSlug={subject.slug} />
         ))}
       </div>
     </div>
