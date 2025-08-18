@@ -120,85 +120,165 @@ export const subjects: Subject[] = [
     icon: Globe,
     textbookContent: `
       History - Outbreak of World War I and Its Aftermath
-      This chapter analyzes the causes of the First World War, including the rise of aggressive nationalism, imperialism, and the system of alliances. It covers the course of the war, the Russian Revolution, the entry of the USA, and the Treaty of Versailles. The chapter concludes with the formation and impact of the League of Nations.
+      This chapter analyzes the causes of the First World War.
+      It covers the rise of aggressive nationalism, imperialism, and the system of alliances.
+      The course of the war, the Russian Revolution, and the entry of the USA are discussed.
+      The chapter concludes with the Treaty of Versailles and the formation of the League of Nations.
 
       History - The World between two World Wars
-      This chapter explores the major global developments between 1919 and 1939. Key topics include the Great Depression and its impact, the rise of fascism in Italy under Mussolini, Nazism in Germany under Hitler, and the anti-colonial movements that began to gain momentum across Asia and Africa during this period.
+      This chapter explores major global developments between 1919 and 1939.
+      Key topics include the Great Depression and its worldwide impact.
+      It covers the rise of fascism in Italy under Mussolini and Nazism in Germany under Hitler.
+      The anti-colonial movements that gained momentum in Asia and Africa are also examined.
 
       History - World War II
-      This chapter details the causes, course, and consequences of the Second World War. It examines the aggressive policies of the Axis powers, the concept of appeasement, and key events like the invasion of Poland, the Battle of Britain, and the attack on Pearl Harbor. The chapter concludes with the defeat of the Axis powers and the devastating effects of the war, including the Holocaust.
+      This chapter details the causes, course, and consequences of the Second World War.
+      It examines the aggressive policies of the Axis powers and the policy of appeasement.
+      Key events like the invasion of Poland, the Battle of Britain, and the attack on Pearl Harbor are covered.
+      The chapter concludes with the defeat of the Axis powers and the devastating effects of the war, including the Holocaust.
 
       History - The World after World War II
-      This chapter deals with the post-war period, focusing on the Cold War between the USA and the USSR. It covers the formation of military alliances like NATO and the Warsaw Pact, the Non-Aligned Movement, and key events like the Korean and Vietnam Wars. It also discusses the disintegration of the Soviet Union.
+      This chapter deals with the post-war period, focusing on the Cold War.
+      It covers the rivalry between the USA and the USSR.
+      The formation of military alliances like NATO and the Warsaw Pact is discussed.
+      It also examines the Non-Aligned Movement and key conflicts like the Korean and Vietnam Wars.
+      The chapter concludes with the disintegration of the Soviet Union.
 
       History - Social and Religious Reform Movements in the 19th Century
-      This chapter highlights the efforts of various reformers to address social evils and religious superstitions in 19th-century India. It covers the contributions of figures like Raja Ram Mohan Roy, Ishwar Chandra Vidyasagar, and Swami Dayanand Saraswati, and movements like the Brahmo Samaj and Arya Samaj.
+      This chapter highlights efforts to reform Indian society and religion in the 19th century.
+      It covers the contributions of reformers like Raja Ram Mohan Roy and Ishwar Chandra Vidyasagar.
+      The work of Swami Dayanand Saraswati and movements like the Brahmo Samaj and Arya Samaj are detailed.
 
       History - Early Revolts against British Rule in Tamil Nadu
-      This chapter focuses on the early resistance to British colonialism in the region of Tamil Nadu. It covers the Palaiyakkarar (Poligar) Wars, highlighting the roles of figures like Puli Thevar, Veerapandiya Kattabomman, and the Marudhu brothers. It also discusses the Vellore Mutiny of 1806 as a significant early uprising against the British.
+      This chapter focuses on early resistance to British rule in Tamil Nadu.
+      It covers the Palaiyakkarar (Poligar) Wars.
+      The roles of key figures like Puli Thevar, Veerapandiya Kattabomman, and the Marudhu brothers are highlighted.
+      It also discusses the Vellore Mutiny of 1806 as an important early uprising.
 
       History - Anti-Colonial Movements and the Birth of Nationalism
-      This chapter provides a broader view of the rise of nationalism in India. It examines the causes for the rise of nationalism, the formation of early political associations, and the founding of the Indian National Congress. It discusses the contributions of early nationalist leaders and the socio-economic impact of British rule that fueled the movement.
+      This chapter explains the rise of nationalism in India.
+      It examines the causes for the rise of nationalism.
+      The formation of early political associations and the Indian National Congress are discussed.
+      The contributions of early nationalist leaders are highlighted.
+      The chapter also analyzes the socio-economic impact of British rule.
 
       History - Nationalism: Gandhian Phase
-      This chapter covers the period when Mahatma Gandhi led the Indian freedom struggle. It details his methods of non-violent resistance (Satyagraha) and key movements like the Non-Cooperation Movement, the Civil Disobedience Movement (including the Dandi Salt March), and the Quit India Movement.
+      This chapter covers the period of the Indian freedom struggle led by Mahatma Gandhi.
+      It details his method of non-violent resistance, Satyagraha.
+      Key movements like the Non-Cooperation Movement and the Civil Disobedience Movement are explained.
+      The chapter also covers the Dandi Salt March and the Quit India Movement.
 
       History - Freedom Struggle in Tamil Nadu
-      This chapter focuses on the significant role played by Tamil Nadu in the Indian independence movement. It highlights the contributions of nationalist leaders from the region, such as C. Rajagopalachari, K. Kamaraj, and Tiruppur Kumaran. It also covers events like the Vedaranyam Salt Satyagraha and the role of the press in mobilizing public opinion.
+      This chapter focuses on Tamil Nadu's role in the Indian independence movement.
+      It highlights the contributions of nationalist leaders from the region.
+      Key figures discussed include C. Rajagopalachari, K. Kamaraj, and Tiruppur Kumaran.
+      Events like the Vedaranyam Salt Satyagraha are covered.
+      The role of the press in mobilizing public opinion is also examined.
 
       History - Social Transformation in Tamil Nadu
-      This chapter examines the social reform movements that shaped modern Tamil Nadu. It discusses the Dravidian movement, the contributions of leaders like Periyar E.V. Ramasamy and C.N. Annadurai, and their efforts towards social equality, women's rights, and the eradication of caste-based discrimination.
+      This chapter examines the social reform movements in Tamil Nadu.
+      It discusses the Dravidian movement and its impact.
+      The contributions of leaders like Periyar E.V. Ramasamy and C.N. Annadurai are highlighted.
+      Their efforts towards social equality, women's rights, and eradicating caste discrimination are detailed.
 
       Geography - India - Location, Relief and Drainage
-      This section provides a comprehensive overview of India's geographical features. It details India's location on the globe, its major physical divisions (the Himalayas, the Great Northern Plains, the Peninsular Plateau, the Coastal Plains, and the Islands), and the main river systems (the Himalayan rivers and the Peninsular rivers).
+      This section provides an overview of India's geography.
+      It details India's location, size, and boundaries.
+      The major physical divisions like the Himalayas, Northern Plains, and Peninsular Plateau are described.
+      It also covers the main river systems of India, including Himalayan and Peninsular rivers.
 
       Geography - Climate and Natural Vegetation of India
-      This chapter focuses on the factors influencing India's climate, including the monsoon seasons (South-West and North-East). It also describes the different types of natural vegetation found across the country, from tropical evergreen forests to mangrove forests, and their distribution.
+      This chapter focuses on India's climate and vegetation.
+      It explains the factors influencing the climate and the different seasons.
+      The monsoon system (South-West and North-East) is detailed.
+      It describes the various types of natural vegetation, from tropical evergreen to desert and mountain forests.
 
       Geography - India - Agriculture
-      This chapter examines the backbone of the Indian economy. It discusses the types of farming, major crops (food crops, cash crops), and agricultural seasons (Kharif, Rabi). It also covers key developments like the Green Revolution and the challenges faced by Indian agriculture.
+      This chapter examines Indian agriculture.
+      It discusses types of farming, agricultural seasons (Kharif, Rabi, Zaid), and major crops.
+      Both food crops (rice, wheat) and cash crops (cotton, sugarcane) are covered.
+      The chapter also looks at the Green Revolution and modern agricultural challenges.
 
       Geography - India - Resources and Industries
-      This chapter deals with India's rich mineral and energy resources, their distribution, and importance. It also provides an overview of major industries like iron and steel, cotton textiles, and software, discussing their location factors and contribution to the economy.
+      This chapter deals with India's resources and industries.
+      It covers the distribution of mineral and energy resources like iron ore, coal, and petroleum.
+      It provides an overview of major industries such as iron and steel, cotton textiles, and information technology.
+      Factors for the location of these industries are also discussed.
 
       Geography - India - Population, Transport, Communication & Trade
-      This chapter analyzes India's demographic profile, including population distribution, density, and growth. It also covers the major modes of transport (roadways, railways, waterways, airways) and communication, and discusses the composition and direction of India's foreign trade.
+      This chapter analyzes India's demographic features.
+      It covers population distribution, density, growth, and composition.
+      The major modes of transport—roadways, railways, waterways, and airways—are detailed.
+      It also discusses the communication network and India's foreign trade.
 
       Geography - Physical Geography of Tamil Nadu
-      This lesson focuses on the physical features of the state of Tamil Nadu. It covers its location, boundaries, major physiographic divisions, and drainage systems, including key rivers like the Cauvery and Vaigai. It also discusses the climate and soils of the state.
+      This lesson focuses on the physical geography of Tamil Nadu.
+      It covers the state's location, boundaries, and physiographic divisions.
+      The drainage system, including major rivers like Cauvery and Vaigai, is described.
+      It also discusses the climate, soils, and natural vegetation of the state.
 
       Geography - Human Geography of Tamil Nadu
-      This lesson explores the human aspects of Tamil Nadu's geography. Topics include agriculture, major crops, mineral resources, industries, and population distribution within the state. It also touches upon the transport and communication network of Tamil Nadu.
+      This lesson explores the human geography of Tamil Nadu.
+      It covers agriculture, major crops, and water resources.
+      Mineral and industrial resources are examined.
+      The chapter also discusses population distribution and transport networks within the state.
 
       Civics - Indian Constitution
-      This chapter focuses on the making of the Indian Constitution and its salient features. It explains the preamble and key principles like sovereignty, socialism, secularism, and democracy. It also details the fundamental rights and duties of Indian citizens and the Directive Principles of State Policy.
+      This chapter details the making and features of the Indian Constitution.
+      It explains the Preamble and its key ideals.
+      It covers fundamental rights, fundamental duties, and Directive Principles of State Policy.
+      The chapter highlights the constitution's unique features like its length and blend of rigidity and flexibility.
 
       Civics - Central Government
-      This chapter explains the structure and functions of the Union Executive, which includes the President, Vice-President, and the Council of Ministers headed by the Prime Minister. It also covers the Union Legislature (Parliament), detailing the composition and powers of the Lok Sabha and Rajya Sabha.
+      This chapter explains the structure of the Union Government.
+      It covers the Union Executive: the President, Vice-President, and the Prime Minister with the Council of Ministers.
+      It also details the Union Legislature (Parliament), including the Lok Sabha and Rajya Sabha.
 
       Civics - State Government
-      This chapter describes the machinery of government at the state level. It details the roles and powers of the Governor, the Chief Minister, and the State Council of Ministers. It also explains the structure and functions of the State Legislature (Vidhan Sabha and Vidhan Parishad).
+      This chapter describes the government structure at the state level.
+      It explains the roles of the Governor and the Chief Minister with the Council of Ministers.
+      The structure and functions of the State Legislature (Vidhan Sabha and Vidhan Parishad) are detailed.
 
       Civics - India's Foreign Policy
-      This chapter provides an overview of the principles and objectives of India's foreign policy. It discusses concepts like Panchsheel, the Non-Aligned Movement (NAM), and India's relationship with its neighbors and major world powers.
+      This chapter provides an overview of India's foreign policy.
+      It discusses the basic principles, including Panchsheel.
+      The policy of Non-Alignment and India's role in the Non-Aligned Movement (NAM) are highlighted.
+      It also provides a brief on India's relationship with its neighbors.
 
       Civics - India's International Relations
-      This chapter delves deeper into India's engagement with the world. It covers India's role in international organizations like the UN and SAARC. It also discusses contemporary issues in international relations and India's stance on them.
+      This chapter examines India's relationships with other countries.
+      It covers India's role in international organizations like the UN, SAARC, and BRICS.
+      It also discusses contemporary issues and India's stance on global matters.
 
       Economics - Gross Domestic Product (GDP) and its Growth
-      This chapter introduces the concept of Gross Domestic Product (GDP) as a measure of a country's economic output. It explains the different methods of calculating GDP and discusses the composition and growth of different sectors of the Indian economy.
+      This chapter introduces the concept of GDP.
+      It explains what GDP is and how it is measured.
+      The different sectors of the economy (primary, secondary, tertiary) are discussed.
+      The chapter analyzes the contribution of each sector to India's GDP and economic growth.
 
       Economics - Globalization and Trade
-      This chapter explores the concept of globalization, its history, and its impact on the Indian economy. It discusses the role of Multinational Corporations (MNCs) and the importance of international trade, highlighting the functions of organizations like the World Trade Organization (WTO).
+      This chapter explores globalization and its impact.
+      It defines globalization and discusses the role of Multinational Corporations (MNCs).
+      The importance of international trade is explained.
+      It also covers the functions of the World Trade Organization (WTO).
 
       Economics - Food Security and Nutrition
-      This chapter addresses the challenge of ensuring food for all. It explains the concept of food security, the role of the government in procuring and distributing food grains (Public Distribution System), and the importance of nutrition for public health.
+      This chapter addresses the concept of food security.
+      It explains the different dimensions of food security.
+      The role of the government, including the Public Distribution System (PDS), is discussed.
+      The chapter also highlights the importance of nutrition for public health.
 
       Economics - Government and Taxes
-      This chapter explains the role of the government in the economy and the importance of taxation. It discusses the different types of taxes (direct and indirect) and the reasons why governments levy them. It also touches upon the concept of the government budget.
+      This chapter explains the role of government and taxation.
+      It discusses why the government needs to levy taxes.
+      The different types of taxes, such as direct and indirect taxes, are detailed.
+      The chapter provides a basic understanding of the government budget.
 
       Economics - Industrial Clusters in Tamil Nadu
-      This chapter focuses on the industrial landscape of the state. It identifies major industrial clusters, such as the textile cluster in Tiruppur and the automotive cluster in Chennai, and analyzes the factors contributing to their growth and significance.
+      This chapter focuses on the industrial landscape of Tamil Nadu.
+      It defines what industrial clusters are.
+      Major clusters like the textile cluster in Tiruppur and the automotive cluster in Chennai are highlighted.
+      The factors contributing to the growth of these clusters are analyzed.
     `,
   },
   {
