@@ -11,7 +11,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { Bot, Loader2, Send, User, BookOpen, MessageSquareQuote } from 'lucide-react';
+import { Bot, Loader2, Send, User, BookOpen, MessageSquareQuote, Bookmark } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 import { subjects, Subject } from '@/lib/data';
@@ -22,6 +22,7 @@ type Message = {
   role: 'user' | 'assistant';
   content: string;
   citations?: string[];
+  chapter?: string;
 };
 
 const formSchema = z.object({
@@ -61,7 +62,7 @@ export default function AITutorPage() {
       });
 
       if (response.answer) {
-        const assistantMessage: Message = { role: 'assistant', content: response.answer, citations: response.citations };
+        const assistantMessage: Message = { role: 'assistant', content: response.answer, citations: response.citations, chapter: response.chapter };
         setMessages((prev) => [...prev, assistantMessage]);
       } else {
         throw new Error("Failed to get a response from the AI tutor.");
@@ -150,6 +151,15 @@ export default function AITutorPage() {
                   )}
                 >
                   <p className="whitespace-pre-wrap">{message.content}</p>
+                   {message.chapter && (
+                     <div className="mt-4 p-3 rounded-md bg-background/50">
+                        <h4 className="font-semibold mb-2 flex items-center gap-2 text-sm">
+                            <Bookmark className="w-4 h-4" />
+                            Source Chapter
+                        </h4>
+                        <p className="text-sm text-muted-foreground">{message.chapter}</p>
+                     </div>
+                   )}
                    {message.citations && message.citations.length > 0 && (
                     <div className="mt-4">
                       <h4 className="font-semibold mb-2 flex items-center gap-2">

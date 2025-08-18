@@ -9,7 +9,7 @@ import { aiTutor, type AiTutorOutput } from '@/ai/flows/ai-tutor';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
-import { Pencil, Upload, Bot, User, Loader2, Sparkles, MessageSquareQuote } from 'lucide-react';
+import { Pencil, Upload, Bot, User, Loader2, Sparkles, MessageSquareQuote, Bookmark } from 'lucide-react';
 import { subjects } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
@@ -180,6 +180,15 @@ export default function HomeworkPage() {
                                 </Avatar>
                                 <div className="max-w-xl rounded-lg p-3 bg-secondary text-secondary-foreground">
                                     <p className="whitespace-pre-wrap">{answer.answer}</p>
+                                    {answer.chapter && (
+                                     <div className="mt-4 p-3 rounded-md bg-background/50">
+                                        <h4 className="font-semibold mb-2 flex items-center gap-2 text-sm">
+                                            <Bookmark className="w-4 h-4" />
+                                            Source Chapter
+                                        </h4>
+                                        <p className="text-sm text-muted-foreground">{answer.chapter}</p>
+                                     </div>
+                                   )}
                                     {answer.citations && answer.citations.length > 0 && (
                                       <div className="mt-4">
                                         <h4 className="font-semibold mb-2 flex items-center gap-2">
