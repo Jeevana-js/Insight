@@ -5,13 +5,13 @@ import { useState } from 'react';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { aiTutor } from '@/ai/flows/ai-tutor';
+import { aiTutor, type AiTutorOutput } from '@/ai/flows/ai-tutor';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { Bot, Loader2, Send, User, BookOpen } from 'lucide-react';
+import { Bot, Loader2, Send, User, BookOpen, MessageSquareQuote } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 import { subjects, Subject } from '@/lib/data';
@@ -21,6 +21,7 @@ import { Badge } from '@/components/ui/badge';
 type Message = {
   role: 'user' | 'assistant';
   content: string;
+  citations?: string[];
 };
 
 const formSchema = z.object({
@@ -34,7 +35,7 @@ export default function AITutorPage() {
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
 
-  const { register, handleSubmit, reset, formState: { errors }, getValues } = useForm<FormValues>({
+  const { register, handleSubmit, reset, formState: { errors } } = useForm<FormValues>({
     resolver: zodResolver(formSchema),
   });
 
@@ -60,7 +61,7 @@ export default function AITutorPage() {
       });
 
       if (response.answer) {
-        const assistantMessage: Message = { role: 'assistant', content: response.answer };
+        const assistantMessage: Message = { role: 'assistant', content: response.answer, citations: response.citations };
         setMessages((prev) => [...prev, assistantMessage]);
       } else {
         throw new Error("Failed to get a response from the AI tutor.");
@@ -142,13 +143,28 @@ export default function AITutorPage() {
                 )}
                 <div
                   className={cn(
-                    "max-w-md rounded-lg p-3",
+                    "max-w-xl rounded-lg p-3",
                     message.role === 'user'
                       ? "bg-primary text-primary-foreground"
                       : "bg-secondary text-secondary-foreground"
                   )}
                 >
                   <p className="whitespace-pre-wrap">{message.content}</p>
+                   {message.citations && message.citations.length > 0 && (
+                    <div className="mt-4">
+                      <h4 className="font-semibold mb-2 flex items-center gap-2">
+                        <MessageSquareQuote className="w-4 h-4" />
+                        Source Citations
+                      </h4>
+                      <div className="space-y-2">
+                        {message.citations.map((citation, i) => (
+                           <blockquote key={i} className="border-l-4 border-muted-foreground/50 pl-4 text-sm text-muted-foreground italic">
+                            {citation}
+                          </blockquote>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
                 {message.role === 'user' && (
                   <Avatar>

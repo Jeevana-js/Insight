@@ -9,7 +9,7 @@ import { aiTutor, type AiTutorOutput } from '@/ai/flows/ai-tutor';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
-import { Pencil, Upload, Camera, Bot, User, Loader2, Sparkles } from 'lucide-react';
+import { Pencil, Upload, Camera, Bot, User, Loader2, Sparkles, MessageSquareQuote } from 'lucide-react';
 import { subjects } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
@@ -139,7 +139,7 @@ export default function HomeworkPage() {
                     {!isLoading && answer && (
                        <div>
                             <div className="flex justify-end items-start gap-4 mb-4">
-                                <div className="max-w-md rounded-lg p-3 bg-primary text-primary-foreground">
+                                <div className="max-w-xl rounded-lg p-3 bg-primary text-primary-foreground">
                                     <p className="whitespace-pre-wrap">{question}</p>
                                 </div>
                                 <Avatar>
@@ -150,8 +150,23 @@ export default function HomeworkPage() {
                                 <Avatar>
                                     <AvatarFallback><Bot /></AvatarFallback>
                                 </Avatar>
-                                <div className="max-w-md rounded-lg p-3 bg-secondary text-secondary-foreground">
+                                <div className="max-w-xl rounded-lg p-3 bg-secondary text-secondary-foreground">
                                     <p className="whitespace-pre-wrap">{answer.answer}</p>
+                                    {answer.citations && answer.citations.length > 0 && (
+                                      <div className="mt-4">
+                                        <h4 className="font-semibold mb-2 flex items-center gap-2">
+                                          <MessageSquareQuote className="w-4 h-4" />
+                                          Source Citations
+                                        </h4>
+                                        <div className="space-y-2">
+                                          {answer.citations.map((citation, i) => (
+                                            <blockquote key={i} className="border-l-4 border-muted-foreground/50 pl-4 text-sm text-muted-foreground italic">
+                                              {citation}
+                                            </blockquote>
+                                          ))}
+                                        </div>
+                                      </div>
+                                    )}
                                 </div>
                             </div>
                        </div>

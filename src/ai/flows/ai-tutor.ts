@@ -21,7 +21,8 @@ const AiTutorInputSchema = z.object({
 export type AiTutorInput = z.infer<typeof AiTutorInputSchema>;
 
 const AiTutorOutputSchema = z.object({
-  answer: z.string().describe('The answer to the question based on the textbook content.'),
+  answer: z.string().describe('The synthesized answer to the question, based on the provided citations.'),
+  citations: z.array(z.string()).describe('Direct quotes from the textbook content that support the answer.'),
 });
 export type AiTutorOutput = z.infer<typeof AiTutorOutputSchema>;
 
@@ -33,14 +34,19 @@ const prompt = ai.definePrompt({
   name: 'aiTutorPrompt',
   input: {schema: AiTutorInputSchema},
   output: {schema: AiTutorOutputSchema},
-  prompt: `You are an AI tutor for Class 10 students, specializing in the Samacheer Kalvi curriculum for the subject of {{subjectName}}. Your purpose is to answer questions based **only** on the content of the provided official textbook. You must not use any external knowledge. If the answer cannot be found within the textbook content, you must state that the information is not available in the textbook.
+  prompt: `You are an AI tutor, designed to function like NotebookLM. Your task is to answer a student's question for the subject {{subjectName}} based **only** on the provided textbook content.
+
+Your process must be as follows:
+1.  Carefully analyze the student's question.
+2.  Search the provided "Textbook Content" to find passages that are directly relevant to answering the question.
+3.  From these relevant passages, select a few direct quotes that will serve as citations.
+4.  Synthesize a clear, concise answer to the question, integrating information **only** from the quotes you selected.
+5.  If the textbook content does not contain an answer, you must state that the information is not available and provide no citations.
 
 Textbook Content:
 {{{textbookContent}}}
 
-Question: {{question}}
-
-Answer:`,
+Question: {{question}}`,
 });
 
 const aiTutorFlow = ai.defineFlow(
