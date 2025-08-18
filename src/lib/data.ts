@@ -1,5 +1,5 @@
 
-import { Calculator, FlaskConical, Globe, BookOpenText, type LucideIcon } from 'lucide-react';
+import { Globe, type LucideIcon } from 'lucide-react';
 
 export interface Subject {
   name: string;
@@ -10,344 +10,254 @@ export interface Subject {
 
 export const subjects: Subject[] = [
   {
-    name: 'Mathematics',
-    slug: 'mathematics',
-    icon: Calculator,
-    textbookContent: `
-      Chapter 1: Relations and Functions
-      This chapter introduces the core concepts of relations and functions. It covers different types of relations, such as reflexive, symmetric, and transitive relations, leading to the definition of an equivalence relation. The chapter then explores various types of functions, including one-to-one, onto, and bijective functions. It also delves into the composition of functions and the concept of invertible functions, which are fundamental to higher mathematics.
-
-      Chapter 2: Numbers and Sequences
-      This chapter builds a strong foundation in number theory. It begins with Euclid's Division Lemma and its application in finding the Highest Common Factor (HCF) of integers. The Fundamental Theorem of Arithmetic is introduced to explain the unique factorization of numbers into primes. The chapter then transitions to sequences, with a detailed study of Arithmetic Progressions (AP) and Geometric Progressions (GP), including their general terms, sum of n terms, and practical applications.
-
-      Chapter 3: Algebra
-      This comprehensive chapter on algebra covers a wide range of topics. It starts with methods for solving systems of linear equations in three variables. It then moves to polynomials, covering operations like finding the Greatest Common Divisor (GCD) and Least Common Multiple (LCM), and simplifying rational expressions. A significant portion is dedicated to quadratic equations, including finding their roots, understanding the nature of roots, and graphing quadratic functions. The chapter concludes with an introduction to matrices, their types, and basic operations like addition and multiplication.
-
-      Chapter 4: Geometry
-      This chapter focuses on the principles of Euclidean geometry, particularly concerning triangles and circles. It begins with the concept of similar triangles and introduces key theorems like Thales' theorem (Basic Proportionality Theorem) and its converse, along with the Angle Bisector Theorem. The chapter provides a rigorous proof and applications of the Pythagorean theorem. It also explores the properties of circles and their tangents, including theorems related to tangent lengths and angles.
-
-      Chapter 5: Coordinate Geometry
-      This chapter connects algebra and geometry through the use of the Cartesian coordinate system. It provides formulas and methods for finding the area of triangles and quadrilaterals given their vertices. A major focus is on the study of straight lines, including calculating the slope of a line, and deriving the equation of a straight line in various forms such as slope-intercept, point-slope, two-point, and intercept form.
-
-      Chapter 6: Trigonometry
-      This chapter is dedicated to the study of trigonometric identities and their applications. It builds on previous knowledge of trigonometric ratios to establish fundamental identities like sin²θ + cos²θ = 1. The chapter then applies these concepts to solve problems involving heights and distances, where angles of elevation and depression are used to calculate the heights of objects and distances between them without direct measurement.
-
-      Chapter 7: Mensuration
-      This chapter deals with the measurement of surface area and volume of three-dimensional objects. It covers formulas for calculating the surface area and volume of common solids such as the cylinder, cone, sphere, and hemisphere. A key part of the chapter involves solving problems on combined solids, where students learn to calculate the capacity and surface area of objects formed by joining two or more of these basic shapes.
-
-      Chapter 8: Statistics and Probability
-      This chapter introduces students to the analysis and interpretation of data. In statistics, it covers measures of dispersion, including range, standard deviation, and variance, which are used to understand the spread of data. The second part of the chapter deals with probability, explaining basic concepts, terminologies, and the key theorems of addition and multiplication in probability, which are used to calculate the chances of occurrence of events.
-    `,
-  },
-  {
-    name: 'Science',
-    slug: 'science',
-    icon: FlaskConical,
-    textbookContent: `
-      Physics - Unit 1: Laws of Motion
-      This unit covers the fundamental principles governing the motion of objects. It starts with the concepts of force and inertia, leading to Newton's three laws of motion. It also discusses momentum, impulse, and the law of conservation of linear momentum.
-
-      Physics - Unit 2: Optics
-      This unit explores the behavior of light. It covers reflection and refraction, properties of spherical mirrors and lenses, and the lens maker's formula. It also explains the functioning of the human eye, discusses vision defects like myopia and hypermetropia, and their correction.
-
-      Physics - Unit 3: Thermal Physics
-      This unit introduces the concepts of heat and temperature. It discusses the effects of heat, including thermal expansion in solids, liquids, and gases. It also covers calorimetry, specific heat capacity, and the gas laws (Boyle's Law, Charles' Law, Avogadro's Law) leading to the ideal gas equation.
-
-      Physics - Unit 4: Electricity
-      This unit deals with the fundamentals of electric circuits. It covers electric current, potential difference, Ohm's law, resistance, and resistivity. It also discusses the combination of resistors, Joule's law of heating, electric power, and domestic electric circuits.
-
-      Physics - Unit 5: Acoustics
-      This unit is dedicated to the study of sound. It explains the nature of sound waves, their production, and propagation. It also covers the reflection of sound, echoes, reverberation, and the application of ultrasonic waves, including SONAR.
-
-      Physics - Unit 6: Nuclear Physics
-      This unit delves into the structure of the atomic nucleus. It covers radioactivity, alpha, beta, and gamma decay, and the concept of half-life. It also discusses nuclear fission and fusion, chain reactions, and the principles of nuclear reactors and atomic bombs.
-
-      Chemistry - Unit 7: Atoms and Molecules
-      This unit introduces the basic building blocks of matter. It covers modern atomic theory, the concepts of atoms, molecules, and ions. It explains relative atomic mass, relative molecular mass, and the mole concept, along with Avogadro's number.
-
-      Chemistry - Unit 8: Periodic Classification of Elements
-      This unit discusses the arrangement of elements in the periodic table. It covers the modern periodic law and the features of the modern periodic table, including periods and groups. It also explains periodic trends in properties like atomic radius, ionization energy, and electronegativity.
-
-      Chemistry - Unit 9: Solutions
-      This unit focuses on mixtures, particularly solutions. It defines solutions, solutes, and solvents, and discusses the types of solutions. It also covers solubility, factors affecting it, and the concentration of solutions in terms of mass percentage and volume percentage.
-
-      Chemistry - Unit 10: Types of Chemical Reactions
-      This unit explores the different ways substances interact chemically. It covers combination, decomposition, single displacement, and double displacement reactions. It also discusses the factors influencing the rate of a chemical reaction, such as temperature, concentration, and catalysts.
-
-      Chemistry - Unit 11: Carbon and its Compounds
-      This unit is dedicated to the study of carbon, the basis of organic chemistry. It explains the unique properties of carbon, such as catenation and tetravalency. It covers the classification of organic compounds, homologous series, and the IUPAC nomenclature of simple hydrocarbons.
-
-      Biology - Unit 12: Plant Anatomy and Plant Physiology
-      This unit examines the internal structure and functions of plants. It covers plant tissues, the internal structure of roots, stems, and leaves. It also delves into plant physiology, including transpiration, photosynthesis, and the transport of water and food.
-
-      Biology - Unit 13: Structural Organisation of Animals
-      This unit explores the levels of organization in animals, from cells to organ systems. It provides an overview of different animal tissues (epithelial, connective, muscular, and nervous) and their functions, laying the foundation for understanding animal physiology.
-
-      Biology - Unit 14: Transportation in Plants and Circulation in Animals
-      This unit discusses the transport systems in living organisms. In plants, it covers the transport of water and minerals (xylem) and food (phloem). In animals, it focuses on the human circulatory system, including the structure and function of the heart, blood, and blood vessels.
-
-      Biology - Unit 15: Nervous System
-      This unit explains the system of coordination and control in animals. It covers the structure and function of neurons, the central nervous system (brain and spinal cord), the peripheral nervous system, and the autonomic nervous system. It also discusses reflex actions.
-
-      Biology - Unit 16: Plant and Animal Hormones
-      This unit deals with chemical coordination in plants and animals. It discusses plant hormones (auxins, gibberellins, cytokinins) and their roles in growth. It also covers the endocrine glands in humans and the functions of hormones like insulin, adrenaline, and thyroid hormones.
-
-      Biology - Unit 17: Reproduction in Plants and Animals
-      This unit explores the process by which living organisms produce offspring. It covers asexual and sexual reproduction in plants, including pollination and fertilization. In animals, it focuses on the human reproductive system and the process of fertilization and development.
-
-      Biology - Unit 18: Heredity
-      This unit introduces the principles of genetics. It covers Mendel's laws of inheritance (law of dominance, segregation, and independent assortment). It also explains the concepts of chromosomes, DNA as the genetic material, and the basic structure of a gene.
-
-      Biology - Unit 19: Origin and Evolution of Life
-      This unit explores the scientific theories about the beginning of life and its diversification. It discusses theories of evolution, including Lamarckism and Darwinism (natural selection). It also covers the evidence for evolution, such as fossils and homologous structures.
-
-      Biology - Unit 20: Breeding and Biotechnology
-      This unit discusses modern techniques for improving plant and animal varieties. It covers plant breeding methods for developing high-yielding and disease-resistant crops. It also introduces biotechnology and its applications, including genetic engineering and DNA fingerprinting.
-
-      Biology - Unit 21: Health and Diseases
-      This unit focuses on human health and the causes of diseases. It discusses communicable and non-communicable diseases, their modes of transmission, and preventive measures. It also covers the importance of a balanced diet and the impact of lifestyle on health.
-
-      Biology - Unit 22: Environmental Management
-      This unit deals with the conservation and sustainable use of natural resources. It covers the types of natural resources, the importance of their conservation, and methods like rainwater harvesting and watershed management. It also discusses different forms of energy.
-
-      Biology - Unit 23: Visual Communication
-      This unit introduces the basics of computer-aided design and communication. It covers the fundamentals of using software for creating and editing images and documents. It explains the role of visual elements in conveying information effectively.
-    `,
-  },
-  {
     name: 'Social Science',
     slug: 'social-science',
     icon: Globe,
     textbookContent: `
       History - Outbreak of World War I and Its Aftermath
-      This chapter analyzes the causes of the First World War.
-      It covers the rise of aggressive nationalism, imperialism, and the system of alliances.
-      The course of the war, the Russian Revolution, and the entry of the USA are discussed.
-      The chapter concludes with the Treaty of Versailles and the formation of the League of Nations.
+      Imperialism: European powers' scramble for colonies in Asia and Africa created intense rivalries.
+      Alliances: Europe was divided into two major alliance systems: the Triple Alliance (Germany, Austria-Hungary, Italy) and the Triple Entente (France, Russia, Britain).
+      Militarism: An arms race, particularly the Anglo-German naval race, increased tensions.
+      Aggressive Nationalism: Intense patriotism in countries like Serbia (Pan-Slavism) and France (desire to regain Alsace-Lorraine) fueled conflicts.
+      The spark: Assassination of Archduke Franz Ferdinand of Austria-Hungary in Sarajevo on June 28, 1914.
+      Course of the War: Trench warfare dominated the Western Front, leading to a stalemate and massive casualties. Key battles include the Marne, Verdun, and the Somme.
+      Russian Revolution (1917): Internal turmoil led to Russia's withdrawal from the war after the Bolsheviks came to power.
+      Entry of the USA (1917): Unrestricted submarine warfare by Germany and the Zimmermann Telegram brought the US into the war, tipping the balance.
+      End of War: The armistice was signed on November 11, 1918.
+      Treaty of Versailles (1919): Imposed harsh terms on Germany, including the 'War Guilt Clause', heavy reparations, and territorial losses, which sowed the seeds for future conflict.
+      League of Nations: Formed to prevent future wars, but was largely ineffective due to the absence of major powers like the USA.
 
       History - The World between two World Wars
-      This chapter explores major global developments between 1919 and 1939.
-      Key topics include the Great Depression and its worldwide impact.
-      It covers the rise of fascism in Italy under Mussolini and Nazism in Germany under Hitler.
-      The anti-colonial movements that gained momentum in Asia and Africa are also examined.
+      The Great Depression: Started with the US stock market crash in 1929. Led to global economic collapse, mass unemployment, and protectionism.
+      Impact of the Depression: Created political instability and fertile ground for extremist ideologies.
+      Rise of Fascism in Italy: Benito Mussolini and his Blackshirts seized power in 1922, establishing a totalitarian, nationalistic regime. He dismantled democracy and suppressed all opposition.
+      Rise of Nazism in Germany: Adolf Hitler and the Nazi Party exploited economic hardship and national resentment over the Versailles Treaty. Hitler became Chancellor in 1933, establishing the Third Reich. He implemented policies of racial purity (Nuremberg Laws) and aggressive expansionism.
+      Anti-Colonial Movements in Asia: In India, the freedom struggle intensified under Gandhi. In China, Nationalists and Communists vied for control. Vietnam saw the rise of Ho Chi Minh's independence movement.
+      Anti-Colonial Movements in Africa: Pan-Africanism grew, and nationalist movements began to organize, demanding greater rights and eventually independence.
 
       History - World War II
-      This chapter details the causes, course, and consequences of the Second World War.
-      It examines the aggressive policies of the Axis powers and the policy of appeasement.
-      Key events like the invasion of Poland, the Battle of Britain, and the attack on Pearl Harbor are covered.
-      The chapter concludes with the defeat of the Axis powers and the devastating effects of the war, including the Holocaust.
+      Causes: Aggressive policies of Hitler (violating the Versailles Treaty, annexing Austria and Czechoslovakia), Mussolini (invading Ethiopia), and Japan (invading Manchuria and China). The failure of the League of Nations and the policy of appeasement by Britain and France emboldened the Axis powers.
+      The Spark: Germany's invasion of Poland on September 1, 1939.
+      Course of the War: Germany's 'Blitzkrieg' (lightning war) tactics led to the rapid fall of France. The Battle of Britain was a major air campaign won by the UK. Operation Barbarossa, the German invasion of the Soviet Union in 1941, opened the Eastern Front.
+      The Pacific War: Japan's surprise attack on Pearl Harbor on December 7, 1941, brought the USA into the war.
+      The Holocaust: The systematic, state-sponsored genocide of six million Jews by the Nazi regime.
+      Turning Points: The Battle of Stalingrad on the Eastern Front and the D-Day landings in Normandy (1944) on the Western Front were crucial turning points.
+      End of the War: Germany surrendered in May 1945. The war in Asia ended after the US dropped atomic bombs on Hiroshima and Nagasaki in August 1945.
+      Consequences: Unprecedented destruction and loss of life, the division of Germany, and the beginning of the Cold War. The United Nations was formed to replace the League of Nations.
 
       History - The World after World War II
-      This chapter deals with the post-war period, focusing on the Cold War.
-      It covers the rivalry between the USA and the USSR.
-      The formation of military alliances like NATO and the Warsaw Pact is discussed.
-      It also examines the Non-Aligned Movement and key conflicts like the Korean and Vietnam Wars.
-      The chapter concludes with the disintegration of the Soviet Union.
+      The Cold War: An ideological and geopolitical struggle between the democratic, capitalist USA and the communist Soviet Union.
+      The Iron Curtain: The division of Europe into Western and Eastern blocs. Germany was divided into West and East Germany.
+      Containment Policy: The US adopted a policy to contain the spread of communism, leading to the Truman Doctrine and the Marshall Plan to rebuild Western Europe.
+      Military Alliances: NATO (North Atlantic Treaty Organization) was formed by the US and its allies. The USSR responded with the Warsaw Pact.
+      Key Conflicts: The Berlin Blockade and Airlift (1948-49), the Korean War (1950-53), the Vietnam War (1955-75), and the Cuban Missile Crisis (1962), which brought the world to the brink of nuclear war.
+      Non-Aligned Movement (NAM): Founded by leaders of newly independent nations like India, Egypt, and Yugoslavia to stay independent of the two superpower blocs.
+      Disintegration of the USSR: Economic stagnation, nationalist pressures, and the reforms of Mikhail Gorbachev (Glasnost and Perestroika) led to the collapse of the Soviet Union in 1991, ending the Cold War.
 
       History - Social and Religious Reform Movements in the 19th Century
-      This chapter highlights efforts to reform Indian society and religion in the 19th century.
-      It covers the contributions of reformers like Raja Ram Mohan Roy and Ishwar Chandra Vidyasagar.
-      The work of Swami Dayanand Saraswati and movements like the Brahmo Samaj and Arya Samaj are detailed.
+      Context: Indian society in the 19th century was plagued by social evils like the caste system, sati, child marriage, and the suppression of women.
+      Brahmo Samaj (1828): Founded by Raja Ram Mohan Roy in Bengal. He advocated for monotheism, reason, and modern education. He campaigned successfully for the abolition of Sati.
+      Arya Samaj (1875): Founded by Swami Dayanand Saraswati. He gave the call 'Go back to the Vedas' and opposed idol worship, caste system, and child marriage. He promoted education for women and widow remarriage.
+      Prarthana Samaj (1867): A reform movement in Bombay that focused on social reforms like inter-caste dining, inter-caste marriage, and widow remarriage.
+      Ramakrishna Mission: Founded by Swami Vivekananda, based on the teachings of his guru Sri Ramakrishna Paramahamsa. Vivekananda emphasized spiritualism, service to humanity, and national regeneration.
+      Other Reformers: Ishwar Chandra Vidyasagar was a key figure in the widow remarriage movement. Jyotiba Phule in Maharashtra worked for the upliftment of lower castes and education for women. Sir Syed Ahmed Khan worked for the social and educational advancement of Muslims through the Aligarh Movement.
 
       History - Early Revolts against British Rule in Tamil Nadu
-      This chapter focuses on early resistance to British rule in Tamil Nadu.
-      It covers the Palaiyakkarar (Poligar) Wars.
-      The roles of key figures like Puli Thevar, Veerapandiya Kattabomman, and the Marudhu brothers are highlighted.
-      It also discusses the Vellore Mutiny of 1806 as an important early uprising.
+      Palaiyakkarar System: A system of administrative divisions in Tamil Nadu. The Palaiyakkarars (Poligars) were local chieftains who often resisted British attempts to control their territory.
+      Puli Thevar: One of the earliest to rebel against the British in the 1750s. He formed a confederacy of Palaiyakkarars to oppose the British and the Nawab of Arcot.
+      Veerapandiya Kattabomman: The chieftain of Panchalankurichi who defied the British and was publicly hanged in 1799, becoming a folk hero.
+      Marudhu Brothers: Leaders of the South Indian Rebellion of 1801. They issued a proclamation of independence and waged a fierce guerrilla war against the British.
+      Dheeran Chinnamalai: Fought against the British in the Kongu region and was hanged in 1805.
+      Vellore Mutiny (1806): An uprising by Indian sepoys in the Vellore Fort against new, culturally insensitive regulations. Though suppressed, it was a significant precursor to the 1857 Revolt.
 
       History - Anti-Colonial Movements and the Birth of Nationalism
-      This chapter explains the rise of nationalism in India.
-      It examines the causes for the rise of nationalism.
-      The formation of early political associations and the Indian National Congress are discussed.
-      The contributions of early nationalist leaders are highlighted.
-      The chapter also analyzes the socio-economic impact of British rule.
+      Causes for Rise of Nationalism: The economic exploitation of India, political unification under British rule, introduction of modern education and Western ideas, the role of the press, and social and religious reform movements.
+      Socio-economic impact of British Rule: De-industrialization, ruin of artisans, commercialization of agriculture leading to famines, and the drain of wealth from India.
+      Early Political Associations: The Madras Native Association, the Bombay Association, and the Indian Association were formed to voice Indian grievances.
+      Indian National Congress (INC): Founded in 1885 by A.O. Hume. It provided an all-India platform for political activity.
+      Moderate Phase (1885-1905): Early leaders like Dadabhai Naoroji, Surendranath Banerjee, and Gopal Krishna Gokhale used constitutional methods of petitions and appeals.
+      Partition of Bengal (1905): A 'divide and rule' policy by Lord Curzon that sparked massive protests and the Swadeshi Movement, leading to a more assertive phase of nationalism.
 
       History - Nationalism: Gandhian Phase
-      This chapter covers the period of the Indian freedom struggle led by Mahatma Gandhi.
-      It details his method of non-violent resistance, Satyagraha.
-      Key movements like the Non-Cooperation Movement and the Civil Disobedience Movement are explained.
-      The chapter also covers the Dandi Salt March and the Quit India Movement.
+      Arrival of Gandhi (1915): Gandhi returned from South Africa, where he had developed his technique of Satyagraha (truth force).
+      Early Satyagrahas: Champaran (1917) for indigo farmers, Kheda (1918) for peasants, and Ahmedabad Mill Strike (1918) for textile workers.
+      Rowlatt Satyagraha (1919): A nationwide protest against the repressive Rowlatt Act, which led to the Jallianwala Bagh massacre.
+      Non-Cooperation Movement (1920-22): A mass movement calling for a boycott of British goods, courts, and councils. It was called off after the Chauri Chaura incident.
+      Civil Disobedience Movement (1930-34): Launched with the Dandi Salt March, where Gandhi broke the British salt law. It involved widespread defiance of British laws.
+      Quit India Movement (1942): A mass uprising launched with Gandhi's call to 'Do or Die', demanding an immediate end to British rule.
+      Partition and Independence: The British government, weakened by World War II, agreed to grant independence but partitioned the country into India and Pakistan. India became independent on August 15, 1947.
 
       History - Freedom Struggle in Tamil Nadu
-      This chapter focuses on Tamil Nadu's role in the Indian independence movement.
-      It highlights the contributions of nationalist leaders from the region.
-      Key figures discussed include C. Rajagopalachari, K. Kamaraj, and Tiruppur Kumaran.
-      Events like the Vedaranyam Salt Satyagraha are covered.
-      The role of the press in mobilizing public opinion is also examined.
+      Early Phase: The Swadeshi Movement in Tamil Nadu was led by leaders like V.O. Chidambaram Pillai (who started a Swadeshi shipping company), Subramania Siva, and the revolutionary poet Subramania Bharati.
+      Role of C. Rajagopalachari: A prominent Gandhian leader. He led the Vedaranyam Salt Satyagraha in 1930, a march parallel to the Dandi March. He later became the Chief Minister of Madras.
+      Role of K. Kamaraj: A key nationalist leader who participated in numerous protests and spent years in jail. He later became a prominent Chief Minister of Tamil Nadu, known for his educational reforms.
+      Tiruppur Kumaran: A young revolutionary who was killed while holding the Indian flag during a protest in Tiruppur. He is revered as 'Kodi Kaatha Kumaran'.
+      Role of Press: Newspapers like 'The Hindu' and 'Swadesamitran' played a crucial role in spreading nationalist ideas and mobilizing the public.
 
       History - Social Transformation in Tamil Nadu
-      This chapter examines the social reform movements in Tamil Nadu.
-      It discusses the Dravidian movement and its impact.
-      The contributions of leaders like Periyar E.V. Ramasamy and C.N. Annadurai are highlighted.
-      Their efforts towards social equality, women's rights, and eradicating caste discrimination are detailed.
+      Dravidian Movement: A movement that challenged the dominance of Brahminical and Sanskritic culture, advocating for the rights and identity of Dravidian people.
+      Self-Respect Movement: Launched by Periyar E.V. Ramasamy in 1925. It fought against the caste system, religious superstition, and the subjugation of women. It promoted rationalism, atheism, and Self-Respect Marriages without Brahmin priests.
+      Periyar E.V. Ramasamy: A radical social reformer who advocated for the eradication of caste, women's rights (including property rights and right to divorce), and the upliftment of backward classes.
+      C.N. Annadurai: A follower of Periyar who later founded the Dravida Munnetra Kazhagam (DMK). He used popular culture (films, plays) to spread reformist ideas and became the first non-Congress Chief Minister of Tamil Nadu.
+      Reservation Policy: The movements led to the implementation of reservation in government jobs and education for backward classes, a cornerstone of social justice policy in Tamil Nadu.
 
       Geography - India - Location, Relief and Drainage
-      This section provides an overview of India's geography.
-      It details India's location, size, and boundaries.
-      The major physical divisions like the Himalayas, Northern Plains, and Peninsular Plateau are described.
-      It also covers the main river systems of India, including Himalayan and Peninsular rivers.
+      Location and Size: India is located in the Northern Hemisphere. It is the 7th largest country in the world. The Tropic of Cancer passes through the middle of the country.
+      Major Physical Divisions:
+      The Himalayan Mountains: A young fold mountain range, divided into the Greater Himalayas (Himadri), Lesser Himalayas (Himachal), and Outer Himalayas (Shiwaliks).
+      The Great Northern Plains: Formed by the alluvial deposits of the Indus, Ganga, and Brahmaputra rivers. It is a very fertile region.
+      The Peninsular Plateau: A triangular-shaped tableland composed of old crystalline rocks. It consists of the Central Highlands and the Deccan Plateau. The Western Ghats and Eastern Ghats are its western and eastern edges.
+      The Indian Desert: The Thar Desert, located in the west.
+      The Coastal Plains: The Western Coastal Plains and the Eastern Coastal Plains.
+      The Islands: The Andaman and Nicobar Islands in the Bay of Bengal and the Lakshadweep Islands in the Arabian Sea.
+      Drainage Systems:
+      Himalayan Rivers: Perennial rivers like the Indus, Ganga, and Brahmaputra, fed by rain and melting snow.
+      Peninsular Rivers: Seasonal rivers like Mahanadi, Godavari, Krishna, Cauvery (east-flowing) and Narmada, Tapti (west-flowing).
 
       Geography - Climate and Natural Vegetation of India
-      This chapter focuses on India's climate and vegetation.
-      It explains the factors influencing the climate and the different seasons.
-      The monsoon system (South-West and North-East) is detailed.
-      It describes the various types of natural vegetation, from tropical evergreen to desert and mountain forests.
+      Factors Influencing Climate: Latitude, altitude, distance from the sea, monsoon winds, and relief features.
+      The Monsoon: The climate of India is dominated by monsoon winds. The South-West Monsoon brings rain to most of the country from June to September. The North-East Monsoon brings rain to the Tamil Nadu coast from October to December.
+      Seasons: India has four distinct seasons: Winter (Jan-Feb), Summer (Mar-May), South-West Monsoon Season (Jun-Sep), and Retreating Monsoon Season (Oct-Dec).
+      Natural Vegetation Types:
+      Tropical Evergreen Forests: Found in high rainfall areas like the Western Ghats.
+      Tropical Deciduous Forests (Monsoon Forests): The most widespread forests in India.
+      Tropical Thorn Forests and Scrubs: Found in arid regions of Rajasthan and Gujarat.
+      Montane Forests: Found in the Himalayas, with vegetation changing with altitude.
+      Mangrove Forests: Found in the deltas of major rivers, like the Sundarbans.
 
       Geography - India - Agriculture
-      This chapter examines Indian agriculture.
-      It discusses types of farming, agricultural seasons (Kharif, Rabi, Zaid), and major crops.
-      Both food crops (rice, wheat) and cash crops (cotton, sugarcane) are covered.
-      The chapter also looks at the Green Revolution and modern agricultural challenges.
+      Types of Farming: Subsistence farming, commercial farming, plantation agriculture.
+      Agricultural Seasons: Kharif (sown in monsoon, e.g., rice), Rabi (sown in winter, e.g., wheat), and Zaid (summer crop, e.g., watermelon).
+      Major Food Crops: Rice (staple food, grown in high-rainfall areas), Wheat (staple in north India), Millets (jowar, bajra, ragi).
+      Major Cash Crops: Sugarcane, Cotton (major raw material for textile industry), Jute (the golden fiber), Oilseeds (e.g., groundnut, mustard).
+      Plantation Crops: Tea (grown in Assam, West Bengal), Coffee (grown in Karnataka, Kerala, Tamil Nadu).
+      Green Revolution: A period in the 1960s when modern agricultural techniques (HYV seeds, fertilizers, irrigation) dramatically increased food grain production, especially wheat and rice.
+      Challenges: Dependence on monsoon, soil degradation, fragmentation of landholdings, and farmer debt.
 
       Geography - India - Resources and Industries
-      This chapter deals with India's resources and industries.
-      It covers the distribution of mineral and energy resources like iron ore, coal, and petroleum.
-      It provides an overview of major industries such as iron and steel, cotton textiles, and information technology.
-      Factors for the location of these industries are also discussed.
+      Mineral Resources:
+      Iron Ore: India has large reserves. Key states are Odisha, Jharkhand, Chhattisgarh.
+      Manganese: Used in steelmaking. Key states are Odisha, Madhya Pradesh.
+      Bauxite: The ore of aluminum. Key states are Odisha, Gujarat.
+      Mica: India is a leading producer. Key states are Andhra Pradesh, Rajasthan.
+      Energy Resources:
+      Coal: The most abundant fossil fuel in India. Key states are Jharkhand, Odisha, West Bengal.
+      Petroleum: Found in offshore fields like Mumbai High, and onshore in Assam and Gujarat.
+      Natural Gas: Found along with petroleum reserves.
+      Non-Conventional Energy: Solar, wind, biogas, and tidal energy are being developed to reduce dependence on fossil fuels.
+      Major Industries:
+      Iron and Steel Industry: Concentrated in the Chotanagpur plateau region.
+      Cotton Textile Industry: One of the oldest industries, with centers in Maharashtra and Gujarat.
+      Jute Industry: Concentrated along the Hooghly river in West Bengal.
+      Sugar Industry: Major states are Uttar Pradesh and Maharashtra.
+      Information Technology (IT) Industry: A major global player with hubs in Bengaluru, Hyderabad, and Pune.
 
       Geography - India - Population, Transport, Communication & Trade
-      This chapter analyzes India's demographic features.
-      It covers population distribution, density, growth, and composition.
-      The major modes of transport—roadways, railways, waterways, and airways—are detailed.
-      It also discusses the communication network and India's foreign trade.
+      Population: India is the second most populous country in the world.
+      Population Distribution and Density: Very uneven. The Northern Plains are densely populated, while mountainous and desert regions are sparsely populated.
+      Population Growth: The rate of growth has been slowing down but is still high.
+      Transport:
+      Roadways: A vast network of National Highways, State Highways, and other roads.
+      Railways: The principal mode of transportation for freight and passengers in India.
+      Waterways: Important for bulky goods. Includes inland waterways and oceanic routes.
+      Airways: Connects major cities and remote areas, crucial for long-distance travel.
+      Communication: Includes personal communication (postal service, internet, telephone) and mass communication (radio, television, newspapers).
+      Foreign Trade: India exports items like software, textiles, and gems, and imports items like petroleum, machinery, and electronic goods.
 
       Geography - Physical Geography of Tamil Nadu
-      This lesson focuses on the physical geography of Tamil Nadu.
-      It covers the state's location, boundaries, and physiographic divisions.
-      The drainage system, including major rivers like Cauvery and Vaigai, is described.
-      It also discusses the climate, soils, and natural vegetation of the state.
+      Location and Physiography: Located in the southernmost part of the Indian peninsula. Divided into the Western Ghats, Eastern Ghats, Plateaus, Coastal Plains, and Inland Plains.
+      The Western Ghats are a continuous range, while the Eastern Ghats are discontinuous. The highest peak is Doddabetta in the Nilgiris.
+      Drainage: Major rivers include Cauvery, Palar, Ponnaiyar, Vaigai, and Thamirabarani. Most rivers flow eastwards and drain into the Bay of Bengal.
+      Climate: Tropical climate. Receives rainfall from both South-West and North-East monsoons, with the latter being more significant.
+      Soils: Major soil types include alluvial, black, red, and laterite soils, which influence the agricultural patterns.
+      Natural Vegetation: Ranges from evergreen forests in the Western Ghats to scrub forests in drier inland areas.
 
       Geography - Human Geography of Tamil Nadu
-      This lesson explores the human geography of Tamil Nadu.
-      It covers agriculture, major crops, and water resources.
-      Mineral and industrial resources are examined.
-      The chapter also discusses population distribution and transport networks within the state.
+      Agriculture: The mainstay of the state's economy. The Cauvery delta is known as the 'Rice Bowl of Tamil Nadu'. Other major crops include sugarcane, cotton, and groundnut.
+      Water Resources: Relies heavily on rivers and monsoon rains. Water management, through dams and tanks, is crucial.
+      Mineral Resources: Rich in lignite (at Neyveli), limestone, magnesite, and bauxite.
+      Industries: One of the most industrialized states. Known for its textile industry (Tiruppur, Coimbatore), automotive industry (Chennai is the 'Detroit of Asia'), and electronics manufacturing.
+      Population: Densely populated, with a high level of urbanization.
+      Transport: Well-developed network of roads, railways, and has major ports (Chennai, Thoothukudi) and international airports.
 
       Civics - Indian Constitution
-      This chapter details the making and features of the Indian Constitution.
-      It explains the Preamble and its key ideals.
-      It covers fundamental rights, fundamental duties, and Directive Principles of State Policy.
-      The chapter highlights the constitution's unique features like its length and blend of rigidity and flexibility.
+      Making of the Constitution: Drafted by the Constituent Assembly, which took nearly 3 years. Dr. B.R. Ambedkar was the chairman of the Drafting Committee.
+      Preamble: The introduction to the Constitution. It declares India to be a Sovereign, Socialist, Secular, and Democratic Republic.
+      Fundamental Rights: Part III of the Constitution guarantees six fundamental rights to all citizens, such as the Right to Equality and the Right to Freedom. These are justiciable.
+      Fundamental Duties: Added later, these are a set of moral obligations on all citizens.
+      Directive Principles of State Policy (DPSP): Part IV of the Constitution contains guidelines for the government to follow for the welfare of the people. These are non-justiciable.
+      Features: It is the lengthiest written constitution in the world. It is a blend of rigidity (amendment is difficult) and flexibility (amendment is easy). It provides for a parliamentary system of government and an independent judiciary.
 
       Civics - Central Government
-      This chapter explains the structure of the Union Government.
-      It covers the Union Executive: the President, Vice-President, and the Prime Minister with the Council of Ministers.
-      It also details the Union Legislature (Parliament), including the Lok Sabha and Rajya Sabha.
+      Union Executive:
+      The President: The nominal head of the state. Elected indirectly. Has executive, legislative, and judicial powers.
+      The Vice-President: Ex-officio Chairman of the Rajya Sabha.
+      The Prime Minister: The real head of the government. Leader of the majority party in the Lok Sabha.
+      Council of Ministers: Appointed by the President on the advice of the Prime Minister. They are collectively responsible to the Lok Sabha.
+      Union Legislature (Parliament):
+      Lok Sabha (House of the People): The lower house, directly elected by the people for a term of 5 years.
+      Rajya Sabha (Council of States): The upper house, representing the states. It is a permanent body, and its members are elected for 6-year terms.
 
       Civics - State Government
-      This chapter describes the government structure at the state level.
-      It explains the roles of the Governor and the Chief Minister with the Council of Ministers.
-      The structure and functions of the State Legislature (Vidhan Sabha and Vidhan Parishad) are detailed.
+      State Executive:
+      The Governor: The nominal head of the state, appointed by the President.
+      The Chief Minister: The real head of the state government, leader of the majority party in the State Legislative Assembly.
+      Council of Ministers: Appointed by the Governor on the advice of the Chief Minister. They are collectively responsible to the State Legislative Assembly.
+      State Legislature: Can be unicameral (only a Legislative Assembly - Vidhan Sabha) or bicameral (having both a Legislative Assembly and a Legislative Council - Vidhan Parishad).
 
       Civics - India's Foreign Policy
-      This chapter provides an overview of India's foreign policy.
-      It discusses the basic principles, including Panchsheel.
-      The policy of Non-Alignment and India's role in the Non-Aligned Movement (NAM) are highlighted.
-      It also provides a brief on India's relationship with its neighbors.
+      Basic Principles: Based on the promotion of world peace, non-alignment, and anti-colonialism.
+      Panchsheel: The five principles of peaceful coexistence, signed with China in 1954.
+      Non-Alignment: A policy of not aligning with any major power bloc (USA or USSR) during the Cold War. India was a founding member of the Non-Aligned Movement (NAM).
+      Relations with Neighbors: India seeks peaceful and friendly relations with its neighbors. It plays a key role in regional organizations like SAARC (South Asian Association for Regional Cooperation).
+      Current Focus: Includes strengthening economic ties, dealing with regional security challenges, and playing a larger role on the global stage.
 
       Civics - India's International Relations
-      This chapter examines India's relationships with other countries.
-      It covers India's role in international organizations like the UN, SAARC, and BRICS.
-      It also discusses contemporary issues and India's stance on global matters.
+      Role in the UN: India is a founding member of the United Nations and has been a major contributor to its peacekeeping operations.
+      Regional Cooperation: India is a leading member of SAARC and has an active 'Look East' policy, now 'Act East', to strengthen ties with Southeast Asian nations (ASEAN).
+      BRICS: India is a member of this grouping of emerging economies (Brazil, Russia, India, China, South Africa), which aims to promote peace, security, and development.
+      Global Issues: India takes a firm stand on issues like nuclear disarmament, climate change, and combating international terrorism.
 
       Economics - Gross Domestic Product (GDP) and its Growth
-      This chapter introduces the concept of GDP.
-      It explains what GDP is and how it is measured.
-      The different sectors of the economy (primary, secondary, tertiary) are discussed.
-      The chapter analyzes the contribution of each sector to India's GDP and economic growth.
+      Definition of GDP: The total market value of all final goods and services produced within a country in a given period of time. It is a key indicator of economic health.
+      Methods of Calculating GDP: Expenditure method, Income method, and Value-added method.
+      Sectors of the Economy:
+      Primary Sector: Involves the extraction of raw materials (e.g., agriculture, mining).
+      Secondary Sector: Involves manufacturing and industry (e.g., car manufacturing, construction).
+      Tertiary Sector: Involves providing services (e.g., banking, IT, tourism).
+      Contribution to GDP: Over time, the contribution of the tertiary sector to India's GDP has increased significantly, while that of the primary sector has declined. This is a common trend in developing economies.
 
       Economics - Globalization and Trade
-      This chapter explores globalization and its impact.
-      It defines globalization and discusses the role of Multinational Corporations (MNCs).
-      The importance of international trade is explained.
-      It also covers the functions of the World Trade Organization (WTO).
+      Definition of Globalization: The process of rapid integration or interconnection between countries. It is driven by increased trade, investment, and technology.
+      Multinational Corporations (MNCs): Companies that own or control production in more than one country. They play a key role in globalization by setting up factories and investing in foreign countries.
+      International Trade: The exchange of goods and services between countries. It allows countries to specialize in what they produce best and import what they need.
+      World Trade Organization (WTO): An international organization that sets the rules for global trade. Its aim is to promote free and fair trade between nations.
 
       Economics - Food Security and Nutrition
-      This chapter addresses the concept of food security.
-      It explains the different dimensions of food security.
-      The role of the government, including the Public Distribution System (PDS), is discussed.
-      The chapter also highlights the importance of nutrition for public health.
+      Definition of Food Security: It means availability, accessibility, and affordability of food to all people at all times.
+      Dimensions:
+      Availability: Food production within the country and imports.
+      Accessibility: Food is within reach of every person.
+      Affordability: People have enough money to buy sufficient, safe, and nutritious food.
+      Public Distribution System (PDS): A government-sponsored system where essential food grains are distributed at subsidized prices through ration shops.
+      Buffer Stock: A stock of food grains (like wheat and rice) procured by the government through the Food Corporation of India (FCI) to distribute during shortages.
+      Nutrition: Ensuring the intake of a balanced diet for overall health and well-being. Malnutrition is a major public health challenge.
 
       Economics - Government and Taxes
-      This chapter explains the role of government and taxation.
-      It discusses why the government needs to levy taxes.
-      The different types of taxes, such as direct and indirect taxes, are detailed.
-      The chapter provides a basic understanding of the government budget.
+      Role of Government: To provide public goods and services (like defense, roads, healthcare, education), maintain law and order, and regulate the economy.
+      Why Taxes are Levied: To raise revenue to finance government expenditure.
+      Types of Taxes:
+      Direct Taxes: Levied on the income and property of individuals and companies. The burden cannot be shifted (e.g., Income Tax, Corporate Tax).
+      Indirect Taxes: Levied on goods and services. The burden can be shifted to the consumer (e.g., Goods and Services Tax - GST).
+      Government Budget: An annual statement of the estimated receipts and expenditure of the government for a financial year.
 
       Economics - Industrial Clusters in Tamil Nadu
-      This chapter focuses on the industrial landscape of Tamil Nadu.
-      It defines what industrial clusters are.
-      Major clusters like the textile cluster in Tiruppur and the automotive cluster in Chennai are highlighted.
-      The factors contributing to the growth of these clusters are analyzed.
-    `,
-  },
-  {
-    name: 'English',
-    slug: 'english',
-    icon: BookOpenText,
-    textbookContent: `
-      Prose - Unit 1: His First Flight
-      This is a story by Liam O’Flaherty about a young seagull's fear of flying and how he overcomes it.
-
-      Prose - Unit 2: The Night the Ghost Got In
-      A humorous story by James Thurber about a misunderstanding that causes chaos in a family.
-
-      Prose - Unit 3: Empowered Women Navigating the World
-      This lesson celebrates the achievements of women, focusing on an all-woman Indian Navy crew who circumnavigated the globe.
-
-      Prose - Unit 4: The Attic
-      A story by Satyajit Ray about a man who revisits his ancestral home and is haunted by memories of his childhood.
-
-      Prose - Unit 5: Tech Bloomers
-      This lesson explores the impact of technology on our lives and discusses the pros and cons of our increasing reliance on it.
-
-      Prose - Unit 6: The Last Lesson
-      A poignant story by Alphonse Daudet set during the Franco-Prussian war, about a young boy's final French lesson before German becomes the official language.
-
-      Prose - Unit 7: The Dying Detective
-      A Sherlock Holmes story by Arthur Conan Doyle where the famous detective fakes a fatal illness to trap a murderer.
-
-      Poem - Unit 1: Life
-      An optimistic poem by Henry Van Dyke about living life to the fullest.
-
-      Poem - Unit 2: A Poison Tree
-      A poem by William Blake that explores the destructive nature of suppressed anger.
-
-      Poem - Unit 3: I am Every Woman
-      A poem by Rakhi Nariani Shirke that highlights the strength and resilience of women.
-
-      Poem - Unit 4: The Ant and the Cricket
-      A fable in verse form, adapted from Aesop's fables, that teaches the importance of hard work and planning.
-
-      Poem - Unit 5: The Secret of the Machines
-      A poem by Rudyard Kipling where machines describe their power and their dependence on humans.
-
-      Poem - Unit 6: No Men Are Foreign
-      A poem by James Kirkup that emphasizes the universal brotherhood of all people, regardless of their nationality.
-
-      Poem - Unit 7: The House on Elm Street
-      A mysterious poem by Nadia Bush about a strange, abandoned house.
-
-      Supplementary - Unit 1: The Tempest
-      An extract from Tales from Shakespeare by Charles and Mary Lamb. A simplified version of Shakespeare's famous play about magic, revenge, and forgiveness.
-
-      Supplementary - Unit 2: Zigzag
-      A funny story by Asha Nehemiah about a multilingual talking bird that causes confusion in a household.
-
-      Supplementary - Unit 3: The Story of Mulan
-      The classic Chinese legend of a young woman who disguises herself as a man to take her father's place in the army.
-
-      Supplementary - Unit 4: The Aged Mother
-      A Japanese folktale that emphasizes the wisdom and value of the elderly.
-
-      Supplementary - Unit 5: A Day in 2889 of an American Journalist
-      A futuristic story by Jules Verne that imagines life and technology in the 29th century.
-
-      Supplementary - Unit 6: The Little Hero of Holland
-      The famous story, retold by Mary Mapes Dodge, of a boy who saves his town by plugging a hole in a dyke with his finger.
-
-      Supplementary - Unit 7: A Dilemma
-      A story by Silas Weir Mitchell about a man who inherits a vast fortune but must adhere to a strange and restrictive condition.
+      Definition of Industrial Cluster: A geographical concentration of interconnected companies and institutions in a particular field. They promote efficiency, innovation, and competition.
+      Textile Clusters: Tamil Nadu is known as the 'Manchester of South India'. Key clusters are in Coimbatore (spinning mills), Tiruppur (knitwear and hosiery, known as 'Knitwear Capital'), and Erode (turmeric and textiles).
+      Automotive Cluster: Centered around Chennai, often called the 'Detroit of Asia'. It is home to major vehicle manufacturers and auto component industries.
+      Leather Cluster: Concentrated in towns like Ambur, Vaniyambadi, and Ranipet. Tamil Nadu is a major exporter of leather goods.
+      Electronics Cluster: Sriperumbudur and Oragadam near Chennai have emerged as major hubs for electronics manufacturing.
+      Factors for Growth: Availability of skilled labor, supportive government policies, and a strong network of educational and research institutions.
     `,
   },
 ];
