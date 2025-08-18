@@ -105,45 +105,6 @@ function PDFViewer({ selectedClass, selectedSubject }: PDFViewerProps) {
               </div>
             </CardContent>
           </Card>
-
-          {/* Quick Navigation */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-lg">Quick Navigation</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="grid grid-cols-1 gap-2">
-                <Button
-                  variant="outline"
-                  className="justify-start"
-                >
-                  <Search className="w-4 h-4 mr-2" />
-                  History
-                </Button>
-                <Button
-                  variant="outline"
-                  className="justify-start"
-                >
-                  <Search className="w-4 h-4 mr-2" />
-                  Geography
-                </Button>
-                <Button
-                  variant="outline"
-                  className="justify-start"
-                >
-                  <Search className="w-4 h-4 mr-2" />
-                  Civics
-                </Button>
-                <Button
-                  variant="outline"
-                  className="justify-start"
-                >
-                  <Search className="w-4 h-4 mr-2" />
-                  Economics
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
         </div>
 
         {/* PDF Viewer */}
