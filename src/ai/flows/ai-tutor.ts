@@ -82,14 +82,14 @@ const aiTutorFlow = ai.defineFlow(
     };
 
     try {
-      const output = await runWithModel('gemini-1.5-flash');
+      const output = await runWithModel('googleai/gemini-1.5-flash');
       if (!output) throw new Error("No output from AI Tutor");
       return output;
     } catch (err: any) {
       if (err.message.includes("429")) {
         console.warn("⚠️ Gemini 1.5 Flash quota exceeded. Falling back to gemini-1.0-pro...");
         try {
-          const output = await runWithModel('gemini-1.0-pro');
+          const output = await runWithModel('googleai/gemini-1.0-pro');
           if (!output) throw new Error("No output from fallback model");
           return output;
         } catch (fallbackErr) {
