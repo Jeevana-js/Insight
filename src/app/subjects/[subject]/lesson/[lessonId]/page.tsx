@@ -202,12 +202,6 @@ export default function LessonPage() {
                 <CheckCircle className="mr-2" />
                 {isCompleted ? 'Mark as Incomplete' : 'Mark as Complete'}
             </Button>
-             <Button asChild variant="outline" className="w-full">
-                <Link href={{ pathname: `/dashboard/quizzes/lesson`, query: { lessonId: currentTopic.id, subject: subject.slug } }}>
-                    <FileQuestion className="mr-2" />
-                    Take Quiz
-                </Link>
-            </Button>
          </div>
          <div className="text-right">
            <Button onClick={handleNextLesson} disabled={currentIndex === topics.length - 1}>
