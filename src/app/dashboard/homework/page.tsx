@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -9,12 +9,13 @@ import { aiTutor, type AiTutorOutput } from '@/ai/flows/ai-tutor';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
-import { Pencil, Upload, Camera, Bot, User, Loader2, Sparkles, MessageSquareQuote } from 'lucide-react';
+import { Pencil, Upload, Bot, User, Loader2, Sparkles, MessageSquareQuote } from 'lucide-react';
 import { subjects } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { cn } from '@/lib/utils';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import Image from 'next/image';
 
 const formSchema = z.object({
   question: z.string().min(10, 'Please enter a question with at least 10 characters.'),
@@ -25,13 +26,26 @@ export default function HomeworkPage() {
   const [answer, setAnswer] = useState<AiTutorOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [question, setQuestion] = useState('');
+  const [uploadedImage, setUploadedImage] = useState<string | null>(null);
   const { toast } = useToast();
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const { register, handleSubmit, reset, formState: { errors } } = useForm<FormValues>({
     resolver: zodResolver(formSchema),
   });
 
   const socialScienceSubject = subjects.find(s => s.slug === 'social-science');
+
+  const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setUploadedImage(reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
 
   const onSubmit: SubmitHandler<FormValues> = async (data) => {
     if (!socialScienceSubject) {
@@ -52,6 +66,7 @@ export default function HomeworkPage() {
         textbookContent: socialScienceSubject.textbookContent,
         question: data.question,
         subjectName: 'Social Science',
+        photoDataUri: uploadedImage || undefined,
       });
       setAnswer(response);
     } catch (error) {
@@ -64,6 +79,10 @@ export default function HomeworkPage() {
     } finally {
       setIsLoading(false);
       reset();
+      setUploadedImage(null);
+      if (fileInputRef.current) {
+        fileInputRef.current.value = '';
+      }
     }
   };
 
@@ -98,19 +117,28 @@ export default function HomeworkPage() {
                 disabled={isLoading}
               />
               {errors.question && <p className="text-sm text-destructive mt-2">{errors.question.message}</p>}
+               {uploadedImage && (
+                <div className="mt-4">
+                  <p className="text-sm font-medium mb-2">Image Preview:</p>
+                  <Image src={uploadedImage} alt="Uploaded preview" width={100} height={100} className="rounded-md border" />
+                </div>
+              )}
               <div className="mt-4 flex flex-col sm:flex-row gap-2">
                 <Button type="submit" disabled={isLoading}>
                   {isLoading ? <Loader2 className="mr-2 animate-spin" /> : <Sparkles className="mr-2" />}
                   Get AI Help
                 </Button>
-                <Button variant="outline" disabled>
+                <Button variant="outline" onClick={() => fileInputRef.current?.click()} type="button" disabled={isLoading}>
                   <Upload className="mr-2" />
                   Upload Image
                 </Button>
-                <Button variant="outline" disabled>
-                  <Camera className="mr-2" />
-                  Take Photo
-                </Button>
+                <input
+                  type="file"
+                  ref={fileInputRef}
+                  onChange={handleImageUpload}
+                  className="hidden"
+                  accept="image/*"
+                />
               </div>
             </CardContent>
           </form>

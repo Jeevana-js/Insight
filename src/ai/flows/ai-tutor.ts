@@ -17,6 +17,12 @@ const AiTutorInputSchema = z.object({
     .describe('The content of the official textbook.'),
   question: z.string().describe('The question from the student.'),
   subjectName: z.string().describe('The name of the subject.'),
+  photoDataUri: z
+    .string()
+    .optional()
+    .describe(
+      "An optional photo related to the question, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
+    ),
 });
 export type AiTutorInput = z.infer<typeof AiTutorInputSchema>;
 
@@ -37,7 +43,7 @@ const prompt = ai.definePrompt({
   prompt: `You are an AI tutor, designed to function like NotebookLM. Your task is to answer a student's question for the subject {{subjectName}} based **only** on the provided textbook content.
 
 Your process must be as follows:
-1.  Carefully analyze the student's question.
+1.  Carefully analyze the student's question and any provided image.
 2.  Search the provided "Textbook Content" to find passages that are directly relevant to answering the question.
 3.  From these relevant passages, select a few direct quotes that will serve as citations.
 4.  Synthesize a clear, concise answer to the question, integrating information **only** from the quotes you selected.
@@ -45,6 +51,11 @@ Your process must be as follows:
 
 Textbook Content:
 {{{textbookContent}}}
+
+{{#if photoDataUri}}
+Image context:
+{{media url=photoDataUri}}
+{{/if}}
 
 Question: {{question}}`,
 });
