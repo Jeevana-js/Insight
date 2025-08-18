@@ -46,6 +46,12 @@ const summarizeChapterFlow = ai.defineFlow(
     name: 'summarizeChapterFlow',
     inputSchema: SummarizeChapterInputSchema,
     outputSchema: SummarizeChapterOutputSchema,
+    cache: {
+      // TTL in seconds, 0 means cache indefinitely
+      ttl: 0,
+      // Optional, key for the cache entry. Defaults to a hash of the input.
+      key: (input) => JSON.stringify(input),
+    },
   },
   async input => {
     const {output} = await prompt(input);
