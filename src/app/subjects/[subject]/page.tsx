@@ -167,6 +167,8 @@ export default function SubjectPage() {
     topics.reduce((acc: CategorizedTopics, topic) => {
       const [category, ...titleParts] = topic.title.split(' - ');
       const cleanTitle = titleParts.join(' - ');
+      if (!category || !cleanTitle) return acc;
+
       const topicId = `${subject.slug}-${category.toLowerCase().replace(/\s+/g, '-')}-${cleanTitle.toLowerCase().replace(/\s+/g, '-')}`;
       if (!acc[category]) {
         acc[category] = [];
@@ -192,15 +194,9 @@ export default function SubjectPage() {
 
 
   const getGridColsClass = (count: number) => {
-    switch (count) {
-      case 1: return 'grid-cols-1';
-      case 2: return 'grid-cols-2';
-      case 3: return 'grid-cols-3';
-      case 4: return 'grid-cols-4';
-      case 5: return 'grid-cols-5';
-      case 6: return 'grid-cols-6';
-      default: return 'grid-cols-1 md:grid-cols-4';
-    }
+    if (count <= 0) return 'grid-cols-1';
+    if (count > 6) return `grid-cols-1 md:grid-cols-${Math.ceil(count / 2)}`;
+    return `grid-cols-1 md:grid-cols-${count}`;
   }
   
   return (
@@ -243,18 +239,15 @@ export default function SubjectPage() {
             <CardContent>
               {isCategorized && categorizedTopics ? (
                  <Tabs defaultValue={defaultTabValue} className="w-full">
-                    {!tab && (
-                      <TabsList className={`grid w-full ${getGridColsClass(Object.keys(categorizedTopics).length)} max-w-full lg:max-w-3xl mx-auto mb-4`}>
-                          {Object.keys(categorizedTopics).map(category => (
-                              <TabsTrigger key={category} value={category}>
-                                  {category}
-                              </TabsTrigger>
-                          ))}
-                      </TabsList>
-                    )}
+                    <TabsList className={`grid w-full ${getGridColsClass(Object.keys(categorizedTopics).length)} max-w-full lg:max-w-4xl mx-auto mb-4`}>
+                        {Object.keys(categorizedTopics).map(category => (
+                            <TabsTrigger key={category} value={category}>
+                                {category}
+                            </TabsTrigger>
+                        ))}
+                    </TabsList>
                     {Object.entries(categorizedTopics).map(([category, categoryTopics]) => (
                         <TabsContent key={category} value={category}>
-                            {tab && <h3 className="text-xl font-bold font-headline mb-4">{category}</h3>}
                              <Accordion 
                                 type="single" 
                                 collapsible 
