@@ -29,9 +29,10 @@ export type AiTutorInput = z.infer<typeof AiTutorInputSchema>;
 
 const AiTutorOutputSchema = z.object({
   answer: z.string().describe('The synthesized answer to the question, based on the provided citations.'),
-  citations: z.array(z.string()).describe('Direct quotes from the textbook content that support the answer.'),
-  chapter: z.string().optional().describe('The chapter title from the textbook where the information was found. (e.g., "Chapter 1: Relations and Functions")'),
+  citations: z.array(z.string()).optional().default([]).describe('Direct quotes from the textbook content that support the answer.'),
+  chapter: z.string().optional().describe('The chapter title from the textbook where the information was found.'),
 });
+
 export type AiTutorOutput = z.infer<typeof AiTutorOutputSchema>;
 
 export async function aiTutor(input: AiTutorInput): Promise<AiTutorOutput> {
