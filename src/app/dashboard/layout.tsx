@@ -1,10 +1,9 @@
 
 'use client';
-import { Sidebar, SidebarProvider, SidebarContent, SidebarHeader, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarInset } from '@/components/ui/sidebar';
 import Link from 'next/link';
 import { ArrowLeft, Book, Bot, FileQuestion, Home, ListTodo, User, Settings, LogOut, ChevronDown, Trophy, Target, Clock, Star, Calendar, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -14,6 +13,7 @@ import { Separator } from '@/components/ui/separator';
 import { useProgress } from '@/hooks/use-progress';
 import { subjects } from '@/lib/data';
 import { useMemo } from 'react';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 const navItems = [
     { name: 'Subjects', href: '/dashboard', icon: Home },
@@ -155,60 +155,59 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  const router = useRouter();
+
+  const handleTabChange = (value: string) => {
+    router.push(value);
+  };
+
   return (
-    <SidebarProvider>
-        <Sidebar>
-            <SidebarContent>
-                <SidebarHeader>
-                    <Button asChild variant="ghost" className="justify-start">
-                        <Link href="/select-class">
-                            <ArrowLeft />
-                            Back to Classes
-                        </Link>
-                    </Button>
-                </SidebarHeader>
-                <SidebarMenu>
-                    {navItems.map((item) => (
-                        <SidebarMenuItem key={item.name}>
-                            <SidebarMenuButton asChild isActive={pathname === item.href}>
-                                <Link href={item.href}>
-                                    <item.icon />
-                                    {item.name}
-                                </Link>
-                            </SidebarMenuButton>
-                        </SidebarMenuItem>
-                    ))}
-                </SidebarMenu>
-            </SidebarContent>
-        </Sidebar>
-        <SidebarInset>
-            <header className="flex items-center justify-between p-4 border-b">
-                <div>
-                     {/* Placeholder for breadcrumbs or page title if needed */}
-                </div>
-                <div className="flex items-center gap-4">
-                    <Badge variant="outline">2024-25 Syllabus</Badge>
-                    <Popover>
-                        <PopoverTrigger asChild>
-                            <Button variant="ghost" className="flex items-center gap-2">
-                                <Avatar className="h-8 w-8">
-                                    <AvatarImage src="https://placehold.co/100x100.png" />
-                                    <AvatarFallback>DS</AvatarFallback>
-                                </Avatar>
-                                <span className="font-medium">Demo Student</span>
-                                <ChevronDown className="h-4 w-4 text-muted-foreground" />
-                            </Button>
-                        </PopoverTrigger>
-                        <PopoverContent className="w-auto p-0" align="end">
-                           <UserProfileCard />
-                        </PopoverContent>
-                    </Popover>
-                </div>
-            </header>
-            <div className="p-4 sm:p-6 md:p-8">
-                 {children}
+    <div className="flex flex-col min-h-screen">
+       <header className="flex items-center justify-between p-4 border-b">
+            <Button asChild variant="ghost" className="justify-start">
+                <Link href="/select-class">
+                    <ArrowLeft />
+                    Back to Classes
+                </Link>
+            </Button>
+            <div className="flex items-center gap-4">
+                <Badge variant="outline">2024-25 Syllabus</Badge>
+                <Popover>
+                    <PopoverTrigger asChild>
+                        <Button variant="ghost" className="flex items-center gap-2">
+                            <Avatar className="h-8 w-8">
+                                <AvatarImage src="https://placehold.co/100x100.png" />
+                                <AvatarFallback>DS</AvatarFallback>
+                            </Avatar>
+                            <span className="font-medium">Demo Student</span>
+                            <ChevronDown className="h-4 w-4 text-muted-foreground" />
+                        </Button>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-0" align="end">
+                       <UserProfileCard />
+                    </PopoverContent>
+                </Popover>
             </div>
-        </SidebarInset>
-    </SidebarProvider>
+        </header>
+
+        <div className="flex justify-center p-4 border-b">
+             <Tabs value={pathname} onValueChange={handleTabChange}>
+                <TabsList>
+                    {navItems.map((item) => (
+                        <TabsTrigger key={item.href} value={item.href} asChild>
+                             <Link href={item.href}>
+                                <item.icon className="mr-2" />
+                                {item.name}
+                            </Link>
+                        </TabsTrigger>
+                    ))}
+                </TabsList>
+            </Tabs>
+        </div>
+       
+        <main className="flex-1 p-4 sm:p-6 md:p-8">
+             {children}
+        </main>
+    </div>
   );
 }
