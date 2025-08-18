@@ -132,40 +132,6 @@ function PDFViewer({ selectedClass, selectedSubject }: PDFViewerProps) {
               </div>
             </CardContent>
           </Card>
-
-          {/* Alternative Access Methods */}
-          <Card className="mt-6">
-            <CardHeader>
-              <CardTitle>Alternative Access Methods</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <Button
-                  onClick={handleDownload}
-                  variant="outline"
-                  className="h-auto p-4"
-                >
-                  <div className="text-center">
-                    <Download className="w-8 h-8 mx-auto mb-2 text-primary" />
-                    <p className="font-medium">Download PDF</p>
-                    <p className="text-xs text-muted-foreground">Save to device</p>
-                  </div>
-                </Button>
-
-                <Button
-                  onClick={() => window.open("https://tntextbooks.in", "_blank")}
-                  variant="outline"
-                  className="h-auto p-4"
-                >
-                  <div className="text-center">
-                    <BookOpen className="w-8 h-8 mx-auto mb-2 text-primary" />
-                    <p className="font-medium">Official Source</p>
-                    <p className="text-xs text-muted-foreground">tntextbooks.in</p>
-                  </div>
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
         </div>
       </div>
     </div>
