@@ -7,8 +7,11 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Brush, Save, LockKeyhole } from 'lucide-react';
+import { useTheme } from '@/hooks/use-theme';
 
 export default function SettingsPage() {
+    const { theme, setTheme } = useTheme();
+
   return (
     <div className="max-w-3xl mx-auto">
       <header className="mb-8">
@@ -48,7 +51,7 @@ export default function SettingsPage() {
           <CardContent className="space-y-4">
             <div className="grid gap-2">
                 <Label htmlFor="theme">Theme</Label>
-                 <Select defaultValue="dark">
+                 <Select value={theme} onValueChange={setTheme}>
                     <SelectTrigger className="w-full md:w-1/2" id="theme">
                         <SelectValue placeholder="Select theme" />
                     </SelectTrigger>

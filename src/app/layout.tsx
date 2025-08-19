@@ -1,8 +1,10 @@
+
 import type {Metadata} from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 import { cn } from '@/lib/utils';
 import { ProgressProvider } from '@/hooks/use-progress';
+import { ThemeProvider } from '@/hooks/use-theme';
 import { Noto_Serif } from 'next/font/google';
 
 const notoSerif = Noto_Serif({
@@ -22,14 +24,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${notoSerif.variable}`}>
+    <html lang="en" className={`${notoSerif.variable}`} suppressHydrationWarning>
       <head>
       </head>
       <body className={cn("font-body antialiased", "min-h-screen")}>
-        <ProgressProvider>
-          {children}
-        </ProgressProvider>
-        <Toaster />
+        <ThemeProvider
+            attribute="class"
+            defaultTheme="dark"
+            enableSystem
+            disableTransitionOnChange
+        >
+          <ProgressProvider>
+            {children}
+          </ProgressProvider>
+          <Toaster />
+        </ThemeProvider>
       </body>
     </html>
   );
