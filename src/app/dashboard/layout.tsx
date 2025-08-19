@@ -28,8 +28,8 @@ const UserProfileCard = () => {
     const { completedLessons, isLoaded } = useProgress();
     const socialScience = subjects.find(s => s.slug === 'social-science');
 
-    const { totalLessons, progressPercentage } = useMemo(() => {
-        if (!socialScience) return { totalLessons: 0, progressPercentage: 0 };
+    const { progressPercentage } = useMemo(() => {
+        if (!socialScience || !isLoaded) return { progressPercentage: 0 };
         const topics = socialScience.textbookContent
           .split('\n\n')
           .map(p => p.trim())
@@ -37,18 +37,21 @@ const UserProfileCard = () => {
           .map(p => {
             const lines = p.split('\n');
             const title = lines[0].trim();
-            return { title, content: lines.slice(1).join('\n').trim(), id: title.toLowerCase().replace(/\s+/g, '-') };
+            const [category, ...titleParts] = title.split(' - ');
+            const cleanTitle = titleParts.join(' - ');
+            const id = `${socialScience.slug}-${category.toLowerCase().replace(/\s+/g, '-')}-${cleanTitle.toLowerCase().replace(/\s+/g, '-')}`;
+            return { id };
           })
-          .filter(topic => topic.content);
+          .filter(topic => topic.id);
 
         const total = topics.length;
         
         const completedCount = Object.keys(completedLessons).filter(id => id.startsWith('social-science-') && completedLessons[id]).length;
         const percentage = total > 0 ? Math.round((completedCount / total) * 100) : 0;
         
-        return { totalLessons: total, progressPercentage: percentage };
+        return { progressPercentage: percentage };
 
-    }, [socialScience, completedLessons]);
+    }, [socialScience, completedLessons, isLoaded]);
 
     if (!isLoaded) {
         return <div className="p-4 bg-card text-card-foreground rounded-lg w-80">Loading...</div>;
@@ -161,6 +164,13 @@ export default function DashboardLayout({
     router.push(value);
   };
   
+  const getActiveTab = () => {
+    if (pathname.startsWith('/dashboard/quizzes/lesson')) {
+      return '/dashboard/quizzes';
+    }
+    return pathname;
+  }
+
   return (
     <div className="flex flex-col min-h-screen">
        <header className="flex items-center justify-between p-4 border-b">
@@ -191,7 +201,7 @@ export default function DashboardLayout({
         </header>
 
         <div className="flex justify-center p-4 border-b">
-             <Tabs value={pathname} onValueChange={handleTabChange}>
+             <Tabs value={getActiveTab()} onValueChange={handleTabChange}>
                 <TabsList>
                     {navItems.map((item) => (
                         <TabsTrigger key={item.href} value={item.href} asChild>

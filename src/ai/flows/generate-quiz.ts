@@ -53,6 +53,10 @@ const generateQuizFlow = ai.defineFlow(
     name: 'generateQuizFlow',
     inputSchema: GenerateQuizInputSchema,
     outputSchema: GenerateQuizOutputSchema,
+    cache: {
+      ttl: 60 * 60 * 24, // Cache for 24 hours
+      key: (input) => JSON.stringify(input),
+    },
   },
   async input => {
     const {output} = await prompt(input);
