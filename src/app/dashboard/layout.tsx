@@ -40,9 +40,9 @@ const UserProfileCard = () => {
             const [category, ...titleParts] = title.split(' - ');
             const cleanTitle = titleParts.join(' - ');
             const id = `${socialScience.slug}-${category.toLowerCase().replace(/\s+/g, '-')}-${cleanTitle.toLowerCase().replace(/\s+/g, '-')}`;
-            return { id };
+            return { id, content: lines.slice(1).join('\n').trim() };
           })
-          .filter(topic => topic.id);
+          .filter(topic => topic.content);
 
         const total = topics.length;
         
