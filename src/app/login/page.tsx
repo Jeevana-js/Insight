@@ -9,9 +9,11 @@ import { GraduationCap } from 'lucide-react';
 import Image from 'next/image';
 import { useState } from 'react';
 import { Loader2 } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
 
 export default function LoginPage() {
   const router = useRouter();
+  const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
 
   const handleGoogleSignIn = async () => {
@@ -19,11 +21,19 @@ export default function LoginPage() {
     const provider = new GoogleAuthProvider();
     try {
       await signInWithPopup(auth, provider);
+      // The redirect is handled by the AuthProvider now, but we'll push just in case
       router.push('/dashboard');
     } catch (error) {
       console.error("Error signing in with Google: ", error);
+      toast({
+        variant: "destructive",
+        title: "Login Failed",
+        description: "Could not sign in with Google. Please try again.",
+      });
       setIsLoading(false);
-    }
+    } 
+    // It's good practice to set loading to false even on success if there's no immediate redirect,
+    // but the router.push should handle unmounting. Let's keep it clean.
   };
 
   return (
