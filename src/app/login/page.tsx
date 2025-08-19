@@ -7,7 +7,8 @@ import { getAuth, signInWithPopup, GoogleAuthProvider } from 'firebase/auth';
 import { app } from '@/lib/firebase';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2 } from 'lucide-react';
+import { Loader2, GraduationCap } from 'lucide-react';
+import Image from 'next/image';
 
 export default function LoginPage() {
   const [isLoading, setIsLoading] = useState(false);
@@ -38,18 +39,36 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen items-center justify-center bg-background p-4 text-center">
-      <div className="max-w-2xl mx-auto">
-        <h1 className="text-4xl md:text-5xl font-serif text-foreground mb-6">
-          Your research and thinking partner, grounded in the information that you trust, built with the latest Gemini models.
-        </h1>
-        <Button onClick={handleGoogleLogin} disabled={isLoading} size="lg" className="rounded-full text-lg px-8 py-6">
-          {isLoading ? (
-            <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-          ) : (
-            'Try InsightsLM'
-          )}
-        </Button>
+    <div className="w-full lg:grid lg:min-h-screen lg:grid-cols-2">
+      <div className="flex items-center justify-center py-12">
+        <div className="mx-auto grid w-[350px] gap-6">
+          <div className="grid gap-2 text-center">
+            <GraduationCap className="h-12 w-12 mx-auto text-primary" />
+            <h1 className="text-3xl font-bold font-headline">Unlock Your Potential with InsightsLM</h1>
+            <p className="text-balance text-muted-foreground">
+              Your AI-powered partner for mastering the Samacheer Kalvi curriculum.
+            </p>
+          </div>
+          <div className="grid gap-4">
+             <Button onClick={handleGoogleLogin} disabled={isLoading} size="lg" className="w-full">
+              {isLoading ? (
+                <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+              ) : (
+                'Try InsightsLM with Google'
+              )}
+            </Button>
+          </div>
+        </div>
+      </div>
+      <div className="hidden bg-muted lg:block">
+        <Image
+          src="https://placehold.co/1920x1080.png"
+          data-ai-hint="library learning"
+          alt="Image"
+          width="1920"
+          height="1080"
+          className="h-full w-full object-cover dark:brightness-[0.3] dark:grayscale"
+        />
       </div>
     </div>
   );
