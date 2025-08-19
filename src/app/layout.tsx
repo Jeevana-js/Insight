@@ -6,6 +6,7 @@ import { cn } from '@/lib/utils';
 import { ProgressProvider } from '@/hooks/use-progress';
 import { ThemeProvider } from '@/hooks/use-theme';
 import { Noto_Serif } from 'next/font/google';
+import { AuthProvider } from '@/hooks/use-auth';
 
 const notoSerif = Noto_Serif({
   subsets: ['latin'],
@@ -30,17 +31,19 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
       <body className={cn("font-body antialiased", "min-h-screen")}>
-        <ThemeProvider
-            attribute="class"
-            defaultTheme="dark"
-            enableSystem
-            disableTransitionOnChange
-        >
-          <ProgressProvider>
-            {children}
-          </ProgressProvider>
-          <Toaster />
-        </ThemeProvider>
+        <AuthProvider>
+          <ThemeProvider
+              attribute="class"
+              defaultTheme="dark"
+              enableSystem
+              disableTransitionOnChange
+          >
+            <ProgressProvider>
+              {children}
+            </ProgressProvider>
+            <Toaster />
+          </ThemeProvider>
+        </AuthProvider>
       </body>
     </html>
   );

@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { usePathname, useRouter } from 'next/navigation';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Badge } from '@/components/ui/badge';
+import { ProtectRoute } from '@/hooks/use-auth';
 
 const navItems = [
     { name: 'Subjects', href: '/dashboard', icon: Home },
@@ -17,7 +18,7 @@ const navItems = [
 ];
 
 
-export default function DashboardLayout({
+function DashboardLayoutContent({
   children,
 }: {
   children: React.ReactNode;
@@ -67,5 +68,18 @@ export default function DashboardLayout({
              {children}
         </main>
     </div>
+  );
+}
+
+
+export default function DashboardLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <ProtectRoute>
+      <DashboardLayoutContent>{children}</DashboardLayoutContent>
+    </ProtectRoute>
   );
 }
