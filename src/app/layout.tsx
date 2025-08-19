@@ -26,6 +26,8 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${notoSerif.variable}`} suppressHydrationWarning>
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
       <body className={cn("font-body antialiased", "min-h-screen")}>
         <ThemeProvider

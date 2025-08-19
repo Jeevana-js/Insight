@@ -47,9 +47,7 @@ const summarizeChapterFlow = ai.defineFlow(
     inputSchema: SummarizeChapterInputSchema,
     outputSchema: SummarizeChapterOutputSchema,
     cache: {
-      // TTL in seconds, 0 means cache indefinitely
-      ttl: 0,
-      // Optional, key for the cache entry. Defaults to a hash of the input.
+      ttl: 60 * 60 * 24 * 7, // Cache for 7 days
       key: (input) => JSON.stringify(input),
     },
   },
