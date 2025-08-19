@@ -13,6 +13,7 @@ import { useMemo } from 'react';
 import { Progress } from '@/components/ui/progress';
 import { Separator } from '@/components/ui/separator';
 import { Target, Clock, Star, Users, Calendar } from 'lucide-react';
+import { useProgress } from '@/hooks/use-progress';
 
 
 const UserProfileCard = () => {
