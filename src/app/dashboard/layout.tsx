@@ -174,12 +174,10 @@ export default function DashboardLayout({
   return (
     <div className="flex flex-col min-h-screen">
        <header className="flex items-center justify-between p-4 border-b">
-            <Button asChild variant="ghost" className="justify-start">
-                <Link href="/select-class">
-                    <ArrowLeft />
-                    Back to Classes
-                </Link>
-            </Button>
+            <div className="flex items-center gap-2">
+                <ArrowLeft className="w-5 h-5" />
+                <h1 className="font-bold">InsightsLM</h1>
+            </div>
             <div className="flex items-center gap-4">
                 <Badge variant="outline">2024-25 Syllabus</Badge>
                 <Popover>

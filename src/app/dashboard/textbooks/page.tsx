@@ -44,7 +44,7 @@ function PDFViewer({ selectedClass, selectedSubject }: PDFViewerProps) {
   }
 
   return (
-    <div className="container mx-auto p-6">
+    <div className="w-full">
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div>
@@ -125,7 +125,7 @@ function PDFViewer({ selectedClass, selectedSubject }: PDFViewerProps) {
               <div className="relative">
                 <iframe
                   src={textbook.url}
-                  className="w-full h-[800px] border-0 rounded-b-lg"
+                  className="w-full h-[80vh] border-0 rounded-b-lg"
                   title="Social Science Textbook"
                   style={{ transform: `scale(${zoom / 100})`, transformOrigin: "top left" }}
                 />
