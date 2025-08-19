@@ -14,6 +14,7 @@ import { Progress } from '@/components/ui/progress';
 import { Separator } from '@/components/ui/separator';
 import { Target, Clock, Star, Users, Calendar } from 'lucide-react';
 import { useProgress } from '@/hooks/use-progress';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 
 const UserProfileCard = () => {
@@ -100,13 +101,38 @@ const UserProfileCard = () => {
     );
 }
 
+const navItems = [
+    { name: 'Subjects', href: '/dashboard', icon: Home },
+    { name: 'AI Tutor', href: '/dashboard/ai-tutor', icon: Bot },
+    { name: 'Quizzes', href: '/dashboard/quizzes', icon: FileQuestion },
+    { name: 'Textbooks', href: '/dashboard/textbooks', icon: Book },
+    { name: 'Homework', href: '/dashboard/homework', icon: ListTodo },
+    { name: 'Settings', href: '/dashboard/settings', icon: Settings },
+];
+
 function DashboardLayoutContent({
   children,
 }: {
   children: React.ReactNode;
 }) {
   const { user } = useAuth();
+  const pathname = usePathname();
+  const router = useRouter();
+
+  const handleTabChange = (value: string) => {
+    if (!pathname.startsWith('/dashboard/quizzes/lesson')) {
+        router.push(value);
+    }
+  };
   
+  const getActiveTab = () => {
+    if (pathname.startsWith('/dashboard/quizzes/lesson')) {
+      return '/dashboard/quizzes';
+    }
+    const navItem = navItems.find(item => pathname === item.href);
+    return navItem ? navItem.href : '/dashboard';
+  }
+
   return (
     <div className="flex flex-col min-h-screen">
        <header className="flex items-center justify-between p-4 border-b">
@@ -135,6 +161,21 @@ function DashboardLayoutContent({
                 </Popover>
             </div>
         </header>
+
+        <div className="flex justify-center p-4 border-b">
+            <Tabs value={getActiveTab()} onValueChange={handleTabChange}>
+                <TabsList className="h-auto p-1 bg-muted/50 rounded-lg">
+                    {navItems.map((item) => (
+                        <TabsTrigger key={item.href} value={item.href} asChild className="px-4 py-2 text-muted-foreground data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm rounded-md">
+                             <Link href={item.href}>
+                                <item.icon className="mr-2" />
+                                {item.name}
+                            </Link>
+                        </TabsTrigger>
+                    ))}
+                </TabsList>
+            </Tabs>
+        </div>
        
         <main className="flex-1 p-4 sm:p-6 md:p-8">
              {children}
