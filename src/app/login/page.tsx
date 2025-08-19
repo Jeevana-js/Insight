@@ -31,8 +31,8 @@ export default function LoginPage() {
       <Image
         src="https://placehold.co/1920x1080.png"
         alt="Background"
-        layout="fill"
-        objectFit="cover"
+        fill={true}
+        style={{objectFit: 'cover'}}
         className="z-0"
         data-ai-hint="abstract background"
       />
