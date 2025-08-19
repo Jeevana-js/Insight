@@ -4,9 +4,9 @@
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Book, Bot, FileQuestion, ListTodo, GraduationCap } from 'lucide-react';
+import { ArrowRight, Book, Bot, FileQuestion, ListTodo, GraduationCap, LogOut } from 'lucide-react';
 import Image from 'next/image';
-import { ProtectRoute } from '@/hooks/use-auth';
+import { ProtectRoute, useAuth } from '@/hooks/use-auth';
 
 const features = [
   { name: 'AI Tutor', description: 'Get instant help with your questions.', icon: Bot, href: '/dashboard/ai-tutor' },
@@ -16,6 +16,8 @@ const features = [
 ];
 
 function SelectClassContent() {
+  const { logout } = useAuth();
+
   return (
     <div className="flex flex-col min-h-screen w-full bg-background text-foreground">
       <header className="flex items-center justify-between p-4 sm:p-6 border-b border-border/20 backdrop-blur-sm bg-background/50 sticky top-0 z-10">
@@ -23,6 +25,10 @@ function SelectClassContent() {
           <GraduationCap className="w-7 h-7 text-primary" />
           <h1 className="text-xl font-bold font-headline">InsightsLM</h1>
         </div>
+        <Button onClick={logout} variant="outline">
+          <LogOut className="mr-2" />
+          Logout
+        </Button>
       </header>
 
       <main className="flex-grow flex flex-col items-center justify-center p-4 sm:p-6 lg:p-8">
