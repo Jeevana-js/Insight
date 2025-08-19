@@ -29,22 +29,13 @@ export default function LoginPage() {
         title: "Login Failed",
         description: "Could not sign in with Google. Please try again.",
       });
-    } finally {
-        setIsLoading(false);
+      setIsLoading(false);
     }
   };
 
   return (
-    <div className="relative w-screen h-screen">
-      <Image
-        src="https://placehold.co/1920x1080.png"
-        alt="Background"
-        fill={true}
-        style={{objectFit: 'cover'}}
-        className="z-0"
-        data-ai-hint="abstract background"
-      />
-      <div className="relative z-10 flex h-full w-full items-center justify-center bg-black/50">
+    <div className="w-screen h-screen bg-gradient-to-br from-gray-900 via-black to-blue-900">
+      <div className="relative z-10 flex h-full w-full items-center justify-center bg-black/30">
         <div className="text-center text-white p-8 bg-black/30 backdrop-blur-sm rounded-xl">
           <GraduationCap className="w-16 h-16 mx-auto mb-4 text-primary" />
           <h1 className="text-4xl md:text-5xl font-bold font-headline mb-4">
