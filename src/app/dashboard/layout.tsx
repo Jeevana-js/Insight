@@ -158,18 +158,9 @@ export default function DashboardLayout({
   const router = useRouter();
 
   const handleTabChange = (value: string) => {
-    if (!value.startsWith('/dashboard/quizzes/lesson')) {
-        router.push(value);
-    }
+    router.push(value);
   };
   
-  const getActiveTab = () => {
-    if (pathname.startsWith('/dashboard/quizzes/lesson')) {
-      return '/dashboard/quizzes';
-    }
-    return pathname;
-  }
-
   return (
     <div className="flex flex-col min-h-screen">
        <header className="flex items-center justify-between p-4 border-b">
@@ -200,7 +191,7 @@ export default function DashboardLayout({
         </header>
 
         <div className="flex justify-center p-4 border-b">
-             <Tabs value={getActiveTab()} onValueChange={handleTabChange}>
+             <Tabs value={pathname} onValueChange={handleTabChange}>
                 <TabsList>
                     {navItems.map((item) => (
                         <TabsTrigger key={item.href} value={item.href} asChild>
