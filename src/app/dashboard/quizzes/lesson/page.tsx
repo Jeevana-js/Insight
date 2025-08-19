@@ -41,7 +41,7 @@ export default function LessonQuizPage() {
   }, [subject, lessonId]);
 
   const [quizData, setQuizData] = useState<GenerateQuizOutput | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
   const [isAnswered, setIsAnswered] = useState(false);
@@ -49,7 +49,10 @@ export default function LessonQuizPage() {
   const { toast } = useToast();
 
   const handleGenerateQuiz = async () => {
-    if (!lesson) return;
+    if (!lesson) {
+        setIsLoading(false);
+        return;
+    };
 
     setIsLoading(true);
     setQuizData(null);
@@ -78,10 +81,8 @@ export default function LessonQuizPage() {
   };
   
   useEffect(() => {
-    if (lesson) {
-        handleGenerateQuiz();
-    }
-  }, [lesson]);
+    handleGenerateQuiz();
+  }, [lessonId, subjectSlug]);
 
 
   const handleAnswerSubmit = () => {
@@ -111,12 +112,16 @@ export default function LessonQuizPage() {
   };
 
   if (!lesson || !subject) {
-    return notFound();
+      if (!isLoading) return notFound();
+      return null;
   }
   
   if (isLoading) {
     return (
        <Card className="max-w-4xl mx-auto">
+          <CardHeader>
+            <CardTitle>Generating Quiz...</CardTitle>
+          </CardHeader>
           <CardContent className="text-center min-h-[400px] flex flex-col justify-center items-center">
             <div className="space-y-4 py-8 w-full max-w-md">
               <div className="flex items-center justify-center">
@@ -226,5 +231,28 @@ export default function LessonQuizPage() {
     )
   }
 
-  return null; // Should be covered by other states
+  return (
+        <Card className="max-w-4xl mx-auto">
+          <CardHeader>
+            <CardTitle>Quiz not available</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p>We couldn't generate a quiz for this lesson. Please try again later or go back to the lesson.</p>
+             <div className="flex justify-center gap-4 mt-4">
+                <Button onClick={handleGenerateQuiz}>
+                    <RefreshCw className="mr-2" />
+                    Try Again
+                </Button>
+                <Button asChild variant="outline">
+                    <a onClick={() => router.back()} className="cursor-pointer">
+                        <ArrowLeft className="mr-2" />
+                        Back to Lesson
+                    </a>
+                </Button>
+            </div>
+          </CardContent>
+        </Card>
+  );
 }
+
+    
