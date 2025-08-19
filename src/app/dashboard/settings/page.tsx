@@ -8,9 +8,11 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Brush, Save, LockKeyhole } from 'lucide-react';
 import { useTheme } from '@/hooks/use-theme';
+import { useAuth } from '@/hooks/use-auth';
 
 export default function SettingsPage() {
     const { theme, setTheme } = useTheme();
+    const { user } = useAuth();
 
   return (
     <div className="max-w-3xl mx-auto">
@@ -23,20 +25,20 @@ export default function SettingsPage() {
         <Card>
           <CardHeader>
             <CardTitle>Profile</CardTitle>
-            <CardDescription>Update your personal information.</CardDescription>
+            <CardDescription>Your personal information is managed by your identity provider.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid gap-2">
               <Label htmlFor="fullName">Full Name</Label>
-              <Input id="fullName" defaultValue="Demo Student" />
+              <Input id="fullName" defaultValue={user?.displayName ?? 'Demo Student'} readOnly />
             </div>
             <div className="grid gap-2">
               <Label htmlFor="email">Email</Label>
-              <Input id="email" type="email" defaultValue="student@demo.com" />
+              <Input id="email" type="email" defaultValue={user?.email ?? 'student@demo.com'} readOnly />
             </div>
           </CardContent>
            <CardFooter className="border-t pt-6">
-             <Button>
+             <Button disabled>
                 <Save className="mr-2" />
                 Save Profile
              </Button>
