@@ -28,31 +28,37 @@ export default function LoginPage() {
 
   const { register, handleSubmit, formState: { errors } } = useForm<FormValues>({
     resolver: zodResolver(formSchema),
-    defaultValues: {
-      email: "student@demo.com",
-    },
   });
 
-  const onSubmit: SubmitHandler<FormValues> = (data) => {
+  const onSubmit: SubmitHandler<FormValues> = async (data) => {
     setIsLoading(true);
+    try {
+      const response = await fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
 
-    // Mock authentication
-    setTimeout(() => {
-      if (data.email === 'student@demo.com') {
+      const result = await response.json();
+
+      if (response.ok) {
         toast({
           title: "Login Successful",
           description: "Welcome back!",
         });
         router.push('/select-class');
       } else {
-        toast({
-          variant: "destructive",
-          title: "Login Failed",
-          description: "Invalid email or password.",
-        });
-        setIsLoading(false);
+        throw new Error(result.message || "An error occurred.");
       }
-    }, 1000);
+    } catch (error: any) {
+      toast({
+        variant: "destructive",
+        title: "Login Failed",
+        description: error.message,
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
