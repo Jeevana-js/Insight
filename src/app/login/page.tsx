@@ -25,7 +25,7 @@ export default function LoginPage() {
         title: 'Login Successful',
         description: 'Welcome to InsightsLM!',
       });
-      router.push('/select-class');
+      router.push('/dashboard');
     } catch (error: any) {
       console.error("Google Sign-In Error:", error);
       toast({
