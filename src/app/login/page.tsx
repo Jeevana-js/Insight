@@ -21,8 +21,7 @@ export default function LoginPage() {
     const provider = new GoogleAuthProvider();
     try {
       await signInWithPopup(auth, provider);
-      // The redirect is handled by the AuthProvider now, but we'll push just in case
-      router.push('/dashboard');
+      router.push('/select-class');
     } catch (error) {
       console.error("Error signing in with Google: ", error);
       toast({
@@ -30,10 +29,9 @@ export default function LoginPage() {
         title: "Login Failed",
         description: "Could not sign in with Google. Please try again.",
       });
-      setIsLoading(false);
-    } 
-    // It's good practice to set loading to false even on success if there's no immediate redirect,
-    // but the router.push should handle unmounting. Let's keep it clean.
+    } finally {
+        setIsLoading(false);
+    }
   };
 
   return (
