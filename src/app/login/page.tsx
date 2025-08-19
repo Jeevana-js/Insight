@@ -44,7 +44,7 @@ export default function LoginPage() {
         src="https://placehold.co/1920x1080.png"
         data-ai-hint="library learning"
         alt="Background"
-        layout="fill"
+        fill
         objectFit="cover"
         className="dark:brightness-[0.3] dark:grayscale"
       />
