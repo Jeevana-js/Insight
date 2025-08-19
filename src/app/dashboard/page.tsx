@@ -26,9 +26,12 @@ export default function DashboardPage() {
       .map(p => {
         const lines = p.split('\n');
         const title = lines[0].trim();
-        return { title, content: lines.slice(1).join('\n').trim(), id: title.toLowerCase().replace(/\s+/g, '-') };
+        const [category, ...titleParts] = title.split(' - ');
+        const cleanTitle = titleParts.join(' - ');
+        if (!category || !cleanTitle) return null;
+        return { title: cleanTitle, content: lines.slice(1).join('\n').trim(), id: title.toLowerCase().replace(/\s+/g, '-') };
       })
-      .filter(topic => topic.content);
+      .filter((topic): topic is { title: string; content: string; id: string } => topic !== null && !!topic.content);
 
     const total = topics.length;
     
