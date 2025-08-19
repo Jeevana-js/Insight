@@ -84,34 +84,6 @@ export default function SettingsPage() {
              </Button>
           </CardFooter>
         </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>Change Password</CardTitle>
-            <CardDescription>For security, please choose a strong password.</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="grid gap-2">
-              <Label htmlFor="current-password">Current Password</Label>
-              <Input id="current-password" type="password" />
-            </div>
-            <div className="grid gap-2">
-              <Label htmlFor="new-password">New Password</Label>
-              <Input id="new-password" type="password" />
-            </div>
-             <div className="grid gap-2">
-              <Label htmlFor="confirm-password">Confirm New Password</Label>
-              <Input id="confirm-password" type="password" />
-            </div>
-          </CardContent>
-          <CardFooter className="border-t pt-6">
-             <Button>
-                <LockKeyhole className="mr-2" />
-                Change Password
-             </Button>
-          </CardFooter>
-        </Card>
-
       </form>
     </div>
   );
