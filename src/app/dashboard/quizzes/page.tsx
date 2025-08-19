@@ -71,7 +71,7 @@ export default function QuizzesPage() {
     setScore(0);
 
     try {
-      const response = await generateQuiz({ textbookContent: topic.content, questionCount: 5 });
+      const response = await generateQuiz({ textbookContent: topic.content, questionCount: 10 });
       if (response.questions && response.questions.length > 0) {
         setQuizData(response);
       } else {
