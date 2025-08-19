@@ -69,45 +69,14 @@ const aiTutorFlow = ai.defineFlow(
     name: 'aiTutorFlow',
     inputSchema: AiTutorInputSchema,
     outputSchema: AiTutorOutputSchema,
+    cache: {
+      ttl: 60 * 60 * 24, // Cache for 24 hours
+      key: (input) => JSON.stringify(input),
+    },
   },
   async (input) => {
-    const runWithModel = async (modelName: string) => {
-      const { output } = await ai.generate({
-        model: modelName,
-        prompt: prompt.prompt, // Pass the prompt template string
-        input: input, // Pass the structured input
-        output: { schema: AiTutorOutputSchema },
-      });
-      return output;
-    };
-
-    try {
-      const output = await runWithModel('googleai/gemini-1.5-flash');
-      if (!output) throw new Error("No output from AI Tutor");
-      return output;
-    } catch (err: any) {
-      if (err.message.includes("429")) {
-        console.warn("⚠️ Gemini 1.5 Flash quota exceeded. Falling back to gemini-1.0-pro...");
-        try {
-          const output = await runWithModel('googleai/gemini-1.0-pro');
-          if (!output) throw new Error("No output from fallback model");
-          return output;
-        } catch (fallbackErr) {
-          console.error("❌ Fallback model also failed:", fallbackErr);
-          return {
-            answer: "The system has reached its daily quota limits for the AI tutor. Please try again tomorrow or contact support if the issue persists.",
-            citations: [],
-            chapter: "System Limit Reached",
-          };
-        }
-      }
-      // If it's not a quota error, rethrow
-      console.error("An unexpected error occurred in aiTutorFlow", err);
-      return {
-        answer: "An unexpected error occurred while contacting the AI tutor. Please try again.",
-        citations: [],
-        chapter: "Error",
-      };
-    }
+    const { output } = await prompt(input);
+    if (!output) throw new Error("No output from AI Tutor");
+    return output;
   }
 );
