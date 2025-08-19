@@ -102,7 +102,12 @@ const aiTutorFlow = ai.defineFlow(
         }
       }
       // If it's not a quota error, rethrow
-      throw err;
+      console.error("An unexpected error occurred in aiTutorFlow", err);
+      return {
+        answer: "An unexpected error occurred while contacting the AI tutor. Please try again.",
+        citations: [],
+        chapter: "Error",
+      };
     }
   }
 );
