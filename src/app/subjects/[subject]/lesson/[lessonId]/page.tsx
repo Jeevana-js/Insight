@@ -190,26 +190,32 @@ export default function LessonPage() {
         </div>
       </div>
       
-       <div className="mt-8 grid grid-cols-3 items-center gap-4">
-         <div className="text-left">
-           <Button onClick={handlePrevLesson} disabled={currentIndex === 0}>
-             <ArrowLeft className="mr-2" />
-             Previous Lesson
-           </Button>
-         </div>
-         <div className="text-center flex flex-col gap-2">
-             <Button onClick={() => toggleLesson(currentTopic.id)} variant={isCompleted ? 'secondary' : 'default'} className="w-full">
-                <CheckCircle className="mr-2" />
-                {isCompleted ? 'Mark as Incomplete' : 'Mark as Complete'}
-            </Button>
-         </div>
-         <div className="text-right">
-           <Button onClick={handleNextLesson} disabled={currentIndex === topics.length - 1}>
-             Next Lesson
-             <ArrowLeft className="ml-2 transform rotate-180" />
-           </Button>
-         </div>
-      </div>
+       <div className="mt-8 grid grid-cols-1 md:grid-cols-3 items-center gap-4">
+            <div className="flex justify-start">
+                <Button onClick={handlePrevLesson} disabled={currentIndex === 0}>
+                    <ArrowLeft className="mr-2" />
+                    Previous Lesson
+                </Button>
+            </div>
+            <div className="flex flex-col sm:flex-row gap-2 justify-center">
+                 <Button onClick={() => toggleLesson(currentTopic.id)} variant={isCompleted ? 'secondary' : 'default'} className="w-full">
+                    <CheckCircle className="mr-2" />
+                    {isCompleted ? 'Mark as Incomplete' : 'Mark as Complete'}
+                </Button>
+                <Button asChild variant="outline" className="w-full">
+                    <Link href={`/dashboard/quizzes/lesson?subject=${subjectSlug}&lessonId=${currentTopic.id}`}>
+                        <FileQuestion className="mr-2" />
+                        Take Quiz
+                    </Link>
+                </Button>
+            </div>
+            <div className="flex justify-end">
+                <Button onClick={handleNextLesson} disabled={currentIndex === topics.length - 1}>
+                    Next Lesson
+                    <ArrowLeft className="ml-2 transform rotate-180" />
+                </Button>
+            </div>
+        </div>
     </div>
   );
 }
