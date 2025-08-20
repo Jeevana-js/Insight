@@ -4,7 +4,7 @@
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Book, Bot, FileQuestion, GraduationCap, Lightbulb, LogOut } from 'lucide-react';
+import { ArrowRight, Book, Bot, FileQuestion, GraduationCap, LogOut } from 'lucide-react';
 import { ProtectRoute, useAuth } from '@/hooks/use-auth';
 import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -23,7 +23,7 @@ function SelectClassContent() {
       <header className="flex items-center justify-between p-4 sm:p-6 border-b border-border/20 backdrop-blur-sm bg-background/50 sticky top-0 z-10">
         <div className="flex items-center gap-3">
             <div className="p-2 bg-primary/20 rounded-md">
-                 <Lightbulb className="w-6 h-6 text-primary" />
+                 <GraduationCap className="w-6 h-6 text-primary" />
             </div>
             <div>
                 <h1 className="text-lg font-bold font-headline">InsightsLM</h1>
