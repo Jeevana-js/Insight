@@ -48,7 +48,7 @@ const summarizeChapterFlow = ai.defineFlow(
     outputSchema: SummarizeChapterOutputSchema,
     cache: {
       ttl: 60 * 60 * 24 * 7, // Cache for 7 days
-      key: (input) => JSON.stringify(input),
+      key: (input) => input.chapterContent,
     },
   },
   async input => {
