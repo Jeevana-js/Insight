@@ -1,7 +1,7 @@
 
 'use client';
 import Link from 'next/link';
-import { ArrowLeft, Book, Bot, FileQuestion, Home, ListTodo, Settings, GraduationCap, LogOut, ChevronDown } from 'lucide-react';
+import { ArrowLeft, Book, Bot, FileQuestion, Home, ListTodo, Settings, GraduationCap, LogOut, ChevronDown, Lightbulb } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { usePathname, useRouter } from 'next/navigation';
 import { Badge } from '@/components/ui/badge';
@@ -20,7 +20,7 @@ import { generateLessonId } from '@/lib/utils';
 
 const UserProfileCard = () => {
     const { user, logout } = useAuth();
-    const { completedLessons, isLoaded } = useProgress();
+    const { completedLessons, isLoaded, streak } = useProgress();
     const socialScience = subjects.find(s => s.slug === 'social-science');
 
     const { totalLessons, progressPercentage } = useMemo(() => {
@@ -75,7 +75,7 @@ const UserProfileCard = () => {
                 </div>
                  <div className="flex items-center gap-2">
                     <Calendar className="w-4 h-4 text-muted-foreground" />
-                    <span>0 day streak</span>
+                    <span>{streak} day streak</span>
                 </div>
             </div>
             <div>
