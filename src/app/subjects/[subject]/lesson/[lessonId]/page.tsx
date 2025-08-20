@@ -38,7 +38,7 @@ export default function LessonPage() {
         const title = lines[0].trim();
         const [category, ...titleParts] = title.split(' - ');
         const cleanTitle = titleParts.join(' - ').trim();
-        const id = `${subject.slug}-${category.toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-')}-${cleanTitle.toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-')}`;
+        const id = `${subject.slug}-${category.toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-')}-${cleanTitle.toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/[^,\.]/g, '').replace(/\s+/g, '-')}`;
         return { id, title: cleanTitle, content: lines.slice(1).join('\n').trim() };
       }).filter(topic => topic.content);
   }, [subject]);
@@ -48,7 +48,7 @@ export default function LessonPage() {
 
   const [summary, setSummary] = useState<SummarizeChapterOutput | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const { completedLessons, toggleLesson } = useProgress();
+  const { completedLessons, toggleLesson, isLoaded } = useProgress();
 
   useEffect(() => {
     if (currentTopic) {
@@ -70,7 +70,6 @@ export default function LessonPage() {
   }
 
   const isCompleted = completedLessons[currentTopic.id];
-  const { isLoaded } = useProgress();
 
 
   const handleNextLesson = () => {
@@ -113,10 +112,10 @@ export default function LessonPage() {
     <div className="p-4 sm:p-6 md:p-8">
       <header className="mb-8 flex items-center justify-between">
          <Button asChild variant="outline">
-            <a onClick={() => router.back()} className="cursor-pointer">
+            <Link href={`/subjects/${subjectSlug}`}>
               <ArrowLeft className="w-4 h-4 mr-2" />
               Back to Lessons
-            </a>
+            </Link>
         </Button>
         <div className="text-right">
             <p className="text-sm text-muted-foreground">{subject.name}</p>
