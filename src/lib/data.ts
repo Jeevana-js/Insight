@@ -78,7 +78,7 @@ export const subjects: Subject[] = [
       Moderate Phase (1885-1905): Early leaders like Dadabhai Naoroji, Surendranath Banerjee, and Gopal Krishna Gokhale used constitutional methods of petitions and appeals.
       Partition of Bengal (1905): A 'divide and rule' policy by Lord Curzon that sparked massive protests and the Swadeshi Movement, leading to a more assertive phase of nationalism.
 
-      History - Nationalism: Gandhian Phase
+      History - Nationalism Gandhian Phase
       Arrival of Gandhi (1915): Gandhi returned from South Africa, where he had developed his technique of Satyagraha (truth force).
       Early Satyagrahas: Champaran (1917) for indigo farmers, Kheda (1918) for peasants, and Ahmedabad Mill Strike (1918) for textile workers.
       Rowlatt Satyagraha (1919): A nationwide protest against the repressive Rowlatt Act, which led to the Jallianwala Bagh massacre.
