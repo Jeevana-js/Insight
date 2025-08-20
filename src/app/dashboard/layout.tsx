@@ -136,13 +136,22 @@ function DashboardLayoutContent({
   return (
     <div className="flex flex-col min-h-screen">
        <header className="flex items-center justify-between p-4 border-b">
-            <Button asChild variant="ghost" className="justify-start">
-                <Link href="/select-class">
-                    <ArrowLeft />
-                    Back to Classes
-                </Link>
-            </Button>
+           <div className="flex items-center gap-3">
+                <div className="p-2 bg-primary/20 rounded-md">
+                     <GraduationCap className="w-6 h-6 text-primary" />
+                </div>
+                <div>
+                    <h1 className="text-lg font-bold font-headline">InsightsLM</h1>
+                    <p className="text-xs text-muted-foreground">Class 10 SSLC • Tamil Nadu State Board</p>
+                </div>
+            </div>
             <div className="flex items-center gap-4">
+                <Button asChild variant="ghost">
+                    <Link href="/select-class">
+                        <ArrowLeft />
+                        Back to Classes
+                    </Link>
+                </Button>
                 <Badge variant="outline">2024-25 Syllabus</Badge>
                 <Popover>
                     <PopoverTrigger asChild>

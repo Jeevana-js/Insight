@@ -9,7 +9,7 @@ import { aiTutor, type AiTutorOutput } from '@/ai/flows/ai-tutor';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
-import { Pencil, Upload, Bot, User, Loader2, Sparkles, MessageSquareQuote, Bookmark, History, Trash2 } from 'lucide-react';
+import { Pencil, Bot, User, Loader2, Sparkles, MessageSquareQuote, Bookmark, History, Trash2 } from 'lucide-react';
 import { subjects } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
@@ -26,7 +26,6 @@ type FormValues = z.infer<typeof formSchema>;
 type Homework = {
   id: string;
   question: string;
-  image?: string | null;
   answer: AiTutorOutput;
   timestamp: string;
 };
@@ -36,10 +35,8 @@ const HOMEWORK_STORAGE_KEY = 'homework-history';
 export default function HomeworkPage() {
   const [homeworkHistory, setHomeworkHistory] = useState<Homework[]>([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [uploadedImage, setUploadedImage] = useState<string | null>(null);
   const { toast } = useToast();
-  const fileInputRef = useRef<HTMLInputElement>(null);
-
+  
   useEffect(() => {
     try {
       const savedHistory = localStorage.getItem(HOMEWORK_STORAGE_KEY);
@@ -66,17 +63,6 @@ export default function HomeworkPage() {
 
   const socialScienceSubject = subjects.find(s => s.slug === 'social-science');
 
-  const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setUploadedImage(reader.result as string);
-      };
-      reader.readAsDataURL(file);
-    }
-  };
-
   const onSubmit: SubmitHandler<FormValues> = async (data) => {
     if (!socialScienceSubject) {
       toast({
@@ -94,13 +80,11 @@ export default function HomeworkPage() {
         textbookContent: socialScienceSubject.textbookContent,
         question: data.question,
         subjectName: 'Social Science',
-        photoDataUri: uploadedImage || undefined,
       });
       
       const newHomework: Homework = {
         id: new Date().toISOString(),
         question: data.question,
-        image: uploadedImage,
         answer: response,
         timestamp: new Date().toLocaleString(),
       };
@@ -117,10 +101,6 @@ export default function HomeworkPage() {
     } finally {
       setIsLoading(false);
       reset();
-      setUploadedImage(null);
-      if (fileInputRef.current) {
-        fileInputRef.current.value = '';
-      }
     }
   };
 
@@ -159,28 +139,11 @@ export default function HomeworkPage() {
                 disabled={isLoading}
               />
               {errors.question && <p className="text-sm text-destructive mt-2">{errors.question.message}</p>}
-               {uploadedImage && (
-                <div className="mt-4">
-                  <p className="text-sm font-medium mb-2">Image Preview:</p>
-                  <Image src={uploadedImage} alt="Uploaded preview" width={100} height={100} className="rounded-md border" />
-                </div>
-              )}
               <div className="mt-4 flex flex-col sm:flex-row gap-2">
                 <Button type="submit" disabled={isLoading}>
                   {isLoading ? <Loader2 className="mr-2 animate-spin" /> : <Sparkles className="mr-2" />}
                   Get AI Help
                 </Button>
-                <Button variant="outline" onClick={() => fileInputRef.current?.click()} type="button" disabled={isLoading}>
-                  <Upload className="mr-2" />
-                  Upload Image
-                </Button>
-                <input
-                  type="file"
-                  ref={fileInputRef}
-                  onChange={handleImageUpload}
-                  className="hidden"
-                  accept="image/*"
-                />
               </div>
             </CardContent>
           </form>
@@ -229,7 +192,6 @@ export default function HomeworkPage() {
                                             <div className="flex justify-end items-start gap-4 mb-4">
                                                 <div className="max-w-xl rounded-lg p-3 bg-primary text-primary-foreground">
                                                     <p className="whitespace-pre-wrap">{item.question}</p>
-                                                    {item.image && <Image src={item.image} alt="User upload" width={100} height={100} className="rounded-md border mt-2" />}
                                                 </div>
                                                 <Avatar>
                                                     <AvatarFallback><User /></AvatarFallback>
@@ -285,5 +247,3 @@ export default function HomeworkPage() {
     </div>
   );
 }
-
-    
