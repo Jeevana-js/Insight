@@ -1,7 +1,7 @@
 
 'use client';
 import Link from 'next/link';
-import { ArrowLeft, Book, Bot, FileQuestion, Home, ListTodo, Settings, GraduationCap, LogOut, ChevronDown } from 'lucide-react';
+import { ArrowLeft, Book, Bot, FileQuestion, Home, ListTodo, Settings, GraduationCap, LogOut, ChevronDown, Lightbulb } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { usePathname, useRouter } from 'next/navigation';
 import { Badge } from '@/components/ui/badge';
@@ -138,7 +138,7 @@ function DashboardLayoutContent({
        <header className="flex items-center justify-between p-4 border-b">
            <div className="flex items-center gap-3">
                 <div className="p-2 bg-primary/20 rounded-md">
-                     <GraduationCap className="w-6 h-6 text-primary" />
+                     <Lightbulb className="w-6 h-6 text-primary" />
                 </div>
                 <div>
                     <h1 className="text-lg font-bold font-headline">InsightsLM</h1>
