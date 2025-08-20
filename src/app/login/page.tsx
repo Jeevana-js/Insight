@@ -21,7 +21,7 @@ export default function LoginPage() {
     const provider = new GoogleAuthProvider();
     try {
       await signInWithPopup(auth, provider);
-      router.push('/select-class');
+      // Successful sign-in is handled by the AuthProvider's onAuthStateChanged
     } catch (error) {
       console.error("Error signing in with Google: ", error);
       toast({
@@ -34,7 +34,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="w-screen h-screen bg-gradient-to-br from-gray-900 via-black to-blue-900">
+    <div className="w-screen h-screen bg-gradient-to-br from-black via-blue-900/50 to-black">
       <div className="relative z-10 flex h-full w-full items-center justify-center bg-black/30">
         <div className="text-center text-white p-8 bg-black/30 backdrop-blur-sm rounded-xl">
           <GraduationCap className="w-16 h-16 mx-auto mb-4 text-primary" />
