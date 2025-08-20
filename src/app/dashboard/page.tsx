@@ -9,6 +9,7 @@ import Link from 'next/link';
 import { ArrowRight, Book, Bot, FileQuestion } from 'lucide-react';
 import { useProgress } from '@/hooks/use-progress';
 import { useMemo } from 'react';
+import { generateLessonId } from '@/lib/utils';
 
 export default function DashboardPage() {
   const socialScience = subjects.find(s => s.slug === 'social-science');
@@ -19,23 +20,28 @@ export default function DashboardPage() {
   }
 
   const { totalLessons, progressPercentage, totalDuration } = useMemo(() => {
+    if (!isLoaded) return { totalLessons: 0, progressPercentage: 0, totalDuration: 0 };
+    
     const topics = socialScience.textbookContent
       .split('\n\n')
       .map(p => p.trim())
       .filter(p => p)
       .map(p => {
         const lines = p.split('\n');
-        const title = lines[0].trim();
-        const [category, ...titleParts] = title.split(' - ');
+        const fullTitle = lines[0].trim();
+        const [category, ...titleParts] = fullTitle.split(' - ');
         const cleanTitle = titleParts.join(' - ');
         if (!category || !cleanTitle) return null;
-        return { title: cleanTitle, content: lines.slice(1).join('\n').trim(), id: title.toLowerCase().replace(/\s+/g, '-') };
+        return { 
+            id: generateLessonId(socialScience.slug, category, cleanTitle),
+            content: lines.slice(1).join('\n').trim() 
+        };
       })
-      .filter((topic): topic is { title: string; content: string; id: string } => topic !== null && !!topic.content);
+      .filter((topic): topic is { id: string; content: string } => topic !== null && !!topic.content);
 
     const total = topics.length;
     
-    const completedCount = Object.keys(completedLessons).filter(id => id.startsWith('social-science-') && completedLessons[id]).length;
+    const completedCount = topics.filter(topic => completedLessons[topic.id]).length;
     const percentage = total > 0 ? Math.round((completedCount / total) * 100) : 0;
     
     // Assuming ~1.5 hours per lesson for duration
@@ -43,7 +49,7 @@ export default function DashboardPage() {
 
     return { totalLessons: total, progressPercentage: percentage, totalDuration: duration };
 
-  }, [socialScience, completedLessons]);
+  }, [socialScience, completedLessons, isLoaded]);
 
   return (
     <div className="flex items-center justify-center min-h-[70vh]">

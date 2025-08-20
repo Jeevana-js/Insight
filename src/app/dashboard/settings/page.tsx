@@ -13,6 +13,7 @@ import { useProgress } from '@/hooks/use-progress';
 import { subjects } from '@/lib/data';
 import { useMemo } from 'react';
 import { Progress } from '@/components/ui/progress';
+import { generateLessonId } from '@/lib/utils';
 
 export default function SettingsPage() {
     const { theme, setTheme } = useTheme();
@@ -22,7 +23,7 @@ export default function SettingsPage() {
     const socialScience = subjects.find(s => s.slug === 'social-science');
 
     const { totalLessons, completedCount, progressPercentage } = useMemo(() => {
-        if (!socialScience) return { totalLessons: 0, completedCount: 0, progressPercentage: 0 };
+        if (!socialScience || !isLoaded) return { totalLessons: 0, completedCount: 0, progressPercentage: 0 };
 
         const topics = socialScience.textbookContent
             .split('\n\n')
@@ -30,22 +31,22 @@ export default function SettingsPage() {
             .filter(p => p)
             .map(p => {
                 const lines = p.split('\n');
-                const title = lines[0].trim();
-                const [category, ...titleParts] = title.split(' - ');
-                const cleanTitle = titleParts.join(' - ');
+                const fullTitle = lines[0].trim();
+                const [category, ...titleParts] = fullTitle.split(' - ');
+                const cleanTitle = titleParts.join(' - ').trim();
                 if (!category || !cleanTitle) return null;
-                const id = `${socialScience.slug}-${category.toLowerCase().replace(/\s+/g, '-')}-${cleanTitle.toLowerCase().replace(/\s+/g, '-')}`;
+                const id = generateLessonId(socialScience.slug, category, cleanTitle);
                 return { id };
             })
             .filter((topic): topic is { id: string } => topic !== null);
 
         const total = topics.length;
-        const completed = Object.keys(completedLessons).filter(id => id.startsWith('social-science-') && completedLessons[id]).length;
+        const completed = topics.filter(topic => completedLessons[topic.id]).length;
         const percentage = total > 0 ? Math.round((completed / total) * 100) : 0;
 
         return { totalLessons: total, completedCount: completed, progressPercentage: percentage };
 
-    }, [socialScience, completedLessons]);
+    }, [socialScience, completedLessons, isLoaded]);
 
 
   return (
@@ -154,4 +155,3 @@ export default function SettingsPage() {
     </div>
   );
 }
-

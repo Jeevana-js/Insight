@@ -15,6 +15,7 @@ import { Label } from '@/components/ui/label';
 import { Progress } from '@/components/ui/progress';
 import { useSearchParams, notFound, useRouter } from 'next/navigation';
 import Link from 'next/link';
+import { generateLessonId } from '@/lib/utils';
 
 type QuizQuestion = GenerateQuizOutput['questions'][0];
 
@@ -25,16 +26,17 @@ export default function LessonQuizPage() {
   const subjectSlug = searchParams.get('subject');
 
   const subject = useMemo(() => subjects.find(s => s.slug === subjectSlug), [subjectSlug]);
+  
   const lesson = useMemo(() => {
     if (!subject || !lessonId) return null;
     return subject.textbookContent
       .split('\n\n')
       .map(p => {
         const lines = p.split('\n');
-        const title = lines[0].trim();
-        const [category, ...titleParts] = title.split(' - ');
+        const fullTitle = lines[0].trim();
+        const [category, ...titleParts] = fullTitle.split(' - ');
         const cleanTitle = titleParts.join(' - ').trim();
-        const id = `${subject.slug}-${category.toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-')}-${cleanTitle.toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-')}`;
+        const id = generateLessonId(subject.slug, category, cleanTitle);
         return { id, title: cleanTitle, content: lines.slice(1).join('\n').trim() };
       })
       .find(t => t.id === lessonId);

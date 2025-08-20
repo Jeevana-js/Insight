@@ -15,6 +15,7 @@ import { Separator } from '@/components/ui/separator';
 import { Target, Clock, Star, Users, Calendar } from 'lucide-react';
 import { useProgress } from '@/hooks/use-progress';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { generateLessonId } from '@/lib/utils';
 
 
 const UserProfileCard = () => {
@@ -23,7 +24,7 @@ const UserProfileCard = () => {
     const socialScience = subjects.find(s => s.slug === 'social-science');
 
     const { totalLessons, progressPercentage } = useMemo(() => {
-        if (!socialScience) return { totalLessons: 0, progressPercentage: 0 };
+        if (!socialScience || !isLoaded) return { totalLessons: 0, progressPercentage: 0 };
         const topics = socialScience.textbookContent
           .split('\n\n')
           .map(p => p.trim())
@@ -34,18 +35,21 @@ const UserProfileCard = () => {
             const [category, ...titleParts] = title.split(' - ');
             const cleanTitle = titleParts.join(' - ');
             if (!category || !cleanTitle) return null;
-            return { title: cleanTitle, content: lines.slice(1).join('\n').trim(), id: title.toLowerCase().replace(/\s+/g, '-') };
+            return { 
+                id: generateLessonId(socialScience.slug, category, cleanTitle),
+                content: lines.slice(1).join('\n').trim() 
+            };
           })
-          .filter((topic): topic is { title: string; content: string; id: string } => topic !== null && !!topic.content);
+          .filter((topic): topic is { id: string, content: string } => topic !== null && !!topic.content);
 
         const total = topics.length;
         
-        const completedCount = Object.keys(completedLessons).filter(id => id.startsWith('social-science-') && completedLessons[id]).length;
+        const completedCount = topics.filter(topic => completedLessons[topic.id]).length;
         const percentage = total > 0 ? Math.round((completedCount / total) * 100) : 0;
         
         return { totalLessons: total, progressPercentage: percentage };
 
-    }, [socialScience, completedLessons]);
+    }, [socialScience, completedLessons, isLoaded]);
 
     if (!isLoaded || !user) {
         return <div className="p-4 bg-card text-card-foreground rounded-lg w-80">Loading...</div>;

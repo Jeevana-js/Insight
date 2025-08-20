@@ -13,6 +13,7 @@ import { useMemo } from 'react';
 import { Progress } from '@/components/ui/progress';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Badge } from '@/components/ui/badge';
+import { generateLessonId } from '@/lib/utils';
 
 type Topic = {
   id: string;
@@ -105,46 +106,46 @@ export default function SubjectPage() {
     notFound();
   }
 
-  const topics: Topic[] = useMemo(() => subject.textbookContent
-    .split('\n\n')
-    .map(paragraph => paragraph.trim())
-    .filter(paragraph => paragraph)
-    .map(paragraph => {
-      const lines = paragraph.split('\n');
-      const title = lines[0].trim();
-      const [category, ...titleParts] = title.split(' - ');
-      const cleanTitle = titleParts.join(' - ').trim();
-      if (!category || !cleanTitle) return null;
-      const id = `${subject.slug}-${category.toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-')}-${cleanTitle.toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-')}`;
-      return {
-        id: id,
-        title: title, // keep original title for categorization
-        content: lines.slice(1).join('\n').trim(),
-      };
-    }).filter((topic): topic is Topic => topic !== null && !!topic.content), [subject]);
+  const topics = useMemo(() => {
+    if (!subject) return [];
+    return subject.textbookContent
+      .split('\n\n')
+      .map(p => p.trim())
+      .filter(p => p)
+      .map(p => {
+        const lines = p.split('\n');
+        const fullTitle = lines[0].trim();
+        const [category, ...titleParts] = fullTitle.split(' - ');
+        const cleanTitle = titleParts.join(' - ').trim();
+        if (!category || !cleanTitle) return null;
+        
+        return {
+          id: generateLessonId(subject.slug, category, cleanTitle),
+          category: category.trim(),
+          title: cleanTitle,
+          content: lines.slice(1).join('\n').trim(),
+        };
+      })
+      .filter((topic): topic is { id: string; category: string; title: string; content: string } => topic !== null && !!topic.content);
+  }, [subject]);
 
-  const categorizedTopics: CategorizedTopics = useMemo(() => 
+  const categorizedTopics = useMemo(() => 
     topics.reduce((acc: CategorizedTopics, topic) => {
-      const [category, ...titleParts] = topic.title.split(' - ');
-      const cleanTitle = titleParts.join(' - ').trim();
-       if (!category || !cleanTitle) return acc;
-      
-      const topicWithCleanTitle = { ...topic, title: cleanTitle };
-      if (!acc[category]) {
-        acc[category] = [];
+      if (!acc[topic.category]) {
+        acc[topic.category] = [];
       }
-      acc[category].push(topicWithCleanTitle);
+      acc[topic.category].push(topic);
       return acc;
-    }, {}), [topics]);
+    }, {} as CategorizedTopics), [topics]);
 
     const { totalLessons, progressPercentage, totalDuration } = useMemo(() => {
         if (!isLoaded) return { totalLessons: 0, progressPercentage: 0, totalDuration: 0 };
         const total = topics.length;
-        const completedCount = Object.keys(completedLessons).filter(id => id.startsWith(`${subject.slug}-`) && completedLessons[id]).length;
+        const completedCount = Object.keys(completedLessons).filter(id => completedLessons[id]).length;
         const percentage = total > 0 ? Math.round((completedCount / total) * 100) : 0;
         const duration = Math.round(total * 1.5);
         return { totalLessons: total, progressPercentage: percentage, totalDuration: duration };
-    }, [topics, subject.slug, completedLessons, isLoaded]);
+    }, [topics, completedLessons, isLoaded]);
 
   return (
     <div className="min-h-screen p-4 sm:p-6 md:p-8">

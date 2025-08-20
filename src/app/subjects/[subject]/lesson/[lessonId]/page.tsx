@@ -13,6 +13,7 @@ import { useProgress } from '@/hooks/use-progress';
 import { cn } from '@/lib/utils';
 import { Skeleton } from '@/components/ui/skeleton';
 import Link from 'next/link';
+import { generateLessonId } from '@/lib/utils';
 
 type Topic = {
   id: string;
@@ -35,12 +36,16 @@ export default function LessonPage() {
       .filter(p => p)
       .map(p => {
         const lines = p.split('\n');
-        const title = lines[0].trim();
-        const [category, ...titleParts] = title.split(' - ');
+        const fullTitle = lines[0].trim();
+        const [category, ...titleParts] = fullTitle.split(' - ');
         const cleanTitle = titleParts.join(' - ').trim();
-        const id = `${subject.slug}-${category.toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-')}-${cleanTitle.toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/[^,\.]/g, '').replace(/\s+/g, '-')}`;
-        return { id, title: cleanTitle, content: lines.slice(1).join('\n').trim() };
-      }).filter(topic => topic.content);
+        
+        return { 
+          id: generateLessonId(subject.slug, category, cleanTitle), 
+          title: cleanTitle, 
+          content: lines.slice(1).join('\n').trim() 
+        };
+      }).filter((topic): topic is Topic => !!topic.title && !!topic.content);
   }, [subject]);
 
   const currentTopic = useMemo(() => topics.find(t => t.id === lessonId), [topics, lessonId]);
@@ -62,11 +67,30 @@ export default function LessonPage() {
     }
   }, [currentTopic]);
 
+  if (!isLoaded && !currentTopic) {
+    return (
+       <div className="p-4 sm:p-6 md:p-8">
+        <header className="mb-8 flex items-center justify-between">
+          <Skeleton className="h-10 w-40" />
+          <div className="text-right">
+            <Skeleton className="h-4 w-24 mb-2" />
+            <Skeleton className="h-8 w-64" />
+          </div>
+        </header>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div className="lg:col-span-2 space-y-4">
+              <Skeleton className="h-[70vh] w-full" />
+            </div>
+            <div className="space-y-4">
+               <Skeleton className="h-[70vh] w-full" />
+            </div>
+        </div>
+      </div>
+    );
+  }
+  
   if (!subject || !currentTopic) {
-    if (isLoaded) { // Only show notFound if we are sure the data is loaded and topic is not found
-      return notFound();
-    }
-    return null; // Or a loading state
+    return notFound();
   }
 
   const isCompleted = completedLessons[currentTopic.id];
