@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Brush, Save, Book, CheckCircle } from 'lucide-react';
+import { Brush, Save, Book, CheckCircle, Calendar } from 'lucide-react';
 import { useTheme } from '@/hooks/use-theme';
 import { useAuth } from '@/hooks/use-auth';
 import { useProgress } from '@/hooks/use-progress';
@@ -18,7 +18,7 @@ import { generateLessonId } from '@/lib/utils';
 export default function SettingsPage() {
     const { theme, setTheme } = useTheme();
     const { user } = useAuth();
-    const { completedLessons, isLoaded } = useProgress();
+    const { completedLessons, isLoaded, streak } = useProgress();
 
     const socialScience = subjects.find(s => s.slug === 'social-science');
 
@@ -93,7 +93,7 @@ export default function SettingsPage() {
                     </div>
                     <Progress value={progressPercentage} />
                 </div>
-                <div className="grid grid-cols-2 gap-4 pt-2">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
                     <div className="flex items-center gap-3 p-3 bg-secondary rounded-md">
                         <Book className="w-6 h-6 text-muted-foreground" />
                         <div>
@@ -105,7 +105,14 @@ export default function SettingsPage() {
                         <CheckCircle className="w-6 h-6 text-muted-foreground" />
                         <div>
                             <p className="font-bold text-xl">{completedCount}</p>
-                            <p className="text-sm text-muted-foreground">Completed Lessons</p>
+                            <p className="text-sm text-muted-foreground">Completed</p>
+                        </div>
+                    </div>
+                    <div className="flex items-center gap-3 p-3 bg-secondary rounded-md">
+                        <Calendar className="w-6 h-6 text-muted-foreground" />
+                        <div>
+                            <p className="font-bold text-xl">{streak}</p>
+                            <p className="text-sm text-muted-foreground">Day Streak</p>
                         </div>
                     </div>
                 </div>
