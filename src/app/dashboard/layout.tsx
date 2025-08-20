@@ -1,7 +1,7 @@
 
 'use client';
 import Link from 'next/link';
-import { ArrowLeft, Book, Bot, FileQuestion, Home, ListTodo, Settings, GraduationCap, LogOut, ChevronDown, Lightbulb } from 'lucide-react';
+import { ArrowLeft, Book, Bot, FileQuestion, Home, ListTodo, Settings, GraduationCap, LogOut, ChevronDown, Lightbulb, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { usePathname, useRouter } from 'next/navigation';
 import { Badge } from '@/components/ui/badge';
@@ -9,13 +9,14 @@ import { ProtectRoute, useAuth } from '@/hooks/use-auth';
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import { subjects } from '@/lib/data';
-import { useMemo } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import { Progress } from '@/components/ui/progress';
 import { Separator } from '@/components/ui/separator';
 import { Target, Clock, Star, Users, Calendar } from 'lucide-react';
 import { useProgress } from '@/hooks/use-progress';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { generateLessonId } from '@/lib/utils';
+import { cn } from '@/lib/utils';
 
 
 const UserProfileCard = () => {
@@ -114,6 +115,16 @@ const navItems = [
     { name: 'Settings', href: '/dashboard/settings', icon: Settings },
 ];
 
+function LoadingOverlay() {
+    return (
+        <div className="loading-overlay">
+            <div className="loading-spinner">
+                <Loader2 className="w-12 h-12 animate-spin text-primary" />
+            </div>
+        </div>
+    );
+}
+
 function DashboardLayoutContent({
   children,
 }: {
@@ -122,6 +133,28 @@ function DashboardLayoutContent({
   const { user } = useAuth();
   const pathname = usePathname();
   const router = useRouter();
+  const [isLoading, setIsLoading] = useState(false);
+
+  useEffect(() => {
+    const handleStart = (url: string) => {
+      if (url !== pathname) {
+        setIsLoading(true);
+      }
+    };
+    const handleComplete = (url: string) => {
+      if (url === pathname) {
+         // Delay hiding the loader slightly to avoid flashing
+         setTimeout(() => setIsLoading(false), 200);
+      }
+    };
+
+    // This is a workaround for the app router since router.events is not available.
+    // We check the pathname change.
+    setIsLoading(true);
+    const timer = setTimeout(() => setIsLoading(false), 500); // Adjust timeout as needed
+
+    return () => clearTimeout(timer);
+  }, [pathname]);
 
   const handleTabChange = (value: string) => {
     if (!pathname.startsWith('/dashboard/quizzes/lesson')) {
@@ -139,6 +172,7 @@ function DashboardLayoutContent({
 
   return (
     <div className="flex flex-col min-h-screen">
+       {isLoading && <LoadingOverlay />}
        <header className="flex items-center justify-between p-4 border-b">
            <div className="flex items-center gap-3">
                 <div className="p-2 bg-primary/20 rounded-md">
@@ -190,7 +224,7 @@ function DashboardLayoutContent({
             </Tabs>
         </div>
        
-        <main className="flex-1 p-4 sm:p-6 md:p-8">
+        <main className={cn("flex-1 p-4 sm:p-6 md:p-8 transition-opacity duration-300", isLoading ? 'opacity-0' : 'opacity-100')}>
              {children}
         </main>
     </div>
