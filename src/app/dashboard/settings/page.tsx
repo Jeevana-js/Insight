@@ -6,13 +6,47 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Brush, Save, LockKeyhole } from 'lucide-react';
+import { Brush, Save, Book, CheckCircle } from 'lucide-react';
 import { useTheme } from '@/hooks/use-theme';
 import { useAuth } from '@/hooks/use-auth';
+import { useProgress } from '@/hooks/use-progress';
+import { subjects } from '@/lib/data';
+import { useMemo } from 'react';
+import { Progress } from '@/components/ui/progress';
 
 export default function SettingsPage() {
     const { theme, setTheme } = useTheme();
     const { user } = useAuth();
+    const { completedLessons, isLoaded } = useProgress();
+
+    const socialScience = subjects.find(s => s.slug === 'social-science');
+
+    const { totalLessons, completedCount, progressPercentage } = useMemo(() => {
+        if (!socialScience) return { totalLessons: 0, completedCount: 0, progressPercentage: 0 };
+
+        const topics = socialScience.textbookContent
+            .split('\n\n')
+            .map(p => p.trim())
+            .filter(p => p)
+            .map(p => {
+                const lines = p.split('\n');
+                const title = lines[0].trim();
+                const [category, ...titleParts] = title.split(' - ');
+                const cleanTitle = titleParts.join(' - ');
+                if (!category || !cleanTitle) return null;
+                const id = `${socialScience.slug}-${category.toLowerCase().replace(/\s+/g, '-')}-${cleanTitle.toLowerCase().replace(/\s+/g, '-')}`;
+                return { id };
+            })
+            .filter((topic): topic is { id: string } => topic !== null);
+
+        const total = topics.length;
+        const completed = Object.keys(completedLessons).filter(id => id.startsWith('social-science-') && completedLessons[id]).length;
+        const percentage = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+        return { totalLessons: total, completedCount: completed, progressPercentage: percentage };
+
+    }, [socialScience, completedLessons]);
+
 
   return (
     <div className="max-w-3xl mx-auto">
@@ -21,7 +55,7 @@ export default function SettingsPage() {
         <p className="text-muted-foreground">Manage your account and preferences</p>
       </header>
       
-      <form className="space-y-8">
+      <div className="space-y-8">
         <Card>
           <CardHeader>
             <CardTitle>Profile</CardTitle>
@@ -43,6 +77,38 @@ export default function SettingsPage() {
                 Save Profile
              </Button>
           </CardFooter>
+        </Card>
+        
+        <Card>
+            <CardHeader>
+                <CardTitle>Your Progress</CardTitle>
+                <CardDescription>An overview of your learning journey so far.</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+                <div>
+                    <div className="flex justify-between items-center mb-2">
+                        <h4 className="font-medium">Social Science</h4>
+                        <span className="text-muted-foreground font-bold">{progressPercentage}% Complete</span>
+                    </div>
+                    <Progress value={progressPercentage} />
+                </div>
+                <div className="grid grid-cols-2 gap-4 pt-2">
+                    <div className="flex items-center gap-3 p-3 bg-secondary rounded-md">
+                        <Book className="w-6 h-6 text-muted-foreground" />
+                        <div>
+                            <p className="font-bold text-xl">{totalLessons}</p>
+                            <p className="text-sm text-muted-foreground">Total Lessons</p>
+                        </div>
+                    </div>
+                     <div className="flex items-center gap-3 p-3 bg-secondary rounded-md">
+                        <CheckCircle className="w-6 h-6 text-muted-foreground" />
+                        <div>
+                            <p className="font-bold text-xl">{completedCount}</p>
+                            <p className="text-sm text-muted-foreground">Completed Lessons</p>
+                        </div>
+                    </div>
+                </div>
+            </CardContent>
         </Card>
 
         <Card>
@@ -84,7 +150,8 @@ export default function SettingsPage() {
              </Button>
           </CardFooter>
         </Card>
-      </form>
+      </div>
     </div>
   );
 }
+
