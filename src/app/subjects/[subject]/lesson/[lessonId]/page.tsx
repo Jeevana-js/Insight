@@ -37,9 +37,9 @@ export default function LessonPage() {
         const lines = p.split('\n');
         const title = lines[0].trim();
         const [category, ...titleParts] = title.split(' - ');
-        const cleanTitle = titleParts.join(' - ');
-        const id = `${subject.slug}-${category.toLowerCase().replace(/\s+/g, '-')}-${cleanTitle.toLowerCase().replace(/\s+/g, '-')}`;
-        return { id, title, content: lines.slice(1).join('\n').trim() };
+        const cleanTitle = titleParts.join(' - ').trim();
+        const id = `${subject.slug}-${category.toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-')}-${cleanTitle.toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-')}`;
+        return { id, title: cleanTitle, content: lines.slice(1).join('\n').trim() };
       }).filter(topic => topic.content);
   }, [subject]);
 
@@ -63,10 +63,15 @@ export default function LessonPage() {
   }, [currentTopic]);
 
   if (!subject || !currentTopic) {
-    return notFound();
+    if (isLoaded) { // Only show notFound if we are sure the data is loaded and topic is not found
+      return notFound();
+    }
+    return null; // Or a loading state
   }
-  
+
   const isCompleted = completedLessons[currentTopic.id];
+  const { isLoaded } = useProgress();
+
 
   const handleNextLesson = () => {
     if (currentIndex < topics.length - 1) {

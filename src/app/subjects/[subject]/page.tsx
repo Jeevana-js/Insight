@@ -113,9 +113,9 @@ export default function SubjectPage() {
       const lines = paragraph.split('\n');
       const title = lines[0].trim();
       const [category, ...titleParts] = title.split(' - ');
-      const cleanTitle = titleParts.join(' - ');
+      const cleanTitle = titleParts.join(' - ').trim();
       if (!category || !cleanTitle) return null;
-      const id = `${subject.slug}-${category.toLowerCase().replace(/\s+/g, '-')}-${cleanTitle.toLowerCase().replace(/\s+/g, '-')}`;
+      const id = `${subject.slug}-${category.toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-')}-${cleanTitle.toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-')}`;
       return {
         id: id,
         title: title, // keep original title for categorization
@@ -126,7 +126,7 @@ export default function SubjectPage() {
   const categorizedTopics: CategorizedTopics = useMemo(() => 
     topics.reduce((acc: CategorizedTopics, topic) => {
       const [category, ...titleParts] = topic.title.split(' - ');
-      const cleanTitle = titleParts.join(' - ');
+      const cleanTitle = titleParts.join(' - ').trim();
        if (!category || !cleanTitle) return acc;
       
       const topicWithCleanTitle = { ...topic, title: cleanTitle };
