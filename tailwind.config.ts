@@ -19,8 +19,8 @@ const config: Config = {
     },
     extend: {
       fontFamily: {
-        sans: ['var(--font-inter)', 'sans-serif'],
-        headline: ['var(--font-space-grotesk)', 'sans-serif'],
+        sans: ['"Times New Roman"', 'serif'],
+        headline: ['"Times New Roman"', 'serif'],
       },
       colors: {
         border: 'hsl(var(--border))',
