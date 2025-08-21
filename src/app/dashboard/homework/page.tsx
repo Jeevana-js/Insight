@@ -135,7 +135,7 @@ export default function HomeworkPage() {
                 {...register('question')}
                 onKeyDown={handleKeyDown}
                 placeholder="Type your homework question here... (e.g., 'Explain the causes of World War I', 'What are the functions of the Prime Minister?')"
-                className="min-h-[150px] text-base"
+                className="min-h-[150px] text-lg"
                 disabled={isLoading}
               />
               {errors.question && <p className="text-sm text-destructive mt-2">{errors.question.message}</p>}
@@ -247,3 +247,5 @@ export default function HomeworkPage() {
     </div>
   );
 }
+
+    
