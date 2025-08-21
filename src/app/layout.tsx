@@ -5,12 +5,17 @@ import { Toaster } from "@/components/ui/toaster"
 import { cn } from '@/lib/utils';
 import { ProgressProvider } from '@/hooks/use-progress';
 import { ThemeProvider } from '@/hooks/use-theme';
-import { Noto_Serif } from 'next/font/google';
+import { Inter, Space_Grotesk } from 'next/font/google';
 import { AuthProvider } from '@/hooks/use-auth';
 
-const notoSerif = Noto_Serif({
+const inter = Inter({
   subsets: ['latin'],
-  variable: '--font-noto-serif',
+  variable: '--font-inter',
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ['latin'],
+  variable: '--font-space-grotesk',
 });
 
 
@@ -25,12 +30,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${notoSerif.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`} suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
-      <body className={cn("font-body antialiased", "min-h-screen")}>
+      <body className={cn("font-sans antialiased", "min-h-screen")}>
         <AuthProvider>
           <ThemeProvider
               attribute="class"

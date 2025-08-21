@@ -19,9 +19,8 @@ const config: Config = {
     },
     extend: {
       fontFamily: {
-        body: ['"Noto Serif"', 'serif'],
-        headline: ['"Noto Serif"', 'serif'],
-        code: ['monospace'],
+        sans: ['var(--font-inter)', 'sans-serif'],
+        headline: ['var(--font-space-grotesk)', 'sans-serif'],
       },
       colors: {
         border: 'hsl(var(--border))',
