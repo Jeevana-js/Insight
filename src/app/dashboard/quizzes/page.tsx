@@ -5,7 +5,7 @@ import { useState, useMemo } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { CheckCircle, Loader2, XCircle, RefreshCw, ArrowRight, BookOpen, FileQuestion } from 'lucide-react';
+import { CheckCircle, Loader2, XCircle, RefreshCw, ArrowRight, BookOpen, FileQuestion, AlertCircle } from 'lucide-react';
 import { subjects, type Subject } from '@/lib/data';
 import { generateQuiz, type GenerateQuizOutput } from '@/ai/flows/generate-quiz';
 import { useToast } from '@/hooks/use-toast';
@@ -14,6 +14,7 @@ import { cn } from '@/lib/utils';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { Progress } from '@/components/ui/progress';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 type Topic = {
   id: string;
@@ -35,6 +36,7 @@ export default function QuizzesPage() {
   const [isAnswered, setIsAnswered] = useState(false);
   const [score, setScore] = useState(0);
   const { toast } = useToast();
+  const [error, setError] = useState<string | null>(null);
 
   const socialScience = subjects.find(s => s.slug === 'social-science');
 
@@ -65,6 +67,7 @@ export default function QuizzesPage() {
     setSelectedTopic(topic);
     setIsLoading(true);
     setQuizData(null);
+    setError(null);
     setCurrentQuestionIndex(0);
     setSelectedAnswer(null);
     setIsAnswered(false);
@@ -79,11 +82,7 @@ export default function QuizzesPage() {
       }
     } catch (error) {
       console.error(error);
-      toast({
-        variant: "destructive",
-        title: "Error",
-        description: "Could not generate quiz. Please try again.",
-      });
+      setError("Could not generate quiz. Please try again.");
     } finally {
       setIsLoading(false);
     }
@@ -113,6 +112,7 @@ export default function QuizzesPage() {
   const clearQuiz = () => {
     setSelectedTopic(null);
     setQuizData(null);
+    setError(null);
   }
 
   if (isLoading) {
@@ -235,6 +235,13 @@ export default function QuizzesPage() {
                 </CardTitle>
             </CardHeader>
             <CardContent>
+                 {error && (
+                    <Alert variant="destructive" className="mb-4">
+                        <AlertCircle className="h-4 w-4" />
+                        <AlertTitle>Error</AlertTitle>
+                        <AlertDescription>{error}</AlertDescription>
+                    </Alert>
+                )}
                 <Accordion type="single" collapsible className="w-full">
                     {Object.entries(categorizedTopics).map(([category, topics]) => (
                         <AccordionItem value={category} key={category}>
