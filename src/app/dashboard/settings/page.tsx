@@ -72,12 +72,6 @@ export default function SettingsPage() {
               <Input id="email" type="email" defaultValue={user?.email ?? 'student@demo.com'} readOnly />
             </div>
           </CardContent>
-           <CardFooter className="border-t pt-6">
-             <Button disabled>
-                <Save className="mr-2" />
-                Save Profile
-             </Button>
-          </CardFooter>
         </Card>
         
         <Card>
@@ -151,12 +145,6 @@ export default function SettingsPage() {
                 </Select>
             </div>
           </CardContent>
-          <CardFooter className="border-t pt-6">
-             <Button>
-                <Save className="mr-2" />
-                Save Preferences
-             </Button>
-          </CardFooter>
         </Card>
       </div>
     </div>

@@ -29,21 +29,25 @@ export function ThemeProvider({
   storageKey = "vite-ui-theme",
   ...props
 }: ThemeProviderProps) {
-  const [theme, setTheme] = useState<Theme>(defaultTheme);
-
-  useEffect(() => {
-    const storedTheme = localStorage.getItem(storageKey) as Theme | null;
-    if (storedTheme) {
-      setTheme(storedTheme);
+  const [theme, setTheme] = useState<Theme>(() => {
+    try {
+        const storedTheme = localStorage.getItem(storageKey) as Theme | null;
+        return storedTheme || defaultTheme;
+    } catch (e) {
+        return defaultTheme
     }
-  }, [storageKey]);
+  });
 
   useEffect(() => {
     const root = window.document.documentElement
 
     root.classList.remove("light", "dark")
     root.classList.add(theme)
-    localStorage.setItem(storageKey, theme)
+    try {
+        localStorage.setItem(storageKey, theme)
+    } catch (e) {
+        console.error("Failed to save theme to localStorage", e)
+    }
   }, [theme, storageKey])
 
   const value = {
