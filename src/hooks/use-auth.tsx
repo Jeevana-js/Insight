@@ -4,7 +4,8 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
 import { onAuthStateChanged, User, signOut } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
-import { useRouter, usePathname } from 'next/navigation';
+import { useRouter } from 'next/navigation';
+import { Loader2 } from 'lucide-react';
 
 type AuthContextType = {
   user: User | null;
@@ -18,26 +19,15 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
   const router = useRouter();
-  const pathname = usePathname();
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       setUser(user);
       setLoading(false);
-      
-      if (user) {
-        if (pathname === '/login') {
-            router.push('/select-class');
-        }
-      } else {
-        if (pathname !== '/login') {
-           // router.push('/login');
-        }
-      }
     });
 
     return () => unsubscribe();
-  }, [router, pathname]);
+  }, []);
 
   const logout = async () => {
     await signOut(auth);
@@ -63,15 +53,22 @@ export const ProtectRoute = ({ children }: { children: ReactNode }) => {
     const { user, loading } = useAuth();
     const router = useRouter();
 
-    if (loading) {
-        return <div>Loading...</div>;
-    }
-    
-    if (!user) {
-        if (typeof window !== 'undefined') {
-            router.push('/login');
-        }
-        return <div>Loading...</div>; // Show loader while redirecting
+    useEffect(() => {
+      if (!loading && !user) {
+        router.push('/login');
+      }
+      if (!loading && user) {
+        router.push('/select-class');
+      }
+    }, [user, loading, router]);
+
+
+    if (loading || !user) {
+        return (
+          <div className="flex h-screen w-screen items-center justify-center">
+            <Loader2 className="h-8 w-8 animate-spin" />
+          </div>
+        );
     }
 
     return <>{children}</>;
