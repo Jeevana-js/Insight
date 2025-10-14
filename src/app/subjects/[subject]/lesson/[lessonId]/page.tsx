@@ -186,7 +186,7 @@ export default function LessonPage() {
                         {isLoading ? (
                             <SummarySkeleton />
                         ) : (
-                            summary && (
+                            summary ? (
                                 <div className="space-y-6">
                                     <div>
                                         <h3 className="font-semibold text-lg flex items-center gap-2 mb-2">
@@ -216,7 +216,7 @@ export default function LessonPage() {
                                         </ul>
                                     </div>
                                 </div>
-                            )
+                            ) : <p>Could not generate summary.</p>
                         )}
                     </ScrollArea>
                 </CardContent>

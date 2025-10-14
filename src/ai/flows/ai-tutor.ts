@@ -36,7 +36,9 @@ const AiTutorOutputSchema = z.object({
 export type AiTutorOutput = z.infer<typeof AiTutorOutputSchema>;
 
 export async function aiTutor(input: AiTutorInput): Promise<AiTutorOutput> {
-  return aiTutorFlow(input);
+  const { output } = await aiTutorFlow(input);
+  if (!output) throw new Error("No output from AI Tutor");
+  return output;
 }
 
 const prompt = ai.definePrompt({
@@ -75,8 +77,6 @@ const aiTutorFlow = ai.defineFlow(
     },
   },
   async (input) => {
-    const { output } = await prompt(input);
-    if (!output) throw new Error("No output from AI Tutor");
-    return output;
+    return await prompt(input);
   }
 );

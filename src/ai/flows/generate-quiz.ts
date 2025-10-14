@@ -28,7 +28,9 @@ const GenerateQuizOutputSchema = z.object({
 export type GenerateQuizOutput = z.infer<typeof GenerateQuizOutputSchema>;
 
 export async function generateQuiz(input: GenerateQuizInput): Promise<GenerateQuizOutput> {
-  return generateQuizFlow(input);
+  const { output } = await generateQuizFlow(input);
+  if (!output) throw new Error("Failed to generate quiz from AI.");
+  return output;
 }
 
 const prompt = ai.definePrompt({
@@ -55,7 +57,6 @@ const generateQuizFlow = ai.defineFlow(
     outputSchema: GenerateQuizOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
-    return output!;
+    return await prompt(input);
   }
 );

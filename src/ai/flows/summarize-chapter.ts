@@ -24,7 +24,11 @@ const SummarizeChapterOutputSchema = z.object({
 export type SummarizeChapterOutput = z.infer<typeof SummarizeChapterOutputSchema>;
 
 export async function summarizeChapter(input: SummarizeChapterInput): Promise<SummarizeChapterOutput> {
-  return summarizeChapterFlow(input);
+  const { output } = await summarizeChapterFlow(input);
+  if (!output) {
+    throw new Error("Failed to generate summary from AI.");
+  }
+  return output;
 }
 
 const prompt = ai.definePrompt({
@@ -48,10 +52,6 @@ const summarizeChapterFlow = ai.defineFlow(
     outputSchema: SummarizeChapterOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
-    if (!output) {
-      throw new Error("Failed to generate summary from AI.");
-    }
-    return output;
+    return await prompt(input);
   }
 );
