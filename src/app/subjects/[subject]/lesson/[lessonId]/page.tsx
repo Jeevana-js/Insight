@@ -58,6 +58,7 @@ export default function LessonPage() {
   useEffect(() => {
     if (currentTopic) {
       setIsLoading(true);
+      setSummary(null);
       summarizeChapter({ chapterContent: currentTopic.content })
         .then(res => {
           setSummary(res);
