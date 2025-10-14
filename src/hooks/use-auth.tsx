@@ -28,6 +28,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       if (user && pathname === '/login') {
         router.push('/select-class');
       } else if (!user && pathname !== '/login') {
+        // Only redirect if not on login page
         router.push('/login');
       }
     });
@@ -37,7 +38,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const logout = async () => {
     await signOut(auth);
-    setUser(null); // Explicitly set user to null on logout
     router.push('/login');
   };
 
@@ -62,16 +62,11 @@ export const ProtectRoute = ({ children }: { children: ReactNode }) => {
     const pathname = usePathname();
 
     useEffect(() => {
-      // This effect only handles the case where a user is not logged in
-      // and tries to access a protected route.
-      // The redirect on successful login is handled by the AuthProvider.
       if (!loading && !user && pathname !== '/login') {
         router.push('/login');
       }
     }, [user, loading, router, pathname]);
 
-    // While loading, or if the user is not authenticated and on a protected page,
-    // show a loading spinner. The useEffect above will handle the redirect.
     if (loading || (!user && pathname !== '/login')) {
         return (
           <div className="flex h-screen w-screen items-center justify-center bg-background">
@@ -80,11 +75,5 @@ export const ProtectRoute = ({ children }: { children: ReactNode }) => {
         );
     }
     
-    // If the user is authenticated, show the children.
-    // If on the login page, the AuthProvider will redirect away.
-    if (user || pathname === '/login') {
-        return <>{children}</>;
-    }
-
-    return null; // Should be covered by the loader and redirect logic
+    return <>{children}</>;
 };
