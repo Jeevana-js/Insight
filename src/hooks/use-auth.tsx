@@ -24,6 +24,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       setUser(user);
       setLoading(false);
+      // Only redirect if the user is on the login page
       if (user && pathname === '/login') {
         router.push('/select-class');
       }
