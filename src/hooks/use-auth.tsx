@@ -18,6 +18,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
   const router = useRouter();
+  const pathname = usePathname();
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
@@ -25,16 +26,18 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       setLoading(false);
       
       if (user) {
-        // We get the pathname inside the callback to ensure it's the current one
-        const currentPathname = window.location.pathname;
-        if (currentPathname === '/login') {
+        if (pathname === '/login') {
             router.push('/select-class');
+        }
+      } else {
+        if (pathname !== '/login') {
+           // router.push('/login');
         }
       }
     });
 
     return () => unsubscribe();
-  }, [router]);
+  }, [router, pathname]);
 
   const logout = async () => {
     await signOut(auth);
@@ -60,15 +63,15 @@ export const ProtectRoute = ({ children }: { children: ReactNode }) => {
     const { user, loading } = useAuth();
     const router = useRouter();
 
-    useEffect(() => {
-        if (!loading && !user) {
+    if (loading) {
+        return <div>Loading...</div>;
+    }
+    
+    if (!user) {
+        if (typeof window !== 'undefined') {
             router.push('/login');
         }
-    }, [user, loading, router]);
-
-    if (loading || !user) {
-        // You can return a loader here
-        return <div>Loading...</div>;
+        return <div>Loading...</div>; // Show loader while redirecting
     }
 
     return <>{children}</>;
