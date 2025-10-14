@@ -57,14 +57,19 @@ export default function LessonPage() {
 
   useEffect(() => {
     if (currentTopic) {
-      setIsLoading(true);
-      setSummary(null);
-      summarizeChapter({ chapterContent: currentTopic.content })
-        .then(res => {
+      const fetchSummary = async () => {
+        setIsLoading(true);
+        setSummary(null);
+        try {
+          const res = await summarizeChapter({ chapterContent: currentTopic.content });
           setSummary(res);
-        })
-        .catch(console.error)
-        .finally(() => setIsLoading(false));
+        } catch (error) {
+          console.error(error);
+        } finally {
+          setIsLoading(false);
+        }
+      };
+      fetchSummary();
     }
   }, [currentTopic]);
 
