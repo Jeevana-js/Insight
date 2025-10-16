@@ -33,7 +33,6 @@ const prompt = ai.definePrompt({
   name: 'summarizeChapterPrompt',
   input: {schema: SummarizeChapterInputSchema},
   output: {schema: SummarizeChapterOutputSchema},
-  system: "You are a JSON API. Your response must be a valid JSON object that conforms to the output schema.",
   prompt: `You are an expert in creating educational content. From the following textbook chapter, please generate a concise summary of the main topics, key highlights, and important points, presented as a single list of bullet points.
 
 Chapter Content:
