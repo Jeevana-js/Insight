@@ -18,7 +18,6 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
-  const router = useRouter();
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
@@ -29,10 +28,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   const logout = async () => {
-    setLoading(true);
     await signOut(auth);
-    // onAuthStateChanged will set user to null and loading to false
-    router.push('/login');
+    // The onAuthStateChanged listener will handle setting the user to null.
   };
 
   return (
@@ -56,20 +53,20 @@ export const ProtectRoute = ({ children }: { children: ReactNode }) => {
     const pathname = usePathname();
 
     useEffect(() => {
-        if (loading) return; // Wait until Firebase has checked the auth state.
+        if (!loading) { // Only run logic when auth state is confirmed
+            const isLoginPage = pathname === '/login';
 
-        const isLoginPage = pathname === '/login';
-
-        if (!user && !isLoginPage) {
-            // If the user is not logged in and not on the login page, redirect them.
-            router.push('/login');
-        } else if (user && isLoginPage) {
-            // If the user is logged in and on the login page, redirect them away.
-            router.push('/select-class');
+            if (!user && !isLoginPage) {
+                // If user is not logged in and not on the login page, redirect to login.
+                router.push('/login');
+            } else if (user && isLoginPage) {
+                // If user is logged in and on the login page, redirect to the app.
+                router.push('/select-class');
+            }
         }
     }, [user, loading, pathname, router]);
 
-    // While loading, show a spinner to prevent flicker.
+    // While loading, show a global spinner.
     if (loading) {
         return (
             <div className="flex h-screen w-screen items-center justify-center bg-background">
@@ -78,12 +75,13 @@ export const ProtectRoute = ({ children }: { children: ReactNode }) => {
         );
     }
     
-    // If we are on a public page or the user is authenticated, show the content.
-    if (pathname === '/login' || user) {
+    // If auth is loaded and user exists, or if we are on the login page, show the content.
+    if (user || pathname === '/login') {
         return <>{children}</>;
     }
 
-    // If the user is not logged in and not on the login page, show a spinner while redirecting.
+    // If auth is loaded, but there's no user and we're not on the login page,
+    // a redirect is in progress, so show a spinner.
     return (
         <div className="flex h-screen w-screen items-center justify-center bg-background">
             <Loader2 className="h-8 w-8 animate-spin" />
