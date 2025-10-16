@@ -28,7 +28,7 @@ const AiTutorInputSchema = z.object({
 export type AiTutorInput = z.infer<typeof AiTutorInputSchema>;
 
 const AiTutorOutputSchema = z.object({
-  answer: z.string().describe('The synthesized answer to the question, based on the provided citations.'),
+  answer: z.string().describe('The synthesized answer to the question, based on the provided citations. If no answer is found, this should be an empty string.'),
   citations: z.array(z.string()).optional().default([]).describe('Direct quotes from the textbook content that support the answer.'),
   chapter: z.string().optional().describe('The chapter title from the textbook where the information was found.'),
 });
@@ -36,7 +36,7 @@ const AiTutorOutputSchema = z.object({
 export type AiTutorOutput = z.infer<typeof AiTutorOutputSchema>;
 
 export async function aiTutor(input: AiTutorInput): Promise<AiTutorOutput> {
-  const { output } = await aiTutorFlow(input);
+  const output = await aiTutorFlow(input);
   if (!output) throw new Error("No output from AI Tutor");
   return output;
 }
@@ -53,7 +53,7 @@ Your process must be as follows:
 3.  From these relevant passages, select a few direct quotes that will serve as citations.
 4.  Identify the full chapter title (e.g., "History - Chapter 1: Outbreak of World War I and Its Aftermath") where the answer was found and set it in the 'chapter' output field.
 5.  Synthesize a detailed and comprehensive answer to the question, integrating information **only** from the quotes you selected. The answer should be elaborate and cover the topic in depth.
-6.  If the textbook content does not contain an answer, you must state that the information is not available and provide no citations or chapter.
+6.  If the textbook content does not contain an answer, you must state that the information is not available in the answer field and provide no citations or chapter.
 
 Textbook Content:
 {{{textbookContent}}}
@@ -77,6 +77,7 @@ const aiTutorFlow = ai.defineFlow(
     },
   },
   async (input) => {
-    return await prompt(input);
+    const { output } = await prompt(input);
+    return output!;
   }
 );

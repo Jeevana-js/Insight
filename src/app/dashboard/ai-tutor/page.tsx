@@ -69,12 +69,14 @@ export default function AITutorPage() {
         subjectName: selectedSubject.name,
       });
 
-      if (response.answer) {
-        const assistantMessage: Message = { role: 'assistant', content: response.answer, citations: response.citations, chapter: response.chapter };
-        setMessages((prev) => [...prev, assistantMessage]);
-      } else {
-        throw new Error("Failed to get a response from the AI tutor.");
-      }
+      const assistantMessage: Message = { 
+        role: 'assistant', 
+        content: response.answer || "I could not find an answer in the provided textbook content for that question.",
+        citations: response.citations, 
+        chapter: response.chapter 
+      };
+      setMessages((prev) => [...prev, assistantMessage]);
+
     } catch (error) {
       console.error(error);
       toast({
