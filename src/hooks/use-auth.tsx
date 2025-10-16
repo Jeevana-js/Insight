@@ -51,8 +51,15 @@ export const ProtectRoute = ({ children }: { children: ReactNode }) => {
     const router = useRouter();
     const pathname = usePathname();
 
-    const isLoginPage = pathname === '/login';
-
+    useEffect(() => {
+      if (!loading && !user && pathname !== '/login') {
+        router.push('/login');
+      }
+      if (!loading && user && pathname === '/login') {
+        router.push('/select-class');
+      }
+    }, [user, loading, router, pathname]);
+    
     if (loading) {
         return (
             <div className="flex h-screen w-screen items-center justify-center bg-background">
@@ -60,19 +67,17 @@ export const ProtectRoute = ({ children }: { children: ReactNode }) => {
             </div>
         );
     }
-
-    if (!user && !isLoginPage) {
-        router.push('/login');
-        return ( // Return a loader while redirecting
+    
+    if (!user && pathname !== '/login') {
+        return (
              <div className="flex h-screen w-screen items-center justify-center bg-background">
                 <Loader2 className="h-8 w-8 animate-spin" />
             </div>
         );
     }
-    
-    if (user && isLoginPage) {
-        router.push('/select-class');
-        return ( // Return a loader while redirecting
+
+    if (user && pathname === '/login') {
+        return (
             <div className="flex h-screen w-screen items-center justify-center bg-background">
                 <Loader2 className="h-8 w-8 animate-spin" />
             </div>
