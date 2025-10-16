@@ -6,12 +6,13 @@ import { subjects } from '@/lib/data';
 import { useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, BookOpen, CheckCircle } from 'lucide-react';
+import { ArrowLeft, BookOpen, CheckCircle, FileQuestion } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useProgress } from '@/hooks/use-progress';
 import Link from 'next/link';
 import { generateLessonId } from '@/lib/utils';
 import { Skeleton } from '@/components/ui/skeleton';
+import AISummaryClient from './ai-summary-client';
 
 
 type Topic = {
@@ -108,21 +109,24 @@ export default function LessonPage() {
         </div>
       </header>
 
-      <Card className="h-[70vh]">
-          <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                  <BookOpen className="w-6 h-6"/>
-                  <span>Textbook Content</span>
-              </CardTitle>
-          </CardHeader>
-          <CardContent>
-              <ScrollArea className="h-[60vh] pr-6">
-                  <div className="whitespace-pre-wrap font-body text-base leading-relaxed text-muted-foreground">
-                      {currentTopic.content}
-                  </div>
-              </ScrollArea>
-          </CardContent>
-      </Card>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+         <Card className="h-[70vh]">
+            <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                    <BookOpen className="w-6 h-6"/>
+                    <span>Textbook Content</span>
+                </CardTitle>
+            </CardHeader>
+            <CardContent>
+                <ScrollArea className="h-[60vh] pr-6">
+                    <div className="whitespace-pre-wrap font-body text-base leading-relaxed text-muted-foreground">
+                        {currentTopic.content}
+                    </div>
+                </ScrollArea>
+            </CardContent>
+        </Card>
+        <AISummaryClient chapterContent={currentTopic.content} />
+      </div>
       
        <div className="mt-8 grid grid-cols-1 md:grid-cols-3 items-center gap-4">
             <div className="flex justify-start">
@@ -134,6 +138,12 @@ export default function LessonPage() {
                  <Button onClick={() => toggleLesson(currentTopic.id)} variant={isCompleted ? 'secondary' : 'default'} className="w-full">
                     <CheckCircle className="mr-2" />
                     {isCompleted ? 'Mark as Incomplete' : 'Mark as Complete'}
+                </Button>
+                 <Button asChild variant="outline" className="w-full">
+                    <Link href={`/dashboard/quizzes/lesson?subject=${subjectSlug}&lessonId=${lessonId}`}>
+                        <FileQuestion className="mr-2" />
+                        Take Quiz
+                    </Link>
                 </Button>
             </div>
             <div className="flex justify-end">
