@@ -18,18 +18,22 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
+  const router = useRouter();
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       setUser(user);
       setLoading(false);
+      if (user) {
+        router.push('/select-class');
+      }
     });
     return () => unsubscribe();
-  }, []);
+  }, [router]);
 
   const logout = async () => {
     await signOut(auth);
-    // The onAuthStateChanged listener will handle setting the user to null.
+    router.push('/login');
   };
 
   return (
@@ -53,20 +57,11 @@ export const ProtectRoute = ({ children }: { children: ReactNode }) => {
     const pathname = usePathname();
 
     useEffect(() => {
-        if (!loading) { // Only run logic when auth state is confirmed
-            const isLoginPage = pathname === '/login';
-
-            if (!user && !isLoginPage) {
-                // If user is not logged in and not on the login page, redirect to login.
-                router.push('/login');
-            } else if (user && isLoginPage) {
-                // If user is logged in and on the login page, redirect to the app.
-                router.push('/select-class');
-            }
+        if (!loading && !user && pathname !== '/login') {
+            router.push('/login');
         }
     }, [user, loading, pathname, router]);
 
-    // While loading, show a global spinner.
     if (loading) {
         return (
             <div className="flex h-screen w-screen items-center justify-center bg-background">
@@ -75,16 +70,22 @@ export const ProtectRoute = ({ children }: { children: ReactNode }) => {
         );
     }
     
-    // If auth is loaded and user exists, or if we are on the login page, show the content.
-    if (user || pathname === '/login') {
-        return <>{children}</>;
+    if (!user && pathname !== '/login') {
+         return (
+            <div className="flex h-screen w-screen items-center justify-center bg-background">
+                <Loader2 className="h-8 w-8 animate-spin" />
+            </div>
+        );
     }
 
-    // If auth is loaded, but there's no user and we're not on the login page,
-    // a redirect is in progress, so show a spinner.
-    return (
-        <div className="flex h-screen w-screen items-center justify-center bg-background">
-            <Loader2 className="h-8 w-8 animate-spin" />
-        </div>
-    );
+    if (user && pathname === '/login') {
+        router.push('/select-class');
+         return (
+            <div className="flex h-screen w-screen items-center justify-center bg-background">
+                <Loader2 className="h-8 w-8 animate-spin" />
+            </div>
+        );
+    }
+
+    return <>{children}</>;
 };
