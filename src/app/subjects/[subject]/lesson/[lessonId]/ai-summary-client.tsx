@@ -4,9 +4,8 @@
 import { useState, useEffect } from 'react';
 import { summarizeChapter, type SummarizeChapterOutput } from '@/ai/flows/summarize-chapter';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Lightbulb, List, Star, AlertCircle } from 'lucide-react';
+import { Lightbulb, AlertCircle } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 export default function AISummaryClient({ chapterContent }: { chapterContent: string }) {
@@ -49,13 +48,12 @@ export default function AISummaryClient({ chapterContent }: { chapterContent: st
       </CardHeader>
       <CardContent>
         {isLoading && (
-          <div className="space-y-4">
-            <Skeleton className="h-8 w-3/4" />
-            <Skeleton className="h-6 w-full" />
-            <Skeleton className="h-6 w-5/6" />
-            <Skeleton className="h-8 w-1/2 mt-4" />
-             <Skeleton className="h-6 w-full" />
-            <Skeleton className="h-6 w-5/6" />
+          <div className="space-y-2">
+            <Skeleton className="h-4 w-full" />
+            <Skeleton className="h-4 w-full" />
+            <Skeleton className="h-4 w-5/6" />
+            <Skeleton className="h-4 w-full" />
+            <Skeleton className="h-4 w-4/6" />
           </div>
         )}
         {error && (
@@ -66,53 +64,11 @@ export default function AISummaryClient({ chapterContent }: { chapterContent: st
             </Alert>
         )}
         {summaryData && !isLoading && (
-          <Accordion type="single" collapsible defaultValue="summary" className="w-full">
-            <AccordionItem value="summary">
-              <AccordionTrigger>
-                <div className="flex items-center gap-2 font-semibold">
-                  <List className="w-5 h-5" />
-                  Chapter Summary
-                </div>
-              </AccordionTrigger>
-              <AccordionContent>
-                <ul className="list-disc space-y-2 pl-6 text-muted-foreground">
-                  {summaryData.summary.map((point, index) => (
-                    <li key={`summary-${index}`}>{point}</li>
-                  ))}
-                </ul>
-              </AccordionContent>
-            </AccordionItem>
-            <AccordionItem value="highlights">
-              <AccordionTrigger>
-                 <div className="flex items-center gap-2 font-semibold">
-                  <Star className="w-5 h-5" />
-                  Key Highlights
-                </div>
-              </AccordionTrigger>
-              <AccordionContent>
-                <ul className="list-disc space-y-2 pl-6 text-muted-foreground">
-                  {summaryData.highlights.map((highlight, index) => (
-                    <li key={`highlight-${index}`}>{highlight}</li>
-                  ))}
-                </ul>
-              </AccordionContent>
-            </AccordionItem>
-            <AccordionItem value="important-points">
-              <AccordionTrigger>
-                 <div className="flex items-center gap-2 font-semibold">
-                  <Star className="w-5 h-5" />
-                  Important Points
-                </div>
-              </AccordionTrigger>
-              <AccordionContent>
-                <ul className="list-disc space-y-2 pl-6 text-muted-foreground">
-                  {summaryData.importantPoints.map((point, index) => (
-                    <li key={`point-${index}`}>{point}</li>
-                  ))}
-                </ul>
-              </AccordionContent>
-            </AccordionItem>
-          </Accordion>
+          <ul className="list-disc space-y-2 pl-5 text-muted-foreground">
+            {summaryData.summary.map((point, index) => (
+              <li key={`summary-${index}`}>{point}</li>
+            ))}
+          </ul>
         )}
       </CardContent>
     </Card>

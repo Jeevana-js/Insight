@@ -17,9 +17,7 @@ const SummarizeChapterInputSchema = z.object({
 export type SummarizeChapterInput = z.infer<typeof SummarizeChapterInputSchema>;
 
 const SummarizeChapterOutputSchema = z.object({
-  summary: z.array(z.string()).describe('A concise summary of the chapter as a list of bullet points.'),
-  highlights: z.array(z.string()).describe('A list of key highlights from the chapter.'),
-  importantPoints: z.array(z.string()).describe('A list of important points or facts from the chapter.'),
+  summary: z.array(z.string()).describe('A concise summary of the chapter as a list of bullet points, including key highlights and important points.'),
 });
 export type SummarizeChapterOutput = z.infer<typeof SummarizeChapterOutputSchema>;
 
@@ -36,10 +34,7 @@ const prompt = ai.definePrompt({
   input: {schema: SummarizeChapterInputSchema},
   output: {schema: SummarizeChapterOutputSchema},
   system: "You are a JSON API. Your response must be a valid JSON object that conforms to the output schema.",
-  prompt: `You are an expert in creating educational content. From the following textbook chapter, please generate:
-1.  A concise summary of the main topics, presented as a list of bullet points.
-2.  A list of 3-5 key highlights.
-3.  A list of important points, facts, or definitions.
+  prompt: `You are an expert in creating educational content. From the following textbook chapter, please generate a concise summary of the main topics, key highlights, and important points, presented as a single list of bullet points.
 
 Chapter Content:
 {{{chapterContent}}}
