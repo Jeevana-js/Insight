@@ -19,7 +19,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
   const router = useRouter();
-  const pathname = usePathname();
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
@@ -29,16 +28,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
     return () => unsubscribe();
   }, []);
-
-  useEffect(() => {
-    if (!loading) {
-      if (user && pathname === '/login') {
-        router.push('/select-class');
-      } else if (!user && pathname !== '/login') {
-        router.push('/login');
-      }
-    }
-  }, [user, loading, pathname, router]);
 
   const logout = async () => {
     await signOut(auth);
@@ -66,18 +55,38 @@ export const ProtectRoute = ({ children }: { children: ReactNode }) => {
     const pathname = usePathname();
 
     useEffect(() => {
-      if (!loading && !user && pathname !== '/login') {
-        router.push('/login');
+      if (!loading) {
+        if (user && pathname === '/login') {
+            router.push('/select-class');
+        } else if (!user && pathname !== '/login') {
+            router.push('/login');
+        }
       }
     }, [user, loading, router, pathname]);
 
-    if (loading || (!user && pathname !== '/login')) {
+    if (loading) {
         return (
           <div className="flex h-screen w-screen items-center justify-center bg-background">
             <Loader2 className="h-8 w-8 animate-spin" />
           </div>
         );
     }
+
+    if (!user && pathname !== '/login') {
+        return (
+            <div className="flex h-screen w-screen items-center justify-center bg-background">
+                <Loader2 className="h-8 w-8 animate-spin" />
+            </div>
+        );
+    }
     
+    if (user && pathname === '/login') {
+        return (
+            <div className="flex h-screen w-screen items-center justify-center bg-background">
+                <Loader2 className="h-8 w-8 animate-spin" />
+            </div>
+        );
+    }
+
     return <>{children}</>;
 };
