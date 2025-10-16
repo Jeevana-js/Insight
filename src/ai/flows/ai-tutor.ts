@@ -44,15 +44,7 @@ export type AiTutorOutput = z.infer<typeof AiTutorOutputSchema>;
 
 // ✅ Main public function
 export async function aiTutor(input: AiTutorInput): Promise<AiTutorOutput> {
-  const output = await aiTutorFlow(input);
-  if (!output) {
-    return {
-        answer: "Sorry, I could not get a response from the AI tutor.",
-        citations: [],
-        chapter: ''
-    };
-  }
-  return output;
+  return aiTutorFlow(input);
 }
 
 // ✅ Simplified, more reliable prompt
@@ -96,27 +88,26 @@ const aiTutorFlow = ai.defineFlow(
     try {
       const result = await prompt(input);
       console.log('🧠 AI raw result:', JSON.stringify(result, null, 2));
-      let output = result?.output;
 
-      // If model failed to return structured output, recover gracefully
-      if (!output || !output.answer) {
-        const fallbackText =
-          result?.text?.trim() ||
-          'Sorry, I could not generate a proper answer from the textbook content.';
-        output = {
-          answer: fallbackText,
-          citations: [],
-          chapter: '',
-        };
+      // If the model returned structured output, use it
+      if (result?.output && result.output.answer) {
+        return result.output;
       }
 
-      return output;
-    } catch (error) {
-      console.error('AI Tutor Flow Error:', error);
-      // Fallback response if AI or parsing fails entirely
+      // Otherwise, use raw text as answer
+      const answerText = result?.text?.trim() || 
+        'Sorry, could not generate an answer from the textbook content.';
+
       return {
-        answer:
-          'Sorry, something went wrong while generating the answer. Please try again later.',
+        answer: answerText,
+        citations: [],
+        chapter: '',
+      };
+
+    } catch (err) {
+      console.error('AI Tutor Flow Error:', err);
+      return {
+        answer: 'Sorry, something went wrong while generating the answer. Please try again later.',
         citations: [],
         chapter: '',
       };
