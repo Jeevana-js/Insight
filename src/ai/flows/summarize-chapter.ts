@@ -47,6 +47,10 @@ const summarizeChapterFlow = ai.defineFlow(
     outputSchema: SummarizeChapterOutputSchema,
   },
   async input => {
-    return await prompt(input);
+    const {output} = await prompt(input);
+    if (!output) {
+      throw new Error("Failed to generate summary from AI.");
+    }
+    return output;
   }
 );
