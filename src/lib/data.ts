@@ -261,3 +261,143 @@ export const subjects: Subject[] = [
     `,
   },
 ];
+
+
+export const lessonSummaries: { [lessonId: string]: string } = {
+  'social-science-history-outbreak-of-world-war-i-and-its-aftermath': `
+World War I was caused by imperialism, complex alliances, an arms race, and aggressive nationalism, sparked by the assassination of Archduke Franz Ferdinand.
+The war involved brutal trench warfare and ended with the Treaty of Versailles, which imposed harsh penalties on Germany and established the League of Nations.
+Key events included the Russian Revolution and the entry of the USA, which shifted the balance of power.
+`,
+  'social-science-history-the-world-between-two-world-wars': `
+The interwar period was defined by the Great Depression, which caused global economic collapse and political instability.
+This era saw the rise of extremist ideologies, with Fascism taking hold in Italy under Mussolini and Nazism in Germany under Hitler.
+Simultaneously, anti-colonial movements gained momentum across Asia and Africa, challenging European imperial rule.
+`,
+  'social-science-history-world-war-ii': `
+World War II was triggered by the aggressive expansionist policies of Germany, Italy, and Japan, and the failure of appeasement and the League of Nations.
+The war began with Germany's invasion of Poland and was fought on multiple fronts, including Europe and the Pacific.
+Key events include the Holocaust, the Battle of Britain, the invasion of the Soviet Union, the attack on Pearl Harbor, and the D-Day landings.
+The war ended with the surrender of Germany and Japan (following the use of atomic bombs), leading to the formation of the UN and the start of the Cold War.
+`,
+  'social-science-history-the-world-after-world-war-ii': `
+The post-WWII era was dominated by the Cold War, an ideological conflict between the USA (and its NATO allies) and the Soviet Union (and the Warsaw Pact).
+The world was divided by an 'Iron Curtain,' and key flashpoints included the Berlin Airlift, Korean War, Vietnam War, and the Cuban Missile Crisis.
+The Non-Aligned Movement emerged as a third bloc of nations. The Cold War ended with the collapse of the Soviet Union in 1991.
+`,
+  'social-science-history-social-and-religious-reform-movements-in-the-19th-century': `
+19th-century India saw a wave of social and religious reform movements addressing issues like the caste system, sati, and women's rights.
+Key organizations included the Brahmo Samaj (Raja Ram Mohan Roy), Arya Samaj (Swami Dayanand Saraswati), and the Ramakrishna Mission (Swami Vivekananda).
+Reformers like Jyotiba Phule and Sir Syed Ahmed Khan worked for the upliftment of lower castes and Muslims, respectively.
+`,
+  'social-science-history-early-revolts-against-british-rule-in-tamil-nadu': `
+Early resistance to British rule in Tamil Nadu was led by local chieftains known as Palaiyakkarars (Poligars).
+Key figures like Puli Thevar, Veerapandiya Kattabomman, and the Marudhu Brothers led significant rebellions against British authority.
+The Vellore Mutiny of 1806 was a major sepoy uprising that served as a precursor to the larger 1857 Revolt.
+`,
+  'social-science-history-anti-colonial-movements-and-the-birth-of-nationalism': `
+Indian nationalism arose due to economic exploitation, political unification under British rule, and the spread of Western education and ideas.
+The Indian National Congress (INC) was founded in 1885, initially following moderate constitutional methods.
+The controversial Partition of Bengal in 1905 sparked the Swadeshi Movement and ushered in a more assertive phase of nationalism.
+`,
+  'social-science-history-nationalism-gandhian-phase': `
+Mahatma Gandhi transformed the Indian freedom struggle with his philosophy of Satyagraha (non-violent resistance).
+He led major mass movements, including the Non-Cooperation Movement, the Civil Disobedience Movement (launched with the Dandi Salt March), and the Quit India Movement.
+His efforts culminated in India's independence on August 15, 1947, though it was accompanied by the painful partition of the country.
+`,
+  'social-science-history-freedom-struggle-in-tamil-nadu': `
+Tamil Nadu played a crucial role in the freedom struggle, with leaders like V.O. Chidambaram Pillai, Subramania Bharati, and C. Rajagopalachari.
+Rajagopalachari led the Vedaranyam Salt March, paralleling Gandhi's Dandi March.
+Tiruppur Kumaran became a martyr and a symbol of resistance, earning the title 'Kodi Kaatha Kumaran'.
+`,
+  'social-science-history-social-transformation-in-tamil-nadu': `
+The Dravidian Movement, led by Periyar E.V. Ramasamy, challenged Brahminical dominance and the caste system.
+Periyar's Self-Respect Movement advocated for rationalism, women's rights, and social equality.
+Leaders like C.N. Annadurai continued this work, using popular culture to spread reformist ideas and implementing reservation policies for social justice.
+`,
+  'social-science-geography-india-location-relief-and-drainage': `
+India, the 7th largest country, is located in the Northern Hemisphere and is divided by the Tropic of Cancer.
+Its major physical divisions include the Himalayas, the fertile Northern Plains, the Peninsular Plateau, the Thar Desert, coastal plains, and island groups.
+The drainage system consists of perennial Himalayan rivers (Ganga, Indus) and seasonal Peninsular rivers (Godavari, Krishna, Narmada).
+`,
+  'social-science-geography-climate-and-natural-vegetation-of-india': `
+India's climate is primarily a tropical monsoon type, shaped by factors like latitude, altitude, and monsoon winds.
+The country experiences four distinct seasons, with rainfall dominated by the South-West and North-East monsoons.
+Natural vegetation varies widely, from Tropical Evergreen forests in high-rainfall areas to Thorn Forests in deserts and Mangroves in coastal deltas.
+`,
+  'social-science-geography-india-agriculture': `
+Agriculture in India includes subsistence and commercial farming, with Kharif and Rabi being the two main seasons.
+Major food crops are rice and wheat, while key cash crops include sugarcane and cotton. Tea and coffee are major plantation crops.
+The Green Revolution of the 1960s significantly boosted food production using modern agricultural techniques.
+`,
+  'social-science-geography-india-resources-and-industries': `
+India possesses significant mineral resources like iron ore, manganese, and coal, which are crucial for its industries.
+Key industries include iron and steel, cotton textiles, and information technology, with hubs in cities like Bengaluru and Hyderabad.
+The country is also developing non-conventional energy sources like solar and wind to meet its growing energy demands.
+`,
+  'social-science-geography-india-population-transport-communication-trade': `
+India is the world's second most populous country, with an uneven population distribution.
+It has a vast transport network of roads, railways, waterways, and airways, with railways being the principal mode of transport.
+Communication systems are well-developed, and foreign trade involves exporting software and textiles while importing petroleum and machinery.
+`,
+  'social-science-geography-physical-geography-of-tamil-nadu': `
+Tamil Nadu is located in the southernmost part of India, featuring diverse physiography including the Western and Eastern Ghats, plateaus, and coastal plains.
+The climate is tropical, with rainfall primarily from the North-East monsoon.
+Its major rivers, like the Cauvery and Vaigai, flow eastwards into the Bay of Bengal, supporting the state's agriculture.
+`,
+  'social-science-geography-human-geography-of-tamil-nadu': `
+Agriculture is central to Tamil Nadu's economy, with the Cauvery delta known as the 'Rice Bowl of Tamil Nadu'.
+The state is highly industrialized, with major hubs for textiles (Tiruppur), automobiles (Chennai), and electronics.
+It has a high level of urbanization and a well-developed transport infrastructure, including major ports and airports.
+`,
+  'social-science-civics-indian-constitution': `
+The Indian Constitution, drafted by a Constituent Assembly led by Dr. B.R. Ambedkar, is the world's lengthiest written constitution.
+It establishes India as a Sovereign, Socialist, Secular, Democratic Republic and guarantees Fundamental Rights to its citizens.
+Key features include Directive Principles of State Policy, Fundamental Duties, a parliamentary system, and an independent judiciary.
+`,
+  'social-science-civics-central-government': `
+The Central Government's executive branch is headed by the President (nominal head) and the Prime Minister (real head), along with the Council of Ministers.
+The Union Legislature, or Parliament, is bicameral, consisting of the Lok Sabha (House of the People) and the Rajya Sabha (Council of States).
+The Lok Sabha is directly elected, while the Rajya Sabha represents the states.
+`,
+  'social-science-civics-state-government': `
+The State Government's executive branch is led by the Governor (nominal head, appointed by the President) and the Chief Minister (real head).
+The State Legislature can be either unicameral (only a Legislative Assembly) or bicameral (having a Legislative Assembly and a Legislative Council).
+The Council of Ministers is collectively responsible to the State Legislative Assembly.
+`,
+  'social-science-civics-indias-foreign-policy': `
+India's foreign policy is founded on principles of world peace, non-alignment, and anti-colonialism.
+Key pillars include Panchsheel (five principles of peaceful coexistence) and the Non-Aligned Movement (NAM), which maintained independence from Cold War superpowers.
+Current policy focuses on strong regional ties (SAARC), economic partnerships, and a significant role on the global stage.
+`,
+  'social-science-civics-indias-international-relations': `
+India is a founding member of the UN and a major contributor to peacekeeping missions.
+It plays a leading role in regional organizations like SAARC and strengthens ties with Southeast Asian nations through its 'Act East' policy.
+India is also a key member of the BRICS grouping and takes firm positions on global issues like climate change and terrorism.
+`,
+  'social-science-economics-gross-domestic-product-gdp-and-its-growth': `
+Gross Domestic Product (GDP) is the total market value of all final goods and services produced within a country, serving as a key measure of economic health.
+The economy is divided into three sectors: Primary (agriculture), Secondary (industry), and Tertiary (services).
+In India, the service sector's contribution to GDP has grown significantly, which is a typical sign of a developing economy.
+`,
+  'social-science-economics-globalization-and-trade': `
+Globalization refers to the increasing interconnection between countries, driven by trade, investment, and technology.
+Multinational Corporations (MNCs) and international organizations like the World Trade Organization (WTO) are key drivers of this process.
+International trade allows countries to specialize and benefit from the exchange of goods and services.
+`,
+  'social-science-economics-food-security-and-nutrition': `
+Food security involves the availability, accessibility, and affordability of food for all people.
+The Indian government ensures this through the Public Distribution System (PDS) and by maintaining a buffer stock of essential grains.
+Ensuring proper nutrition and combating malnutrition remain major public health priorities.
+`,
+  'social-science-economics-government-and-taxes': `
+Governments levy taxes to raise revenue for public services like defense, infrastructure, and education.
+Taxes are categorized as direct (like Income Tax, where the burden cannot be shifted) and indirect (like GST, where the burden can be passed to consumers).
+The government's annual budget outlines its estimated income (receipts) and spending (expenditure).
+`,
+  'social-science-economics-industrial-clusters-in-tamil-nadu': `
+Industrial clusters are geographic concentrations of related businesses that boost efficiency and innovation.
+Tamil Nadu has several major clusters, including textiles in Coimbatore and Tiruppur, automotive manufacturing in Chennai ('Detroit of Asia'), and leather goods in Ambur and Ranipet.
+The growth of these clusters is supported by skilled labor and favorable government policies.
+`,
+};

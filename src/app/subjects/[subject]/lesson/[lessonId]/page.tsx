@@ -2,11 +2,11 @@
 'use client';
 
 import { useParams, notFound, useRouter } from 'next/navigation';
-import { subjects } from '@/lib/data';
+import { subjects, lessonSummaries } from '@/lib/data';
 import { useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, BookOpen, CheckCircle, FileQuestion } from 'lucide-react';
+import { ArrowLeft, BookOpen, CheckCircle } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useProgress } from '@/hooks/use-progress';
 import Link from 'next/link';
@@ -51,6 +51,7 @@ export default function LessonPage() {
 
   const currentTopic = useMemo(() => topics.find(t => t.id === lessonId), [topics, lessonId]);
   const currentIndex = useMemo(() => topics.findIndex(t => t.id === lessonId), [topics, lessonId]);
+  const summary = useMemo(() => lessonSummaries[lessonId as string] || '', [lessonId]);
 
   const { completedLessons, toggleLesson, isLoaded } = useProgress();
 
@@ -125,7 +126,7 @@ export default function LessonPage() {
                 </ScrollArea>
             </CardContent>
         </Card>
-        <AISummaryClient chapterContent={currentTopic.content} />
+        <AISummaryClient summary={summary} />
       </div>
       
        <div className="mt-8 grid grid-cols-1 md:grid-cols-3 items-center gap-4">
