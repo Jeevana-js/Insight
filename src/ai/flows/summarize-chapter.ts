@@ -41,7 +41,7 @@ const prompt = ai.definePrompt({
 3.  A list of important points, facts, or definitions.
 
 Chapter Content:
-{{chapterContent}}
+{{{chapterContent}}}
 `,
 });
 
