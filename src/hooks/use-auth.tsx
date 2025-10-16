@@ -24,12 +24,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       setUser(user);
       setLoading(false);
-      if (user) {
-        router.push('/select-class');
-      }
     });
     return () => unsubscribe();
-  }, [router]);
+  }, []);
 
   const logout = async () => {
     await signOut(auth);
@@ -57,12 +54,17 @@ export const ProtectRoute = ({ children }: { children: ReactNode }) => {
     const pathname = usePathname();
 
     useEffect(() => {
-        if (!loading && !user && pathname !== '/login') {
-            router.push('/login');
+        if (!loading) {
+            if (user && pathname === '/login') {
+                router.push('/select-class');
+            }
+            if (!user && pathname !== '/login') {
+                router.push('/login');
+            }
         }
     }, [user, loading, pathname, router]);
 
-    if (loading) {
+    if (loading || (!user && pathname !== '/login') || (user && pathname === '/login')) {
         return (
             <div className="flex h-screen w-screen items-center justify-center bg-background">
                 <Loader2 className="h-8 w-8 animate-spin" />
@@ -70,22 +72,5 @@ export const ProtectRoute = ({ children }: { children: ReactNode }) => {
         );
     }
     
-    if (!user && pathname !== '/login') {
-         return (
-            <div className="flex h-screen w-screen items-center justify-center bg-background">
-                <Loader2 className="h-8 w-8 animate-spin" />
-            </div>
-        );
-    }
-
-    if (user && pathname === '/login') {
-        router.push('/select-class');
-         return (
-            <div className="flex h-screen w-screen items-center justify-center bg-background">
-                <Loader2 className="h-8 w-8 animate-spin" />
-            </div>
-        );
-    }
-
     return <>{children}</>;
 };
