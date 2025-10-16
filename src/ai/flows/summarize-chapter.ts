@@ -52,6 +52,7 @@ const summarizeChapterFlow = ai.defineFlow(
     outputSchema: SummarizeChapterOutputSchema,
   },
   async input => {
-    return await prompt(input);
+    const { output } = await prompt(input);
+    return output!;
   }
 );
