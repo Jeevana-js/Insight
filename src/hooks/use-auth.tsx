@@ -18,7 +18,6 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
-  const router = useRouter();
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
@@ -30,7 +29,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const logout = async () => {
     await signOut(auth);
-    // The redirect is now handled by ProtectRoute
   };
 
   return (
@@ -53,30 +51,33 @@ export const ProtectRoute = ({ children }: { children: ReactNode }) => {
     const router = useRouter();
     const pathname = usePathname();
 
-    useEffect(() => {
-        if (loading) {
-            return; // Do nothing while loading
-        }
+    const isLoginPage = pathname === '/login';
 
-        const isLoginPage = pathname === '/login';
-
-        if (!user && !isLoginPage) {
-            router.push('/login');
-        } else if (user && isLoginPage) {
-            router.push('/select-class');
-        }
-
-    }, [user, loading, pathname, router]);
-    
-    // While loading, or if the logic is about to redirect, show a loader
-    if (loading || (!user && pathname !== '/login') || (user && pathname === '/login')) {
+    if (loading) {
         return (
             <div className="flex h-screen w-screen items-center justify-center bg-background">
                 <Loader2 className="h-8 w-8 animate-spin" />
             </div>
         );
     }
+
+    if (!user && !isLoginPage) {
+        router.push('/login');
+        return ( // Return a loader while redirecting
+             <div className="flex h-screen w-screen items-center justify-center bg-background">
+                <Loader2 className="h-8 w-8 animate-spin" />
+            </div>
+        );
+    }
     
-    // If we are here, it's safe to render the children
+    if (user && isLoginPage) {
+        router.push('/select-class');
+        return ( // Return a loader while redirecting
+            <div className="flex h-screen w-screen items-center justify-center bg-background">
+                <Loader2 className="h-8 w-8 animate-spin" />
+            </div>
+        );
+    }
+
     return <>{children}</>;
 };
