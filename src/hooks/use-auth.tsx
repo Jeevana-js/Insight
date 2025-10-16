@@ -19,15 +19,22 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
   const router = useRouter();
+  const pathname = usePathname();
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       setUser(user);
       setLoading(false);
+      
+      if (user && pathname === '/login') {
+        router.push('/select-class');
+      } else if (!user && pathname !== '/login') {
+        router.push('/login');
+      }
     });
 
     return () => unsubscribe();
-  }, []);
+  }, [pathname, router]);
 
   const logout = async () => {
     await signOut(auth);
@@ -54,16 +61,6 @@ export const ProtectRoute = ({ children }: { children: ReactNode }) => {
     const router = useRouter();
     const pathname = usePathname();
 
-    useEffect(() => {
-      if (!loading) {
-        if (user && pathname === '/login') {
-            router.push('/select-class');
-        } else if (!user && pathname !== '/login') {
-            router.push('/login');
-        }
-      }
-    }, [user, loading, router, pathname]);
-
     if (loading) {
         return (
           <div className="flex h-screen w-screen items-center justify-center bg-background">
@@ -71,7 +68,9 @@ export const ProtectRoute = ({ children }: { children: ReactNode }) => {
           </div>
         );
     }
-
+    
+    // If not loading, and we are on a page that is not the login page, but we have no user,
+    // the provider will redirect. While it does, show a loader.
     if (!user && pathname !== '/login') {
         return (
             <div className="flex h-screen w-screen items-center justify-center bg-background">
@@ -79,14 +78,17 @@ export const ProtectRoute = ({ children }: { children: ReactNode }) => {
             </div>
         );
     }
-    
+
+    // If not loading, and we are on the login page with a user,
+    // the provider will redirect. While it does, show a loader.
     if (user && pathname === '/login') {
         return (
-            <div className="flex h-screen w-screen items-center justify-center bg-background">
+             <div className="flex h-screen w-screen items-center justify-center bg-background">
                 <Loader2 className="h-8 w-8 animate-spin" />
             </div>
         );
     }
 
+    // In all other cases (user is present on protected route, or user is null on login page), render the content
     return <>{children}</>;
 };
