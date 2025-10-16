@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -41,6 +42,7 @@ export async function aiTutor(input: AiTutorInput): Promise<AiTutorOutput> {
 // ✅ Simplified, more reliable prompt
 const prompt = ai.definePrompt({
   name: 'aiTutorPrompt',
+  model: 'gemini-1.5-flash-latest',
   input: { schema: AiTutorInputSchema },
   output: { schema: AiTutorOutputSchema },
   prompt: `
