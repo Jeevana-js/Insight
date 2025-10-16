@@ -4,10 +4,9 @@
 import { useParams, notFound, useRouter } from 'next/navigation';
 import { subjects } from '@/lib/data';
 import { useMemo, useState, useEffect } from 'react';
-import { summarizeChapter, type SummarizeChapterOutput } from '@/ai/flows/summarize-chapter';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, BookOpen, Lightbulb, ListChecks, Star, Loader2, CheckCircle, FileQuestion } from 'lucide-react';
+import { ArrowLeft, BookOpen, CheckCircle } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useProgress } from '@/hooks/use-progress';
 import { cn } from '@/lib/utils';
@@ -51,27 +50,7 @@ export default function LessonPage() {
   const currentTopic = useMemo(() => topics.find(t => t.id === lessonId), [topics, lessonId]);
   const currentIndex = useMemo(() => topics.findIndex(t => t.id === lessonId), [topics, lessonId]);
 
-  const [summary, setSummary] = useState<SummarizeChapterOutput | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
   const { completedLessons, toggleLesson, isLoaded } = useProgress();
-
-  useEffect(() => {
-    if (currentTopic) {
-      const fetchSummary = async () => {
-        setIsLoading(true);
-        setSummary(null);
-        try {
-          const res = await summarizeChapter({ chapterContent: currentTopic.content });
-          setSummary(res);
-        } catch (error) {
-          console.error(error);
-        } finally {
-          setIsLoading(false);
-        }
-      };
-      fetchSummary();
-    }
-  }, [currentTopic]);
 
   if (!isLoaded && !currentTopic) {
     return (
@@ -83,13 +62,8 @@ export default function LessonPage() {
             <Skeleton className="h-8 w-64" />
           </div>
         </header>
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <div className="lg:col-span-2 space-y-4">
-              <Skeleton className="h-[70vh] w-full" />
-            </div>
-            <div className="space-y-4">
-               <Skeleton className="h-[70vh] w-full" />
-            </div>
+        <div className="space-y-4">
+            <Skeleton className="h-[70vh] w-full" />
         </div>
       </div>
     );
@@ -116,28 +90,6 @@ export default function LessonPage() {
     }
   };
 
-  const SummarySkeleton = () => (
-    <div className="space-y-6">
-        <div className="space-y-2">
-            <Skeleton className="h-6 w-1/3" />
-            <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-4 w-full" />
-             <Skeleton className="h-4 w-3/4" />
-        </div>
-        <div className="space-y-2">
-            <Skeleton className="h-6 w-1/4" />
-            <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-4 w-full" />
-        </div>
-         <div className="space-y-2">
-            <Skeleton className="h-6 w-1/2" />
-            <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-4 w-full" />
-             <Skeleton className="h-4 w-5/6" />
-        </div>
-    </div>
-  );
-
   return (
     <div className="p-4 sm:p-6 md:p-8">
       <header className="mb-8 flex items-center justify-between">
@@ -155,8 +107,8 @@ export default function LessonPage() {
         </div>
       </header>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-2">
+      <div className="grid grid-cols-1 gap-8">
+        <div>
             <Card className="h-[70vh]">
                 <CardHeader>
                     <CardTitle className="flex items-center gap-2">
@@ -169,55 +121,6 @@ export default function LessonPage() {
                         <div className="whitespace-pre-wrap font-body text-base leading-relaxed text-muted-foreground">
                             {currentTopic.content}
                         </div>
-                    </ScrollArea>
-                </CardContent>
-            </Card>
-        </div>
-        <div>
-           <Card className="h-[70vh]">
-                <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                        <Lightbulb className="w-6 h-6"/>
-                        <span>AI Summary & Highlights</span>
-                    </CardTitle>
-                </CardHeader>
-                <CardContent>
-                     <ScrollArea className="h-[60vh] pr-6">
-                        {isLoading ? (
-                            <SummarySkeleton />
-                        ) : (
-                            summary ? (
-                                <div className="space-y-6">
-                                    <div>
-                                        <h3 className="font-semibold text-lg flex items-center gap-2 mb-2">
-                                            <ListChecks />
-                                            Summary
-                                        </h3>
-                                        <ul className="list-disc pl-5 space-y-1 text-muted-foreground text-sm">
-                                            {summary.summary.map((point, i) => <li key={i}>{point}</li>)}
-                                        </ul>
-                                    </div>
-                                    <div>
-                                        <h3 className="font-semibold text-lg flex items-center gap-2 mb-2">
-                                            <Star />
-                                            Key Highlights
-                                        </h3>
-                                         <ul className="list-disc pl-5 space-y-1 text-muted-foreground text-sm">
-                                            {summary.highlights.map((point, i) => <li key={i}>{point}</li>)}
-                                        </ul>
-                                    </div>
-                                    <div>
-                                        <h3 className="font-semibold text-lg flex items-center gap-2 mb-2">
-                                            <Star />
-                                            Important Points
-                                        </h3>
-                                        <ul className="list-disc pl-5 space-y-1 text-muted-foreground text-sm">
-                                            {summary.importantPoints.map((point, i) => <li key={i}>{point}</li>)}
-                                        </ul>
-                                    </div>
-                                </div>
-                            ) : <p>Could not generate summary.</p>
-                        )}
                     </ScrollArea>
                 </CardContent>
             </Card>
