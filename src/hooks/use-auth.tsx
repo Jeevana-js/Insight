@@ -30,7 +30,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const logout = async () => {
     await signOut(auth);
-    router.push('/login');
+    // The redirect is now handled by ProtectRoute
   };
 
   return (
@@ -54,15 +54,22 @@ export const ProtectRoute = ({ children }: { children: ReactNode }) => {
     const pathname = usePathname();
 
     useEffect(() => {
-        if (!loading && !user && pathname !== '/login') {
-            router.push('/login');
+        if (loading) {
+            return; // Do nothing while loading
         }
-        if (!loading && user && pathname === '/login') {
+
+        const isLoginPage = pathname === '/login';
+
+        if (!user && !isLoginPage) {
+            router.push('/login');
+        } else if (user && isLoginPage) {
             router.push('/select-class');
         }
-    }, [user, loading, pathname, router]);
 
-    if (loading) {
+    }, [user, loading, pathname, router]);
+    
+    // While loading, or if the logic is about to redirect, show a loader
+    if (loading || (!user && pathname !== '/login') || (user && pathname === '/login')) {
         return (
             <div className="flex h-screen w-screen items-center justify-center bg-background">
                 <Loader2 className="h-8 w-8 animate-spin" />
@@ -70,21 +77,6 @@ export const ProtectRoute = ({ children }: { children: ReactNode }) => {
         );
     }
     
-    if (!user && pathname !== '/login') {
-        return (
-            <div className="flex h-screen w-screen items-center justify-center bg-background">
-                <Loader2 className="h-8 w-8 animate-spin" />
-            </div>
-        );
-    }
-
-    if (user && pathname === '/login') {
-        return (
-             <div className="flex h-screen w-screen items-center justify-center bg-background">
-                <Loader2 className="h-8 w-8 animate-spin" />
-            </div>
-        )
-    }
-
+    // If we are here, it's safe to render the children
     return <>{children}</>;
 };
