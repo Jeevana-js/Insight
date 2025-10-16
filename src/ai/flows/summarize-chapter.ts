@@ -35,6 +35,7 @@ const prompt = ai.definePrompt({
   name: 'summarizeChapterPrompt',
   input: {schema: SummarizeChapterInputSchema},
   output: {schema: SummarizeChapterOutputSchema},
+  system: 'You are an API that speaks JSON. You must respond in valid JSON that conforms to the output schema.',
   prompt: `You are an expert in creating educational content. From the following textbook chapter, please generate:
 1.  A concise summary of the main topics, presented as a list of bullet points.
 2.  A list of 3-5 key highlights.
@@ -53,6 +54,9 @@ const summarizeChapterFlow = ai.defineFlow(
   },
   async input => {
     const { output } = await prompt(input);
-    return output!;
+    if (!output) {
+        throw new Error("The AI model returned an empty output.");
+    }
+    return output;
   }
 );
