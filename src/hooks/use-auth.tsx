@@ -29,7 +29,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   const logout = async () => {
+    setLoading(true);
     await signOut(auth);
+    // The onAuthStateChanged listener will handle setting user to null
+    // and setLoading to false. We push to login page.
     router.push('/login');
   };
 
@@ -54,15 +57,23 @@ export const ProtectRoute = ({ children }: { children: ReactNode }) => {
     const pathname = usePathname();
 
     useEffect(() => {
-        if (!loading) {
-            if (user && pathname === '/login') {
-                router.push('/select-class');
-            } else if (!user && pathname !== '/login') {
-                router.push('/login');
-            }
+        // Don't do anything while loading
+        if (loading) return;
+
+        // If the user is not logged in and not on the login page, redirect them
+        if (!user && pathname !== '/login') {
+            router.push('/login');
         }
+
+        // If the user is logged in and on the login page, redirect them away
+        if (user && pathname === '/login') {
+            router.push('/select-class');
+        }
+
     }, [user, loading, pathname, router]);
 
+    // While loading, or if a redirect is imminent, show a loading spinner.
+    // This prevents flashing the content of a protected page before the redirect happens.
     if (loading || (!user && pathname !== '/login') || (user && pathname === '/login')) {
         return (
             <div className="flex h-screen w-screen items-center justify-center bg-background">
@@ -71,5 +82,6 @@ export const ProtectRoute = ({ children }: { children: ReactNode }) => {
         );
     }
     
+    // If we're not loading and no redirect is needed, show the children
     return <>{children}</>;
 };
