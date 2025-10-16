@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -35,6 +35,14 @@ export default function AITutorPage() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
+
+  useEffect(() => {
+    // Set Social Science as the default subject on load
+    const socialScience = subjects.find(s => s.slug === 'social-science');
+    if (socialScience) {
+      setSelectedSubject(socialScience);
+    }
+  }, []);
 
   const { register, handleSubmit, reset, formState: { errors } } = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -101,7 +109,7 @@ export default function AITutorPage() {
       <CardContent>
         <div className="mb-4">
             <label className="text-sm font-medium text-muted-foreground mb-2 block">Subject</label>
-            <Select onValueChange={handleSubjectChange} defaultValue={selectedSubject?.slug}>
+            <Select onValueChange={handleSubjectChange} value={selectedSubject?.slug}>
                 <SelectTrigger className="w-full md:w-1/3">
                     <SelectValue placeholder="Select a subject" />
                 </SelectTrigger>
@@ -125,7 +133,7 @@ export default function AITutorPage() {
                     <AvatarFallback><Bot /></AvatarFallback>
                   </Avatar>
                   <div className="max-w-md rounded-lg p-3 bg-secondary text-secondary-foreground">
-                    <p className="whitespace-pre-wrap">Hello! I'm your AI tutor from InsightsLM. Please select a subject first to get personalized help with your Samacheer Kalvi curriculum.</p>
+                    <p className="whitespace-pre-wrap">{selectedSubject ? `Hello! I'm your AI tutor. I'm ready to answer your questions about ${selectedSubject.name}.` : "Hello! Please select a subject to get started."}</p>
                 </div>
               </div>
             )}
