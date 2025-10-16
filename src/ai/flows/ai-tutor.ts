@@ -45,7 +45,15 @@ export type AiTutorOutput = z.infer<typeof AiTutorOutputSchema>;
 
 // ✅ Main public function
 export async function aiTutor(input: AiTutorInput): Promise<AiTutorOutput> {
-  return aiTutorFlow(input);
+  const output = await aiTutorFlow(input);
+  if (!output) {
+    return {
+        answer: "Sorry, I could not get a response from the AI tutor.",
+        citations: [],
+        chapter: ''
+    };
+  }
+  return output;
 }
 
 // ✅ Simplified, more reliable prompt
@@ -88,6 +96,7 @@ const aiTutorFlow = ai.defineFlow(
   async (input) => {
     try {
       const result = await prompt(input);
+      console.log('🧠 AI raw result:', JSON.stringify(result, null, 2));
       let output = result?.output;
 
       // If model failed to return structured output, recover gracefully
