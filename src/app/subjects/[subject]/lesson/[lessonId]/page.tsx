@@ -1,19 +1,17 @@
+
 'use client';
 
 import { useParams, notFound, useRouter } from 'next/navigation';
 import { subjects } from '@/lib/data';
-import { useMemo, useState, useEffect } from 'react';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { useMemo } from 'react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, BookOpen, CheckCircle, Lightbulb, AlertCircle } from 'lucide-react';
+import { ArrowLeft, BookOpen, CheckCircle } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useProgress } from '@/hooks/use-progress';
-import { cn } from '@/lib/utils';
-import { Skeleton } from '@/components/ui/skeleton';
 import Link from 'next/link';
 import { generateLessonId } from '@/lib/utils';
-import { summarizeChapter, type SummarizeChapterOutput } from '@/ai/flows/summarize-chapter';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Skeleton } from '@/components/ui/skeleton';
 
 
 type Topic = {
@@ -21,73 +19,6 @@ type Topic = {
   title: string;
   content: string;
 };
-
-function AISummaryClient({ chapterContent }: { chapterContent: string }) {
-  const [summaryData, setSummaryData] = useState<SummarizeChapterOutput | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    const generateSummary = async () => {
-      if (!chapterContent) {
-        setError("Chapter content is missing.");
-        setIsLoading(false);
-        return;
-      }
-      
-      setIsLoading(true);
-      setError(null);
-      
-      try {
-        const response = await summarizeChapter({ chapterContent });
-        setSummaryData(response);
-      } catch (e) {
-        console.error("Error generating summary:", e);
-        setError("Could not generate AI summary at this time. Please try refreshing the page.");
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    generateSummary();
-  }, [chapterContent]);
-
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <Lightbulb className="w-6 h-6 text-primary" />
-          <span>AI Summary & Highlights</span>
-        </CardTitle>
-      </CardHeader>
-      <CardContent>
-        {isLoading && (
-          <div className="space-y-2">
-            <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-4 w-5/6" />
-            <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-4 w-4/6" />
-          </div>
-        )}
-        {error && (
-            <Alert variant="destructive">
-                <AlertCircle className="h-4 w-4" />
-                <AlertTitle>Error</AlertTitle>
-                <AlertDescription>{error}</AlertDescription>
-            </Alert>
-        )}
-        {summaryData && !isLoading && (
-          <ul className="list-disc space-y-2 pl-5 text-muted-foreground">
-            {summaryData.summary.map((point, index) => (
-              <li key={`summary-${index}`}>{point}</li>
-            ))}
-          </ul>
-        )}
-      </CardContent>
-    </Card>
-  );
-}
 
 
 export default function LessonPage() {
@@ -177,28 +108,21 @@ export default function LessonPage() {
         </div>
       </header>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-2">
-            <Card className="h-[70vh]">
-                <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                        <BookOpen className="w-6 h-6"/>
-                        <span>Textbook Content</span>
-                    </CardTitle>
-                </CardHeader>
-                <CardContent>
-                    <ScrollArea className="h-[60vh] pr-6">
-                        <div className="whitespace-pre-wrap font-body text-base leading-relaxed text-muted-foreground">
-                            {currentTopic.content}
-                        </div>
-                    </ScrollArea>
-                </CardContent>
-            </Card>
-        </div>
-        <div className="lg:col-span-1">
-          <AISummaryClient chapterContent={currentTopic.content} />
-        </div>
-      </div>
+      <Card className="h-[70vh]">
+          <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                  <BookOpen className="w-6 h-6"/>
+                  <span>Textbook Content</span>
+              </CardTitle>
+          </CardHeader>
+          <CardContent>
+              <ScrollArea className="h-[60vh] pr-6">
+                  <div className="whitespace-pre-wrap font-body text-base leading-relaxed text-muted-foreground">
+                      {currentTopic.content}
+                  </div>
+              </ScrollArea>
+          </CardContent>
+      </Card>
       
        <div className="mt-8 grid grid-cols-1 md:grid-cols-3 items-center gap-4">
             <div className="flex justify-start">
