@@ -13,6 +13,7 @@ import { cn } from '@/lib/utils';
 import { Skeleton } from '@/components/ui/skeleton';
 import Link from 'next/link';
 import { generateLessonId } from '@/lib/utils';
+import AISummaryClient from './ai-summary-client';
 
 type Topic = {
   id: string;
@@ -107,8 +108,8 @@ export default function LessonPage() {
         </div>
       </header>
 
-      <div className="grid grid-cols-1 gap-8">
-        <div>
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="lg:col-span-2">
             <Card className="h-[70vh]">
                 <CardHeader>
                     <CardTitle className="flex items-center gap-2">
@@ -124,6 +125,9 @@ export default function LessonPage() {
                     </ScrollArea>
                 </CardContent>
             </Card>
+        </div>
+        <div className="lg:col-span-1">
+          <AISummaryClient chapterContent={currentTopic.content} />
         </div>
       </div>
       
