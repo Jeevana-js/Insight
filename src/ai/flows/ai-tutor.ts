@@ -29,15 +29,6 @@ export type AiTutorInput = z.infer<typeof AiTutorInputSchema>;
 // ✅ Simplified output schema – only the answer field is required
 const AiTutorOutputSchema = z.object({
   answer: z.string().describe('A clear, accurate answer to the question.'),
-  citations: z
-    .array(z.string())
-    .optional()
-    .default([])
-    .describe('Optional direct quotes from the textbook content that support the answer.'),
-  chapter: z
-    .string()
-    .optional()
-    .describe('Optional chapter title where the information was found.'),
 });
 
 export type AiTutorOutput = z.infer<typeof AiTutorOutputSchema>;
@@ -56,10 +47,8 @@ const prompt = ai.definePrompt({
 You are an AI tutor for the subject "{{subjectName}}". 
 Answer the student's question **only** using the information available in the textbook below.
 
-If the answer is not found in the textbook, respond with:
-"The information is not available in the provided textbook."
-
-Provide your answer in a clear and educational style. You may include short quotes or references to support your explanation.
+If the answer is found in the textbook, provide a clear and educational response.
+If the answer is NOT in the textbook, your entire response must be ONLY: "The information is not available in the provided textbook."
 
 Textbook Content:
 {{{textbookContent}}}
@@ -100,16 +89,12 @@ const aiTutorFlow = ai.defineFlow(
 
       return {
         answer: answerText,
-        citations: [],
-        chapter: '',
       };
 
     } catch (err) {
       console.error('AI Tutor Flow Error:', err);
       return {
         answer: 'Sorry, something went wrong while generating the answer. Please try again later.',
-        citations: [],
-        chapter: '',
       };
     }
   }

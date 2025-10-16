@@ -5,7 +5,7 @@ import { useState, useEffect } from 'react';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { aiTutor } from '@/ai/flows/ai-tutor';
+import { askAiTutor } from './actions';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -61,7 +61,7 @@ export default function AITutorPage() {
     reset();
 
     try {
-      const response = await aiTutor({
+      const response = await askAiTutor({
         textbookContent: selectedSubject.textbookContent,
         question: data.question,
         subjectName: selectedSubject.name,

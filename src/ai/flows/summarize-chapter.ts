@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview Summarizes a chapter's content into key points.
@@ -30,6 +31,7 @@ export async function summarizeChapter(input: SummarizeChapterInput): Promise<Su
 
 const prompt = ai.definePrompt({
   name: 'summarizeChapterPrompt',
+  model: 'gemini-1.5-flash-latest',
   input: {schema: SummarizeChapterInputSchema},
   output: {schema: SummarizeChapterOutputSchema},
   prompt: `From the following textbook chapter, please generate a concise summary of the main topics, presented as a list of bullet points.
