@@ -5,13 +5,13 @@ import { useState, useEffect } from 'react';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { aiTutor, type AiTutorOutput } from '@/ai/flows/ai-tutor';
+import { aiTutor } from '@/ai/flows/ai-tutor';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { Bot, Loader2, Send, User, BookOpen, MessageSquareQuote, Bookmark } from 'lucide-react';
+import { Bot, Loader2, Send, User } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 import { subjects, Subject } from '@/lib/data';
@@ -21,8 +21,6 @@ import { Badge } from '@/components/ui/badge';
 type Message = {
   role: 'user' | 'assistant';
   content: string;
-  citations?: string[];
-  chapter?: string;
 };
 
 const formSchema = z.object({
@@ -72,8 +70,6 @@ export default function AITutorPage() {
       const assistantMessage: Message = { 
         role: 'assistant', 
         content: response.answer || "I could not find an answer in the provided textbook content for that question.",
-        citations: response.citations, 
-        chapter: response.chapter 
       };
       setMessages((prev) => [...prev, assistantMessage]);
 
@@ -84,7 +80,7 @@ export default function AITutorPage() {
         title: "Error",
         description: "Could not get an answer. Please try again.",
       });
-      setMessages((prev) => prev.slice(0, -1)); // Remove user message on error
+      // Do not remove user message on error, so they can see their question
     } finally {
       setIsLoading(false);
     }
@@ -161,30 +157,6 @@ export default function AITutorPage() {
                   )}
                 >
                   <p className="whitespace-pre-wrap">{message.content}</p>
-                   {message.chapter && (
-                     <div className="mt-4 p-3 rounded-md bg-background/50">
-                        <h4 className="font-semibold mb-2 flex items-center gap-2 text-sm">
-                            <Bookmark className="w-4 h-4" />
-                            Source Chapter
-                        </h4>
-                        <p className="text-sm text-muted-foreground">{message.chapter}</p>
-                     </div>
-                   )}
-                   {message.citations && message.citations.length > 0 && (
-                    <div className="mt-4">
-                      <h4 className="font-semibold mb-2 flex items-center gap-2">
-                        <MessageSquareQuote className="w-4 h-4" />
-                        Source Citations
-                      </h4>
-                      <div className="space-y-2">
-                        {message.citations.map((citation, i) => (
-                           <blockquote key={i} className="border-l-4 border-muted-foreground/50 pl-4 text-sm text-muted-foreground italic">
-                            {citation}
-                          </blockquote>
-                        ))}
-                      </div>
-                    </div>
-                  )}
                 </div>
                 {message.role === 'user' && (
                   <Avatar>

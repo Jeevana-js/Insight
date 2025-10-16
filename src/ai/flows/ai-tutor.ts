@@ -28,32 +28,28 @@ const AiTutorInputSchema = z.object({
 export type AiTutorInput = z.infer<typeof AiTutorInputSchema>;
 
 const AiTutorOutputSchema = z.object({
-  answer: z.string().describe('The synthesized answer to the question, based on the provided citations. If no answer is found, this should be an empty string.'),
-  citations: z.array(z.string()).optional().default([]).describe('Direct quotes from the textbook content that support the answer.'),
-  chapter: z.string().optional().describe('The chapter title from the textbook where the information was found.'),
+  answer: z.string().describe('The synthesized answer to the question.'),
 });
 
 export type AiTutorOutput = z.infer<typeof AiTutorOutputSchema>;
 
 export async function aiTutor(input: AiTutorInput): Promise<AiTutorOutput> {
-  const response = await aiTutorFlow(input);
-  if (!response) throw new Error("No output from AI Tutor");
-  return response;
+  const result = await aiTutorFlow(input);
+  if (!result || !result.answer) {
+    return { answer: "Sorry, I couldn't generate a proper answer at the moment." };
+  }
+  return result;
 }
 
 const prompt = ai.definePrompt({
   name: 'aiTutorPrompt',
   input: {schema: AiTutorInputSchema},
   output: {schema: AiTutorOutputSchema},
-  prompt: `You are an AI tutor, designed to function like NotebookLM. Your task is to answer a student's question for the subject {{subjectName}} based **only** on the provided textbook content.
+  prompt: `You are an AI tutor for a Class 10 student. Your task is to answer the student's question about the subject "{{subjectName}}" based **only** on the provided textbook content.
 
-Your process must be as follows:
-1.  Carefully analyze the student's question and any provided image.
-2.  Search the provided "Textbook Content" to find passages that are directly relevant to answering the question.
-3.  From these relevant passages, select a few direct quotes that will serve as citations.
-4.  Identify the full chapter title (e.g., "History - Chapter 1: Outbreak of World War I and Its Aftermath") where the answer was found and set it in the 'chapter' output field.
-5.  Synthesize a detailed and comprehensive answer to the question, integrating information **only** from the quotes you selected. The answer should be elaborate and cover the topic in depth.
-6.  If the textbook content does not contain an answer, you must state that the information is not available in the answer field and provide no citations or chapter.
+If the textbook content does not contain an answer, you must reply with the exact phrase: "The information is not available in the textbook."
+
+Do not use any external knowledge. Do not add any conversational filler. Just provide the answer.
 
 Textbook Content:
 {{{textbookContent}}}
@@ -79,7 +75,7 @@ const aiTutorFlow = ai.defineFlow(
   async (input) => {
     const { output } = await prompt(input);
     if (!output) {
-      return { answer: "I was unable to generate an answer from the provided content.", citations: [], chapter: "" };
+      return { answer: "Sorry, I was unable to generate an answer from the provided content." };
     }
     return output;
   }
