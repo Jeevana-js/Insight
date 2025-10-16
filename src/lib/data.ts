@@ -203,7 +203,7 @@ export const subjects: Subject[] = [
       The Governor: The nominal head of the state, appointed by the President.
       The Chief Minister: The real head of the state government, leader of the majority party in the State Legislative Assembly.
       Council of Ministers: Appointed by the Governor on the advice of the Chief Minister. They are collectively responsible to the State Legislative Assembly.
-      State Legislature: Can be unicameral (only a Legislative Assembly - Vidhan Sabha) or bicameral (having both a Legislative Assembly and a Legislative Council - Vidhan Parishad).
+      State Legislature: Can be unicameral (only a Legislative Assembly - Vidhan Sabha) or bicameral (having a Legislative Assembly and a Legislative Council - Vidhan Parishad).
 
       Civics - India's Foreign Policy
       Basic Principles: Based on the promotion of world peace, non-alignment, and anti-colonialism.
