@@ -25,16 +25,20 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       setUser(user);
       setLoading(false);
-      if (user && pathname === '/login') {
-        router.push('/select-class');
-      } else if (!user && pathname !== '/login') {
-        // Only redirect if not on login page
-        router.push('/login');
-      }
     });
 
     return () => unsubscribe();
-  }, [user, pathname, router]);
+  }, []);
+
+  useEffect(() => {
+    if (!loading) {
+      if (user && pathname === '/login') {
+        router.push('/select-class');
+      } else if (!user && pathname !== '/login') {
+        router.push('/login');
+      }
+    }
+  }, [user, loading, pathname, router]);
 
   const logout = async () => {
     await signOut(auth);
