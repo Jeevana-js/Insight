@@ -134,16 +134,10 @@ export default function LessonPage() {
                     Previous Lesson
                 </Button>
             </div>
-            <div className="flex flex-col sm:flex-row gap-2 justify-center">
-                 <Button onClick={() => toggleLesson(currentTopic.id)} variant={isCompleted ? 'secondary' : 'default'} className="w-full">
+            <div className="flex justify-center">
+                 <Button onClick={() => toggleLesson(currentTopic.id)} variant={isCompleted ? 'secondary' : 'default'} className="w-full max-w-xs">
                     <CheckCircle className="mr-2" />
                     {isCompleted ? 'Mark as Incomplete' : 'Mark as Complete'}
-                </Button>
-                 <Button asChild variant="outline" className="w-full">
-                    <Link href={`/dashboard/quizzes/lesson?subject=${subjectSlug}&lessonId=${lessonId}`}>
-                        <FileQuestion className="mr-2" />
-                        Take Quiz
-                    </Link>
                 </Button>
             </div>
             <div className="flex justify-end">
