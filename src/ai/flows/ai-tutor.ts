@@ -53,7 +53,7 @@ If the answer is found in the textbook, provide a clear and educational response
 If the answer is NOT in the textbook, your entire response must be ONLY: "The information is not available in the provided textbook."
 
 Textbook Content:
-{{{textbookContent}}}
+{{textbookContent}}
 
 {{#if photoDataUri}}
 Image context:
