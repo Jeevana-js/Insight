@@ -26,6 +26,7 @@ let tutorPromise: Promise<AITutor> | null = null;
 
 async function initializeTutor(): Promise<AITutor> {
     console.log("Initializing AI Tutor...");
+    // We will use the social science textbook as the default for the tutor for now.
     const pdfPath = path.resolve(process.cwd(), './src/pdfs/class10_social_science.pdf');
     const pdfChunks = await loadPDF(pdfPath);
     console.log(`Loaded ${pdfChunks.length} chunks from PDF.`);

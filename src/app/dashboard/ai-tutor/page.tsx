@@ -61,6 +61,7 @@ export default function AITutorPage() {
     reset();
 
     try {
+      // The client now calls the server action, which handles all the backend logic.
       const response = await askAiTutor({
         question: data.question,
       });
