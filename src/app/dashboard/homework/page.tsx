@@ -5,17 +5,15 @@ import { useState, useRef, useEffect } from 'react';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { aiTutor, type AiTutorOutput } from '@/ai/flows/ai-tutor';
+import { askAiTutor } from '@/app/dashboard/ai-tutor/actions';
+import { AiTutorOutput } from '@/ai/ai-tutor';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
-import { Pencil, Bot, User, Loader2, Sparkles, MessageSquareQuote, Bookmark, History, Trash2 } from 'lucide-react';
-import { subjects } from '@/lib/data';
+import { Pencil, Bot, User, Loader2, Sparkles, History, Trash2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { cn } from '@/lib/utils';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import Image from 'next/image';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 const formSchema = z.object({
@@ -61,25 +59,12 @@ export default function HomeworkPage() {
     resolver: zodResolver(formSchema),
   });
 
-  const socialScienceSubject = subjects.find(s => s.slug === 'social-science');
-
   const onSubmit: SubmitHandler<FormValues> = async (data) => {
-    if (!socialScienceSubject) {
-      toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: 'Social Science textbook content not found.',
-      });
-      return;
-    }
-
     setIsLoading(true);
 
     try {
-      const response = await aiTutor({
-        textbookContent: socialScienceSubject.textbookContent,
+      const response = await askAiTutor({
         question: data.question,
-        subjectName: 'Social Science',
       });
       
       const newHomework: Homework = {
@@ -203,30 +188,6 @@ export default function HomeworkPage() {
                                                 </Avatar>
                                                 <div className="max-w-xl rounded-lg p-3 bg-secondary text-secondary-foreground">
                                                     <p className="whitespace-pre-wrap">{item.answer.answer}</p>
-                                                    {item.answer.chapter && (
-                                                     <div className="mt-4 p-3 rounded-md bg-background/50">
-                                                        <h4 className="font-semibold mb-2 flex items-center gap-2 text-sm">
-                                                            <Bookmark className="w-4 h-4" />
-                                                            Source Chapter
-                                                        </h4>
-                                                        <p className="text-sm text-muted-foreground">{item.answer.chapter}</p>
-                                                     </div>
-                                                   )}
-                                                    {item.answer.citations && item.answer.citations.length > 0 && (
-                                                      <div className="mt-4">
-                                                        <h4 className="font-semibold mb-2 flex items-center gap-2">
-                                                          <MessageSquareQuote className="w-4 h-4" />
-                                                          Source Citations
-                                                        </h4>
-                                                        <div className="space-y-2">
-                                                          {item.answer.citations.map((citation, i) => (
-                                                            <blockquote key={i} className="border-l-4 border-muted-foreground/50 pl-4 text-sm text-muted-foreground italic">
-                                                              {citation}
-                                                            </blockquote>
-                                                          ))}
-                                                        </div>
-                                                      </div>
-                                                    )}
                                                 </div>
                                             </div>
                                        </div>
@@ -247,5 +208,3 @@ export default function HomeworkPage() {
     </div>
   );
 }
-
-    

@@ -1,31 +1,33 @@
 
 'use server';
 
-import { ai } from '@/ai/genkit';
-import 'dotenv/config';
+import OpenAI from 'openai';
 
 /**
- * A server action to test the connection to the Gemini API.
+ * A server action to test the connection to the OpenAI API.
  */
 export async function testAiConnection(): Promise<{ success: boolean; message: string; }> {
   // Ensure the API key is being loaded. This is for debugging.
-  if (!process.env.GEMINI_API_KEY) {
+  if (!process.env.OPENAI_API_KEY) {
     return {
         success: false,
-        message: "GEMINI_API_KEY is not found in the environment variables. Please check your .env file."
+        message: "OPENAI_API_KEY is not found in the environment variables. Please check your .env file."
     };
   }
 
+  const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+
   try {
-    const { text } = await ai.generate({
-      model: 'gemini-pro',
-      prompt: 'hello',
+    const response = await openai.chat.completions.create({
+        model: 'gpt-3.5-turbo', // Using a fast and cheap model for a connection test
+        messages: [{ role: 'user', content: 'hello' }],
+        max_tokens: 5,
     });
 
-    if (text) {
+    if (response.choices[0].message?.content) {
       return {
         success: true,
-        message: 'Successfully connected to the AI service.',
+        message: 'Successfully connected to the AI service (OpenAI).',
       };
     } else {
         return {

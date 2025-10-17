@@ -62,9 +62,7 @@ export default function AITutorPage() {
 
     try {
       const response = await askAiTutor({
-        textbookContent: selectedSubject.textbookContent,
         question: data.question,
-        subjectName: selectedSubject.name,
       });
 
       const assistantMessage: Message = { 

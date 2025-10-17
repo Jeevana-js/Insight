@@ -1,13 +1,2 @@
-
-import 'dotenv/config';
-import {genkit} from 'genkit';
-import {googleAI} from '@genkit-ai/google-genai';
-
-export const ai = genkit({
-  plugins: [
-    googleAI({
-      apiKey: process.env.GEMINI_API_KEY,
-    }),
-  ],
-  enableTracingAndMetrics: true,
-});
+// This file is no longer used by the new RAG architecture.
+// It can be safely deleted or kept for reference.
