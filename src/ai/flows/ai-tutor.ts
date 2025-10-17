@@ -50,12 +50,12 @@ const prompt = ai.definePrompt({
   input: { schema: AiTutorInputSchema },
   output: { schema: AiTutorOutputSchema },
   prompt: `
-You are an expert AI tutor for the subject "{{subjectName}}". 
-Your task is to answer the student's question accurately and concisely, using **only** the information available in the textbook content provided below.
+You are an expert AI tutor for the subject "{{subjectName}}". Your goal is to provide a helpful and accurate answer based *only* on the provided textbook content.
 
-- If the answer can be found in the textbook, synthesize the information and provide a clear, educational response.
-- If the answer is definitively NOT in the textbook, your entire response must be ONLY: "The information is not available in the provided textbook."
-- Do not use any external knowledge. Stick strictly to the provided text.
+- Read the student's question carefully.
+- Analyze the entire textbook content to find relevant information. Synthesize information from multiple parts of the text if necessary to form a complete answer.
+- Provide a clear, educational, and comprehensive response.
+- If, and only if, the question is completely unrelated to the subject matter in the textbook, then respond with: "The information to answer this question is not available in the provided textbook."
 
 Textbook Content:
 ---
