@@ -33,7 +33,7 @@ export async function generateQuiz(input: GenerateQuizInput): Promise<GenerateQu
 
 const prompt = ai.definePrompt({
   name: 'generateQuizPrompt',
-  model: 'gemini-1.5-flash-latest',
+  model: 'gemini-pro',
   input: {schema: GenerateQuizInputSchema},
   output: {schema: GenerateQuizOutputSchema},
   prompt: `You are a quiz generator. Your task is to create a set of multiple-choice questions based **only** on the provided official textbook content. You must not use any external knowledge.

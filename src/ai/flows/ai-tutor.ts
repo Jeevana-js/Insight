@@ -39,7 +39,7 @@ export async function aiTutor(input: AiTutorInput): Promise<AiTutorOutput> {
 
 const prompt = ai.definePrompt({
   name: 'aiTutorPrompt',
-  model: 'gemini-1.5-flash-latest',
+  model: 'gemini-pro',
   input: { schema: AiTutorInputSchema },
   output: { schema: AiTutorOutputSchema },
   prompt: `

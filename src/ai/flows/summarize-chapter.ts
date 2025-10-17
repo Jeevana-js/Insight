@@ -31,7 +31,7 @@ export async function summarizeChapter(input: SummarizeChapterInput): Promise<Su
 
 const prompt = ai.definePrompt({
   name: 'summarizeChapterPrompt',
-  model: 'gemini-1.5-flash-latest',
+  model: 'gemini-pro',
   input: {schema: SummarizeChapterInputSchema},
   output: {schema: SummarizeChapterOutputSchema},
   prompt: `From the following textbook chapter, please generate a concise summary of the main topics, presented as a list of bullet points.
