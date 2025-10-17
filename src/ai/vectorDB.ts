@@ -1,38 +1,48 @@
 
-import { IndexFlatL2 } from 'faiss-node';
-
-interface Chunk {
-  text: string;
-  embedding: number[];
-}
+import { MemoryVectorStore } from "langchain/vectorstores/memory";
+import { OpenAIEmbeddings } from "@langchain/openai";
+import type { Document } from "langchain/document";
 
 export class VectorDB {
-  private index: IndexFlatL2;
-  private chunks: Chunk[];
+  private store: MemoryVectorStore | null = null;
   private isInitialized: boolean = false;
 
-  // text-embedding-3-small uses 1536 dimensions
-  constructor(dimension: number = 1536) { 
-    this.index = new IndexFlatL2(dimension);
-    this.chunks = [];
+  constructor() {
+    // Initialization is deferred to an async method
   }
 
-  addChunks(chunks: Chunk[]) {
-    this.chunks.push(...chunks);
-    const vectors = chunks.map(c => Float32Array.from(c.embedding));
-    if (vectors.length > 0) {
-        this.index.add(vectors);
-        this.isInitialized = true;
+  /**
+   * Initializes the vector store and adds documents to it.
+   * @param docs An array of Document objects to add to the store.
+   */
+  async addDocuments(docs: Document[]) {
+    if (this.isInitialized) {
+      console.warn("VectorDB has already been initialized. Skipping re-initialization.");
+      return;
     }
+    
+    const embeddings = new OpenAIEmbeddings({ 
+        modelName: "text-embedding-3-small",
+        openAIApiKey: process.env.OPENAI_API_KEY 
+    });
+
+    this.store = await MemoryVectorStore.fromDocuments(docs, embeddings);
+    this.isInitialized = true;
+    console.log("MemoryVectorStore initialized successfully.");
   }
 
-  search(queryEmbedding: number[], topK = 3): string[] {
-    if (!this.isInitialized || this.chunks.length === 0) {
-        return [];
+  /**
+   * Searches for documents similar to a query.
+   * @param query The search query string.
+   * @param topK The number of top results to return.
+   * @returns A promise that resolves to an array of relevant documents.
+   */
+  async search(query: string, topK = 3): Promise<Document[]> {
+    if (!this.isInitialized || !this.store) {
+      throw new Error("VectorDB is not initialized. Call addDocuments() first.");
     }
-    const xq = Float32Array.from(queryEmbedding);
-    const { labels } = this.index.search(xq, topK);
-    // faiss-node can return -1 for labels if there are fewer items than topK
-    return labels.filter(i => i !== -1 && this.chunks[i]).map(i => this.chunks[i].text);
+    
+    const results = await this.store.similaritySearch(query, topK);
+    return results;
   }
 }

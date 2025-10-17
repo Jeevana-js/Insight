@@ -3,10 +3,8 @@
 
 import OpenAI from 'openai';
 import { VectorDB } from './vectorDB';
-import { getEmbeddings } from './embeddings';
-import path from 'path';
-import { loadPDF } from './embeddings';
 import { z } from 'zod';
+import { loadAndChunkPDF } from './embeddings';
 
 
 const AiTutorInputSchema = z.object({
@@ -25,19 +23,16 @@ let tutor: AITutor | null = null;
 let tutorPromise: Promise<AITutor> | null = null;
 
 async function initializeTutor(): Promise<AITutor> {
-    console.log("Initializing AI Tutor...");
-    // We will use the social science textbook as the default for the tutor for now.
-    const pdfPath = path.resolve(process.cwd(), './src/pdfs/class10_social_science.pdf');
-    const pdfChunks = await loadPDF(pdfPath);
-    console.log(`Loaded ${pdfChunks.length} chunks from PDF.`);
+    console.log("Initializing AI Tutor with LangChain...");
     
-    const pdfEmbeddings = await getEmbeddings(pdfChunks);
-    console.log(`Generated ${pdfEmbeddings.length} embeddings.`);
-
+    // We will use the social science textbook as the default for the tutor for now.
+    const pdfPath = './src/pdfs/class10_social_science.pdf';
+    const docs = await loadAndChunkPDF(pdfPath);
+    console.log(`Loaded and chunked ${docs.length} documents from PDF.`);
+    
     const vectorDB = new VectorDB();
-    const chunks = pdfChunks.map((text, i) => ({ text, embedding: pdfEmbeddings[i] })).filter(c => c.embedding);
-    vectorDB.addChunks(chunks);
-    console.log("Vector DB is ready.");
+    await vectorDB.addDocuments(docs);
+    console.log("Vector DB is ready with LangChain.");
 
     return new AITutor(vectorDB);
 }
@@ -67,28 +62,24 @@ class AITutor {
   }
 
   async answerQuestion(question: string): Promise<string> {
-    // 1. Embed the user's question
-    const qEmbeddingRes = await this.openai.embeddings.create({
-      model: 'text-embedding-3-small',
-      input: question,
-    });
-    const qEmbedding = qEmbeddingRes.data[0].embedding;
-
-    // 2. Retrieve relevant chunks from the vector database
-    const relevantChunks = this.vectorDB.search(qEmbedding, 3);
+    
+    // 1. Retrieve relevant chunks from the vector database using LangChain
+    const relevantChunks = await this.vectorDB.search(question, 3);
     
     if (relevantChunks.length === 0) {
         return "I could not find any relevant information in the textbook to answer your question. Please try rephrasing it.";
     }
 
-    // 3. Build the prompt for the LLM
+    const context = relevantChunks.map(chunk => chunk.pageContent).join('\n\n');
+
+    // 2. Build the prompt for the LLM
     const prompt = `
 You are an expert AI tutor for Class 10 Social Science. Your task is to answer the student's question based *only* on the provided textbook content. Do not use any external knowledge.
 
 If the provided content does not contain the answer, state that the information is not available in the provided text.
 
 --- TEXTBOOK CONTENT ---
-${relevantChunks.join('\n\n')}
+${context}
 --- END OF CONTENT ---
 
 Question: ${question}
@@ -96,7 +87,7 @@ Question: ${question}
 Answer clearly and concisely based only on the provided textbook content:
 `;
 
-    // 4. Generate the final answer
+    // 3. Generate the final answer
     try {
         const response = await this.openai.chat.completions.create({
             model: 'gpt-4-turbo',

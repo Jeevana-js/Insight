@@ -1,38 +1,31 @@
 
-import fs from 'fs';
-import pdf from 'pdf-parse';
-import OpenAI from 'openai';
+import { PDFLoader } from "langchain/document_loaders/fs/pdf";
+import { RecursiveCharacterTextSplitter } from "langchain/text_splitter";
+import type { Document } from "langchain/document";
 
-const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+/**
+ * Loads a PDF from the given file path and splits it into smaller documents.
+ * @param filePath The path to the PDF file.
+ * @returns A promise that resolves to an array of Document objects.
+ */
+export async function loadAndChunkPDF(filePath: string): Promise<Document[]> {
+  try {
+    const loader = new PDFLoader(filePath, {
+        splitPages: false, // Process the document as a whole
+    });
 
-// Load and chunk PDF text
-export async function loadPDF(filePath: string) {
-  const dataBuffer = fs.readFileSync(filePath);
-  const pdfData = await pdf(dataBuffer);
+    const docs = await loader.load();
 
-  // Split into chunks (e.g., by paragraphs or character count)
-  const chunks = pdfData.text
-    .split('\n\n') // Split by double newline, a common paragraph separator
-    .map(chunk => chunk.trim())
-    .filter(chunk => chunk.length > 50); // Filter out very short chunks
+    const textSplitter = new RecursiveCharacterTextSplitter({
+      chunkSize: 1000,
+      chunkOverlap: 200,
+    });
 
-  return chunks;
-}
-
-// Get embeddings for each chunk
-export async function getEmbeddings(chunks: string[]) {
-  const embeddings = [];
-  for (const chunk of chunks) {
-    try {
-        const res = await openai.embeddings.create({
-            model: 'text-embedding-3-small', // Using a smaller, efficient model
-            input: chunk,
-        });
-        embeddings.push(res.data[0].embedding);
-    } catch(error) {
-        console.error("Error generating embedding for chunk:", chunk.substring(0,100), error);
-        // Skip chunk on error
-    }
+    const chunkedDocs = await textSplitter.splitDocuments(docs);
+    
+    return chunkedDocs;
+  } catch (error) {
+    console.error(`Failed to load or chunk PDF from ${filePath}`, error);
+    throw new Error("PDF processing failed.");
   }
-  return embeddings;
 }
