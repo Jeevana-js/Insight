@@ -6,19 +6,23 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Brush, Save, Book, CheckCircle, Calendar } from 'lucide-react';
+import { Brush, Save, Book, CheckCircle, Calendar, Zap, Loader2 } from 'lucide-react';
 import { useTheme } from '@/hooks/use-theme';
 import { useAuth } from '@/hooks/use-auth';
 import { useProgress } from '@/hooks/use-progress';
 import { subjects } from '@/lib/data';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Progress } from '@/components/ui/progress';
 import { generateLessonId } from '@/lib/utils';
+import { testAiConnection } from './actions';
+import { useToast } from '@/hooks/use-toast';
 
 export default function SettingsPage() {
     const { theme, setTheme } = useTheme();
     const { user } = useAuth();
     const { completedLessons, isLoaded, streak } = useProgress();
+    const [isTesting, setIsTesting] = useState(false);
+    const { toast } = useToast();
 
     const socialScience = subjects.find(s => s.slug === 'social-science');
 
@@ -48,6 +52,18 @@ export default function SettingsPage() {
 
     }, [socialScience, completedLessons, isLoaded]);
 
+    const handleTestConnection = async () => {
+        setIsTesting(true);
+        const result = await testAiConnection();
+        setIsTesting(false);
+        
+        toast({
+            variant: result.success ? 'default' : 'destructive',
+            title: result.success ? 'Success!' : 'Failure!',
+            description: result.message,
+        });
+    };
+
 
   return (
     <div className="max-w-3xl mx-auto">
@@ -72,6 +88,19 @@ export default function SettingsPage() {
               <Input id="email" type="email" defaultValue={user?.email ?? 'student@demo.com'} readOnly />
             </div>
           </CardContent>
+        </Card>
+
+        <Card>
+            <CardHeader>
+                <CardTitle>AI Service Status</CardTitle>
+                <CardDescription>Test the connection to the AI service to ensure it's configured correctly.</CardDescription>
+            </CardHeader>
+            <CardContent>
+                <Button onClick={handleTestConnection} disabled={isTesting}>
+                    {isTesting ? <Loader2 className="mr-2 animate-spin" /> : <Zap className="mr-2" />}
+                    Test AI Connection
+                </Button>
+            </CardContent>
         </Card>
         
         <Card>
