@@ -2,9 +2,9 @@
 'use server';
 
 /**
- * @fileOverview A robust and fault-tolerant AI Tutor that can handle various response formats.
- * It uses a flexible prompt to encourage synthesized answers and gracefully falls back
- * from structured JSON to raw text to ensure a response is always provided.
+ * @fileOverview A robust and fault-tolerant AI Tutor that uses a simple RAG-like
+ * pattern. It searches for relevant text chunks from the textbook content before
+ * sending them to the LLM to generate an answer grounded in the provided text.
  */
 
 import { ai } from '@/ai/genkit';
@@ -40,19 +40,19 @@ export async function aiTutor(input: AiTutorInput): Promise<AiTutorOutput> {
 const prompt = ai.definePrompt({
   name: 'aiTutorPrompt',
   model: 'gemini-pro',
-  input: { schema: AiTutorInputSchema },
+  input: { schema: AiTutorInputSchema.extend({ relevantContent: z.string() }) },
   output: { schema: AiTutorOutputSchema },
   prompt: `
-You are an expert AI tutor for the subject "{{subjectName}}". Your goal is to provide a helpful and accurate answer based *only* on the provided textbook content.
+You are an expert AI tutor for the subject "{{subjectName}}". Your goal is to provide a helpful and accurate answer based *only* on the provided relevant textbook content below.
 
 - Read the student's question carefully.
-- Analyze the entire textbook content to find relevant information. Synthesize information from multiple parts of the text if necessary to form a complete answer. Do not just search for quotes.
-- Provide a clear, educational, and comprehensive response.
-- If the question is completely unrelated to the textbook (e.g., asking about physics in a history textbook), your response should be: "The information to answer this question is not available in the provided textbook."
+- Analyze the provided relevant content to find the answer. Synthesize information if necessary to form a complete response.
+- Do not use any information outside of the provided content.
+- If the question cannot be answered from the provided content, your response should be: "The information to answer this question is not available in the provided textbook."
 
-Textbook Content:
+Relevant Textbook Content:
 ---
-{{textbookContent}}
+{{relevantContent}}
 ---
 
 {{#if photoDataUri}}
@@ -64,6 +64,43 @@ Student's Question: "{{question}}"
 `,
 });
 
+/**
+ * A simple retrieval function to find relevant paragraphs from the textbook.
+ * This acts as a basic RAG (Retrieval-Augmented Generation) step.
+ * @param textbookContent The full content of the textbook.
+ * @param question The user's question.
+ * @returns A string containing the most relevant paragraphs.
+ */
+function findRelevantContent(textbookContent: string, question: string): string {
+  const paragraphs = textbookContent.split('\n\n').filter(p => p.trim().length > 10);
+  const questionKeywords = question.toLowerCase().split(/\s+/).filter(kw => kw.length > 3);
+  
+  const scoredParagraphs = paragraphs.map(p => {
+    let score = 0;
+    const lowerP = p.toLowerCase();
+    for (const keyword of questionKeywords) {
+      if (lowerP.includes(keyword)) {
+        score++;
+      }
+    }
+    return { paragraph: p, score };
+  });
+
+  const relevantParagraphs = scoredParagraphs
+    .filter(sp => sp.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 5) // Take top 5 most relevant paragraphs
+    .map(sp => sp.paragraph);
+
+  if (relevantParagraphs.length === 0) {
+    // If no keywords match, fall back to sending the whole content as a last resort
+    return textbookContent;
+  }
+  
+  return relevantParagraphs.join('\n\n');
+}
+
+
 const aiTutorFlow = ai.defineFlow(
   {
     name: 'aiTutorFlow',
@@ -72,23 +109,26 @@ const aiTutorFlow = ai.defineFlow(
   },
   async (input) => {
     try {
-      const result = await prompt(input);
+      // 1. Retrieve: Find the most relevant content from the textbook.
+      const relevantContent = findRelevantContent(input.textbookContent, input.question);
+
+      // 2. Generate: Call the AI with the question and the retrieved content.
+      const result = await prompt({
+        ...input,
+        relevantContent,
+      });
+
       const output = result.output;
 
-      // Happy path: AI returns a valid, structured answer.
       if (output?.answer) {
         return output;
       }
       
-      // Fallback 1: AI returns raw text instead of JSON.
-      // This is common for simple answers or fallback messages.
       const rawText = result.text;
       if (rawText && rawText.trim()) {
         return { answer: rawText.trim() };
       }
 
-      // Fallback 2: AI returns no structured output and no text.
-      // This indicates it could not generate a response.
       console.warn("AI Tutor Flow: AI returned no usable output or text.", { result });
       return {
         answer: "I am sorry, but I could not generate an answer from the provided textbook content for that question. Please try rephrasing it.",
@@ -96,7 +136,6 @@ const aiTutorFlow = ai.defineFlow(
 
     } catch (err) {
       console.error("AI Tutor Flow Error:", err);
-      // This catches underlying API errors (e.g., auth, network, invalid request).
       return {
         answer: 'Sorry, something went wrong while generating the answer. Please check the configuration and try again later.',
       };
