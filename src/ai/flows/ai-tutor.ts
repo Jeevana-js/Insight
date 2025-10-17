@@ -11,7 +11,7 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 
-// ✅ Input schema (no changes)
+// Input schema for the AI Tutor
 const AiTutorInputSchema = z.object({
   textbookContent: z
     .string()
@@ -27,44 +27,51 @@ const AiTutorInputSchema = z.object({
 });
 export type AiTutorInput = z.infer<typeof AiTutorInputSchema>;
 
-// ✅ Simplified output schema – only the answer field is required
+// Simplified output schema, focusing on the core answer
 const AiTutorOutputSchema = z.object({
   answer: z.string().describe('A clear, accurate answer to the question.'),
 });
-
 export type AiTutorOutput = z.infer<typeof AiTutorOutputSchema>;
 
-// ✅ Main public function
+/**
+ * Main public function to interact with the AI Tutor.
+ * It takes the student's question and textbook content and returns an answer.
+ * @param input The input data for the AI Tutor.
+ * @returns A promise that resolves to the AI's answer.
+ */
 export async function aiTutor(input: AiTutorInput): Promise<AiTutorOutput> {
   return aiTutorFlow(input);
 }
 
-// ✅ Simplified, more reliable prompt
+// A more reliable prompt that guides the AI effectively
 const prompt = ai.definePrompt({
   name: 'aiTutorPrompt',
   model: 'gemini-1.5-flash-latest',
   input: { schema: AiTutorInputSchema },
   output: { schema: AiTutorOutputSchema },
   prompt: `
-You are an AI tutor for the subject "{{subjectName}}". 
-Answer the student's question **only** using the information available in the textbook below.
+You are an expert AI tutor for the subject "{{subjectName}}". 
+Your task is to answer the student's question accurately and concisely, using **only** the information available in the textbook content provided below.
 
-If the answer is found in the textbook, provide a clear and educational response.
-If the answer is NOT in the textbook, your entire response must be ONLY: "The information is not available in the provided textbook."
+- If the answer can be found in the textbook, synthesize the information and provide a clear, educational response.
+- If the answer is definitively NOT in the textbook, your entire response must be ONLY: "The information is not available in the provided textbook."
+- Do not use any external knowledge. Stick strictly to the provided text.
 
 Textbook Content:
+---
 {{textbookContent}}
+---
 
 {{#if photoDataUri}}
-Image context:
+Image context (if relevant):
 {{media url=photoDataUri}}
 {{/if}}
 
-Question: {{question}}
+Student's Question: "{{question}}"
 `,
 });
 
-// ✅ Safe and fault-tolerant flow
+// A safe and fault-tolerant flow to handle AI responses
 const aiTutorFlow = ai.defineFlow(
   {
     name: 'aiTutorFlow',
@@ -74,25 +81,29 @@ const aiTutorFlow = ai.defineFlow(
   async (input) => {
     try {
       const result = await prompt(input);
-      console.log('🧠 AI raw result:', JSON.stringify(result, null, 2));
-
-      // If the model returned structured output, use it
-      if (result?.output && result.output.answer) {
+      
+      // If the model returned structured JSON output, use it
+      if (result?.output?.answer) {
         return result.output;
       }
 
-      // Otherwise, use raw text as answer
-      const answerText = result?.text?.trim() || 
-        'Sorry, could not generate an answer from the textbook content.';
-
+      // Fallback: If the model returned raw text, use that as the answer.
+      // This makes the flow resilient to formatting variations from the AI.
+      const answerText = result?.text?.trim();
+      if (answerText) {
+        return { answer: answerText };
+      }
+      
+      // If no output and no text, return a clear message.
       return {
-        answer: answerText,
+        answer: "Sorry, I could not generate an answer from the provided textbook content. Please try rephrasing your question.",
       };
 
     } catch (err) {
       console.error('AI Tutor Flow Error:', err);
+      // This will catch underlying API errors (e.g., auth issues, network problems)
       return {
-        answer: 'Sorry, something went wrong while generating the answer. Please try again later.',
+        answer: 'Sorry, something went wrong while generating the answer. Please check the configuration and try again later.',
       };
     }
   }
