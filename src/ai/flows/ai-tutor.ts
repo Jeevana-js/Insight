@@ -62,10 +62,8 @@ Textbook Content:
 {{textbookContent}}
 ---
 
-{{#if photoDataUri}}
 Image context (if relevant):
 {{media url=photoDataUri}}
-{{/if}}
 
 Student's Question: "{{question}}"
 `,
