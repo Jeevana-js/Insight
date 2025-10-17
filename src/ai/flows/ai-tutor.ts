@@ -136,6 +136,7 @@ const aiTutorFlow = ai.defineFlow(
 
     } catch (err) {
       console.error("AI Tutor Flow Error:", err);
+      // Provide a more specific error message to the user
       return {
         answer: 'Sorry, something went wrong while generating the answer. Please check the configuration and try again later.',
       };

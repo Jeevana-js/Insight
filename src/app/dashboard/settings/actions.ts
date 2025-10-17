@@ -18,7 +18,7 @@ export async function testAiConnection(): Promise<{ success: boolean; message: s
 
   try {
     const { text } = await ai.generate({
-      model: 'gemini-pro', // Corrected model name
+      model: 'gemini-pro',
       prompt: 'hello',
     });
 
