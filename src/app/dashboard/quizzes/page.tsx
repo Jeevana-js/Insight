@@ -2,24 +2,19 @@
 "use client";
 
 import { useState, useMemo } from 'react';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { CheckCircle, Loader2, XCircle, RefreshCw, ArrowRight, BookOpen, FileQuestion, AlertCircle } from 'lucide-react';
+import { BookOpen, FileQuestion, AlertCircle } from 'lucide-react';
 import { subjects, type Subject } from '@/lib/data';
-import { quizData, type Quiz } from '@/lib/quiz-data';
-import { useToast } from '@/hooks/use-toast';
-import { Skeleton } from '@/components/ui/skeleton';
-import { cn } from '@/lib/utils';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { Label } from '@/components/ui/label';
-import { Progress } from '@/components/ui/progress';
+import { quizData } from '@/lib/quiz-data';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import Link from 'next/link';
+import { generateLessonId } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
 
 type Topic = {
   id: string;
   title: string;
-  content: string;
   category: string;
 };
 
@@ -28,15 +23,7 @@ type CategorizedTopics = {
 };
 
 export default function QuizzesPage() {
-  const [selectedTopic, setSelectedTopic] = useState<Topic | null>(null);
-  const [currentQuiz, setCurrentQuiz] = useState<Quiz | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
-  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
-  const [isAnswered, setIsAnswered] = useState(false);
-  const [score, setScore] = useState(0);
-  const { toast } = useToast();
-  const [error, setError] = useState<string | null>(null);
+  const [selectedTopicId, setSelectedTopicId] = useState<string | null>(null);
 
   const socialScience = subjects.find(s => s.slug === 'social-science');
 
@@ -46,13 +33,17 @@ export default function QuizzesPage() {
       .split('\n\n')
       .map(p => {
         const lines = p.split('\n');
-        const title = lines[0].trim();
-        const [category, ...titleParts] = title.split(' - ');
+        const fullTitle = lines[0].trim();
+        const [category, ...titleParts] = fullTitle.split(' - ');
         const cleanTitle = titleParts.join(' - ');
-        const id = `${socialScience.slug}-${category.toLowerCase().replace(/\s+/g, '-')}-${cleanTitle.toLowerCase().replace(/\s+/g, '-')}`;
-        return { id, title: cleanTitle, content: lines.slice(1).join('\n').trim(), category };
+        if (!category || !cleanTitle) return null;
+        return { 
+            id: generateLessonId(socialScience.slug, category, cleanTitle),
+            title: cleanTitle, 
+            category 
+        };
       })
-      .filter((t): t is Topic => !!t.category && !!t.title && !!t.content);
+      .filter((t): t is Topic => !!t && !!t.category && !!t.title);
 
     return topics.reduce((acc: CategorizedTopics, topic) => {
       if (!acc[topic.category]) {
@@ -63,158 +54,14 @@ export default function QuizzesPage() {
     }, {});
   }, [socialScience]);
 
-  const handleSelectTopic = async (topic: Topic) => {
-    setSelectedTopic(topic);
-    setIsLoading(true);
-    setCurrentQuiz(null);
-    setError(null);
-    setCurrentQuestionIndex(0);
-    setSelectedAnswer(null);
-    setIsAnswered(false);
-    setScore(0);
-    
-    // Simulate a short loading period
-    setTimeout(() => {
-      const data = quizData[topic.id];
-      if (data) {
-        setCurrentQuiz(data);
-      } else {
-        setError(`A quiz for "${topic.title}" is not yet available. Please check back later.`);
-      }
-      setIsLoading(false);
-    }, 500);
-  };
-
-  const handleAnswerSubmit = () => {
-    if (selectedAnswer === null) return;
-    const currentQuestion = currentQuiz!.questions[currentQuestionIndex];
-    if (selectedAnswer === currentQuestion.correctAnswerIndex) {
-      setScore(prev => prev + 1);
-    }
-    setIsAnswered(true);
-  };
-
-  const handleNextQuestion = () => {
-    setIsAnswered(false);
-    setSelectedAnswer(null);
-    setCurrentQuestionIndex(prev => prev + 1);
-  };
-  
-  const restartQuiz = () => {
-    if(selectedTopic) {
-        handleSelectTopic(selectedTopic);
+  const handleSelectTopic = (topic: Topic) => {
+    setSelectedTopicId(topic.id);
+    if (!quizData[topic.id]) {
+      // Error state is managed by the alert below
+    } else {
+        setSelectedTopicId(null); // Clear error if a valid one is clicked next
     }
   };
-  
-  const clearQuiz = () => {
-    setSelectedTopic(null);
-    setCurrentQuiz(null);
-    setError(null);
-  }
-
-  if (isLoading) {
-    return (
-       <Card className="max-w-4xl mx-auto">
-          <CardHeader>
-            <CardTitle>Loading Quiz...</CardTitle>
-          </CardHeader>
-          <CardContent className="text-center min-h-[400px] flex flex-col justify-center items-center">
-            <Loader2 className="w-12 h-12 animate-spin text-primary mb-4"/>
-            <p className="text-muted-foreground">Loading the quiz for {selectedTopic?.title}, please wait...</p>
-          </CardContent>
-        </Card>
-    )
-  }
-
-  if (currentQuiz && selectedTopic) {
-    const isQuizFinished = currentQuestionIndex >= currentQuiz.questions.length;
-    
-    if (isQuizFinished) {
-      return (
-        <Card className="max-w-2xl mx-auto text-center">
-            <CardHeader>
-                <CardTitle className="font-headline text-3xl">Quiz Complete!</CardTitle>
-                <p className="text-muted-foreground pt-2">You finished the quiz for "{selectedTopic.title}"</p>
-            </CardHeader>
-            <CardContent>
-                <p className="text-lg">Your score:</p>
-                <p className="text-5xl font-bold my-4">{score} / {currentQuiz.questions.length}</p>
-                <Progress value={(score / currentQuiz.questions.length) * 100} className="w-full" />
-            </CardContent>
-            <CardFooter className="flex-col sm:flex-row justify-center gap-4">
-                <Button onClick={restartQuiz}>
-                    <RefreshCw className="mr-2" />
-                    Take Again
-                </Button>
-                <Button onClick={clearQuiz} variant="outline">
-                    Choose Another Lesson
-                </Button>
-            </CardFooter>
-        </Card>
-      )
-    }
-
-    const currentQuestion = currentQuiz.questions[currentQuestionIndex];
-    const progress = ((currentQuestionIndex) / currentQuiz.questions.length) * 100;
-
-    return (
-       <Card className="max-w-4xl mx-auto">
-         <CardHeader>
-           <CardTitle className="font-headline text-2xl">Quiz: {selectedTopic.title}</CardTitle>
-           <div className="flex items-center gap-4 mt-2">
-                <Progress value={progress} className="w-full" />
-                <span>{currentQuestionIndex + 1} / {currentQuiz.questions.length}</span>
-           </div>
-         </CardHeader>
-         <CardContent className="min-h-[350px]">
-            <p className="text-lg font-semibold mb-4">{currentQuestion.question}</p>
-            <RadioGroup 
-              value={selectedAnswer !== null ? String(selectedAnswer) : undefined} 
-              onValueChange={(val) => setSelectedAnswer(Number(val))}
-              disabled={isAnswered}
-              className="space-y-3"
-            >
-              {currentQuestion.options.map((option, index) => {
-                const isCorrect = index === currentQuestion.correctAnswerIndex;
-                const isSelected = index === selectedAnswer;
-                return (
-                  <Label 
-                    key={index} 
-                    className={cn(
-                      "flex items-center gap-3 p-4 rounded-lg border cursor-pointer transition-colors",
-                      isAnswered && isCorrect && "bg-green-500/10 border-green-500 text-green-700",
-                      isAnswered && isSelected && !isCorrect && "bg-red-500/10 border-red-500 text-red-700",
-                      !isAnswered && "hover:bg-secondary/50"
-                    )}
-                  >
-                    <RadioGroupItem value={String(index)} id={`option-${index}`} />
-                    <span>{option}</span>
-                    {isAnswered && isSelected && !isCorrect && <XCircle className="w-5 h-5 text-red-500 ml-auto"/>}
-                    {isAnswered && isCorrect && <CheckCircle className="w-5 h-5 text-green-500 ml-auto"/>}
-                  </Label>
-                )
-              })}
-            </RadioGroup>
-            {isAnswered && (
-                <div className="mt-4 p-4 rounded-md bg-secondary">
-                    <h4 className="font-bold">Explanation:</h4>
-                    <p className="text-muted-foreground">{currentQuestion.explanation}</p>
-                </div>
-            )}
-         </CardContent>
-         <CardFooter className="justify-between">
-          <Button onClick={clearQuiz} variant="outline">Back to Lessons</Button>
-          {!isAnswered ? (
-             <Button onClick={handleAnswerSubmit} disabled={selectedAnswer === null}>Submit Answer</Button>
-          ) : (
-            <Button onClick={handleNextQuestion}>
-                Next Question <ArrowRight className="ml-2" />
-            </Button>
-          )}
-         </CardFooter>
-      </Card>
-    )
-  }
   
   return (
     <div className="max-w-4xl mx-auto">
@@ -232,11 +79,13 @@ export default function QuizzesPage() {
                 </CardTitle>
             </CardHeader>
             <CardContent>
-                 {error && (
+                 {selectedTopicId && !quizData[selectedTopicId] && (
                     <Alert variant="destructive" className="mb-4">
                         <AlertCircle className="h-4 w-4" />
                         <AlertTitle>Quiz Not Available</AlertTitle>
-                        <AlertDescription>{error}</AlertDescription>
+                        <AlertDescription>
+                            A quiz for the selected lesson is not yet available. Please check back later.
+                        </AlertDescription>
                     </Alert>
                 )}
                 <Accordion type="single" collapsible className="w-full" defaultValue={Object.keys(categorizedTopics)[0]}>
@@ -251,9 +100,12 @@ export default function QuizzesPage() {
                                             variant="ghost" 
                                             className="w-full justify-start text-left h-auto py-2"
                                             onClick={() => handleSelectTopic(topic)}
+                                            asChild
                                         >
-                                          <FileQuestion className="mr-2 h-4 w-4" />
-                                          {topic.title}
+                                          <Link href={`/dashboard/quizzes/lesson?lessonId=${topic.id}&subject=${socialScience?.slug}`}>
+                                            <FileQuestion className="mr-2 h-4 w-4" />
+                                            {topic.title}
+                                          </Link>
                                         </Button>
                                     ))}
                                 </div>
