@@ -66,11 +66,23 @@ export default function AITutorPage() {
         question: data.question,
       });
 
-      const assistantMessage: Message = { 
-        role: 'assistant', 
-        content: response.answer || "I could not find an answer in the provided textbook content for that question.",
-      };
-      setMessages((prev) => [...prev, assistantMessage]);
+      if (response.error) {
+        if (response.error === 'quota_exceeded') {
+          toast({
+            variant: "destructive",
+            title: "Limit Reached",
+            description: "You have reached the request limit. Please try again later.",
+          });
+        } else {
+           throw new Error(response.error);
+        }
+      } else {
+        const assistantMessage: Message = { 
+          role: 'assistant', 
+          content: response.answer || "I could not find an answer in the provided textbook content for that question.",
+        };
+        setMessages((prev) => [...prev, assistantMessage]);
+      }
 
     } catch (error) {
       console.error(error);
