@@ -5,16 +5,10 @@ import 'dotenv/config';
 import { aiTutor } from './ai-tutor';
 
 async function main() {
-  console.log("Starting AI Tutor development test...");
+  console.log("Starting AI Tutor development test with Genkit...");
 
-  // Ensure API key is loaded
-  if (!process.env.OPENAI_API_KEY) {
-    console.error("FATAL: OPENAI_API_KEY is not defined in your .env file.");
-    process.exit(1);
-  }
-  
-  // The first call will initialize the singleton tutor instance
-  console.log("Running first test question (this will trigger initialization)...");
+  // The first call will initialize the Genkit flow
+  console.log("Running first test question...");
 
   try {
     const answer1 = await aiTutor({ question: 'What is the role of the Prime Minister in the Central Government?' });
