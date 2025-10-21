@@ -64,7 +64,7 @@ export default function LessonQuizPage() {
     setScore(0);
 
     try {
-      const response = await generateQuiz({ textbookContent: lesson.content, questionCount: 5 });
+      const response = await generateQuiz({ textbookContent: lesson.content, questionCount: 10 });
       if (response.questions && response.questions.length > 0) {
         setQuizData(response);
       } else {

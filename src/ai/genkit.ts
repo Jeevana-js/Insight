@@ -1,2 +1,14 @@
-// This file is no longer used by the new RAG architecture.
-// It can be safely deleted or kept for reference.
+
+'use server';
+
+import { genkit } from 'genkit';
+import { googleAI } from '@genkit-ai/google-genai';
+
+// Initialize Genkit and export the 'ai' object
+export const ai = genkit({
+  plugins: [
+    googleAI(),
+  ],
+  logLevel: 'debug',
+  enableTracingAndMetrics: true,
+});
