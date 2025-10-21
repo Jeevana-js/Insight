@@ -74,7 +74,14 @@ export default function AITutorPage() {
             description: "You have reached the request limit. Please try again later.",
           });
         } else {
-           throw new Error(response.error);
+           // This was causing the second, generic error toast.
+           // By throwing an error here, it gets caught by the catch block below.
+           // We can show the toast directly instead.
+            toast({
+                variant: "destructive",
+                title: "Error",
+                description: response.error,
+            });
         }
       } else {
         const assistantMessage: Message = { 
