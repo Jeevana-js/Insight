@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/componen
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { CheckCircle, Loader2, XCircle, RefreshCw, ArrowRight, BookOpen, FileQuestion, AlertCircle } from 'lucide-react';
 import { subjects, type Subject } from '@/lib/data';
-import { generateQuiz, type GenerateQuizOutput } from '@/ai/flows/generate-quiz';
+import { quizData, type Quiz } from '@/lib/quiz-data';
 import { useToast } from '@/hooks/use-toast';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
@@ -29,7 +29,7 @@ type CategorizedTopics = {
 
 export default function QuizzesPage() {
   const [selectedTopic, setSelectedTopic] = useState<Topic | null>(null);
-  const [quizData, setQuizData] = useState<GenerateQuizOutput | null>(null);
+  const [currentQuiz, setCurrentQuiz] = useState<Quiz | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
@@ -63,34 +63,31 @@ export default function QuizzesPage() {
     }, {});
   }, [socialScience]);
 
-  const handleGenerateQuiz = async (topic: Topic) => {
+  const handleSelectTopic = async (topic: Topic) => {
     setSelectedTopic(topic);
     setIsLoading(true);
-    setQuizData(null);
+    setCurrentQuiz(null);
     setError(null);
     setCurrentQuestionIndex(0);
     setSelectedAnswer(null);
     setIsAnswered(false);
     setScore(0);
-
-    try {
-      const response = await generateQuiz({ textbookContent: topic.content, questionCount: 10 });
-      if (response.questions && response.questions.length > 0) {
-        setQuizData(response);
+    
+    // Simulate a short loading period
+    setTimeout(() => {
+      const data = quizData[topic.id];
+      if (data) {
+        setCurrentQuiz(data);
       } else {
-        throw new Error("Failed to generate quiz questions.");
+        setError(`A quiz for "${topic.title}" is not yet available. Please check back later.`);
       }
-    } catch (error) {
-      console.error(error);
-      setError("Could not generate quiz. Please try again.");
-    } finally {
       setIsLoading(false);
-    }
+    }, 500);
   };
 
   const handleAnswerSubmit = () => {
     if (selectedAnswer === null) return;
-    const currentQuestion = quizData!.questions[currentQuestionIndex];
+    const currentQuestion = currentQuiz!.questions[currentQuestionIndex];
     if (selectedAnswer === currentQuestion.correctAnswerIndex) {
       setScore(prev => prev + 1);
     }
@@ -105,13 +102,13 @@ export default function QuizzesPage() {
   
   const restartQuiz = () => {
     if(selectedTopic) {
-        handleGenerateQuiz(selectedTopic);
+        handleSelectTopic(selectedTopic);
     }
   };
   
   const clearQuiz = () => {
     setSelectedTopic(null);
-    setQuizData(null);
+    setCurrentQuiz(null);
     setError(null);
   }
 
@@ -119,18 +116,18 @@ export default function QuizzesPage() {
     return (
        <Card className="max-w-4xl mx-auto">
           <CardHeader>
-            <CardTitle>Generating Quiz...</CardTitle>
+            <CardTitle>Loading Quiz...</CardTitle>
           </CardHeader>
           <CardContent className="text-center min-h-[400px] flex flex-col justify-center items-center">
             <Loader2 className="w-12 h-12 animate-spin text-primary mb-4"/>
-            <p className="text-muted-foreground">Generating your quiz for {selectedTopic?.title}, please wait...</p>
+            <p className="text-muted-foreground">Loading the quiz for {selectedTopic?.title}, please wait...</p>
           </CardContent>
         </Card>
     )
   }
 
-  if (quizData && selectedTopic) {
-    const isQuizFinished = currentQuestionIndex >= quizData.questions.length;
+  if (currentQuiz && selectedTopic) {
+    const isQuizFinished = currentQuestionIndex >= currentQuiz.questions.length;
     
     if (isQuizFinished) {
       return (
@@ -141,8 +138,8 @@ export default function QuizzesPage() {
             </CardHeader>
             <CardContent>
                 <p className="text-lg">Your score:</p>
-                <p className="text-5xl font-bold my-4">{score} / {quizData.questions.length}</p>
-                <Progress value={(score / quizData.questions.length) * 100} className="w-full" />
+                <p className="text-5xl font-bold my-4">{score} / {currentQuiz.questions.length}</p>
+                <Progress value={(score / currentQuiz.questions.length) * 100} className="w-full" />
             </CardContent>
             <CardFooter className="flex-col sm:flex-row justify-center gap-4">
                 <Button onClick={restartQuiz}>
@@ -157,8 +154,8 @@ export default function QuizzesPage() {
       )
     }
 
-    const currentQuestion = quizData.questions[currentQuestionIndex];
-    const progress = ((currentQuestionIndex) / quizData.questions.length) * 100;
+    const currentQuestion = currentQuiz.questions[currentQuestionIndex];
+    const progress = ((currentQuestionIndex) / currentQuiz.questions.length) * 100;
 
     return (
        <Card className="max-w-4xl mx-auto">
@@ -166,7 +163,7 @@ export default function QuizzesPage() {
            <CardTitle className="font-headline text-2xl">Quiz: {selectedTopic.title}</CardTitle>
            <div className="flex items-center gap-4 mt-2">
                 <Progress value={progress} className="w-full" />
-                <span>{currentQuestionIndex + 1} / {quizData.questions.length}</span>
+                <span>{currentQuestionIndex + 1} / {currentQuiz.questions.length}</span>
            </div>
          </CardHeader>
          <CardContent className="min-h-[350px]">
@@ -224,7 +221,7 @@ export default function QuizzesPage() {
       <header className="text-center mb-8">
         <h1 className="text-4xl font-bold font-headline">Chapter Quizzes</h1>
         <p className="text-muted-foreground mt-2">
-          Select a lesson to generate a quiz from the {socialScience?.name} textbook.
+          Select a lesson to take a quiz from the {socialScience?.name} textbook.
         </p>
       </header>
         <Card>
@@ -238,11 +235,11 @@ export default function QuizzesPage() {
                  {error && (
                     <Alert variant="destructive" className="mb-4">
                         <AlertCircle className="h-4 w-4" />
-                        <AlertTitle>Error</AlertTitle>
+                        <AlertTitle>Quiz Not Available</AlertTitle>
                         <AlertDescription>{error}</AlertDescription>
                     </Alert>
                 )}
-                <Accordion type="single" collapsible className="w-full">
+                <Accordion type="single" collapsible className="w-full" defaultValue={Object.keys(categorizedTopics)[0]}>
                     {Object.entries(categorizedTopics).map(([category, topics]) => (
                         <AccordionItem value={category} key={category}>
                             <AccordionTrigger className="text-lg font-semibold">{category}</AccordionTrigger>
@@ -253,7 +250,7 @@ export default function QuizzesPage() {
                                             key={topic.id} 
                                             variant="ghost" 
                                             className="w-full justify-start text-left h-auto py-2"
-                                            onClick={() => handleGenerateQuiz(topic)}
+                                            onClick={() => handleSelectTopic(topic)}
                                         >
                                           <FileQuestion className="mr-2 h-4 w-4" />
                                           {topic.title}

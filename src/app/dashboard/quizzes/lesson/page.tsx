@@ -4,9 +4,9 @@
 import { useState, useMemo, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
-import { CheckCircle, Loader2, XCircle, RefreshCw, ArrowRight, ArrowLeft } from 'lucide-react';
+import { CheckCircle, Loader2, XCircle, RefreshCw, ArrowRight, ArrowLeft, AlertCircle } from 'lucide-react';
 import { subjects } from '@/lib/data';
-import { generateQuiz, type GenerateQuizOutput } from '@/ai/flows/generate-quiz';
+import { quizData, type Quiz } from '@/lib/quiz-data';
 import { useToast } from '@/hooks/use-toast';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
@@ -14,10 +14,8 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { Progress } from '@/components/ui/progress';
 import { useSearchParams, notFound, useRouter } from 'next/navigation';
-import Link from 'next/link';
 import { generateLessonId } from '@/lib/utils';
-
-type QuizQuestion = GenerateQuizOutput['questions'][0];
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 export default function LessonQuizPage() {
   const searchParams = useSearchParams();
@@ -42,7 +40,7 @@ export default function LessonQuizPage() {
       .find(t => t.id === lessonId);
   }, [subject, lessonId]);
 
-  const [quizData, setQuizData] = useState<GenerateQuizOutput | null>(null);
+  const [currentQuiz, setCurrentQuiz] = useState<Quiz | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
@@ -50,41 +48,32 @@ export default function LessonQuizPage() {
   const [score, setScore] = useState(0);
   const { toast } = useToast();
 
-  const handleGenerateQuiz = async () => {
-    if (!lesson) {
-        setIsLoading(false);
-        return;
-    };
+  const loadQuiz = () => {
+    if (!lessonId) {
+      setIsLoading(false);
+      return;
+    }
 
     setIsLoading(true);
-    setQuizData(null);
+    setCurrentQuiz(null);
     setCurrentQuestionIndex(0);
     setSelectedAnswer(null);
     setIsAnswered(false);
     setScore(0);
 
-    try {
-      const response = await generateQuiz({ textbookContent: lesson.content, questionCount: 10 });
-      if (response.questions && response.questions.length > 0) {
-        setQuizData(response);
-      } else {
-        throw new Error("Failed to generate quiz questions.");
-      }
-    } catch (error) {
-      console.error(error);
-      toast({
-        variant: "destructive",
-        title: "Error",
-        description: "Could not generate quiz. Please try again.",
-      });
-    } finally {
-      setIsLoading(false);
-    }
+    // Simulate a short loading period
+    setTimeout(() => {
+        const data = quizData[lessonId as string];
+        if (data) {
+            setCurrentQuiz(data);
+        }
+        setIsLoading(false);
+    }, 500);
   };
   
   useEffect(() => {
-    handleGenerateQuiz();
-  }, [lessonId, subjectSlug]);
+    loadQuiz();
+  }, [lessonId]);
 
 
   const handleAnswerSubmit = () => {
@@ -96,7 +85,7 @@ export default function LessonQuizPage() {
       });
       return;
     }
-    const currentQuestion = quizData!.questions[currentQuestionIndex];
+    const currentQuestion = currentQuiz!.questions[currentQuestionIndex];
     if (selectedAnswer === currentQuestion.correctAnswerIndex) {
       setScore(prev => prev + 1);
     }
@@ -110,7 +99,7 @@ export default function LessonQuizPage() {
   };
 
   const restartQuiz = () => {
-    handleGenerateQuiz();
+    loadQuiz();
   };
 
   if (!lesson || !subject) {
@@ -122,14 +111,14 @@ export default function LessonQuizPage() {
     return (
        <Card className="max-w-4xl mx-auto">
           <CardHeader>
-            <CardTitle>Generating Quiz...</CardTitle>
+            <CardTitle>Loading Quiz...</CardTitle>
           </CardHeader>
           <CardContent className="text-center min-h-[400px] flex flex-col justify-center items-center">
             <div className="space-y-4 py-8 w-full max-w-md">
               <div className="flex items-center justify-center">
                   <Loader2 className="w-12 h-12 animate-spin text-primary"/>
               </div>
-              <p className="text-muted-foreground">Generating your quiz for {lesson.title}, please wait...</p>
+              <p className="text-muted-foreground">Loading your quiz for {lesson.title}, please wait...</p>
               <div className="space-y-2">
                 <Skeleton className="h-8 w-full" />
                 <Skeleton className="h-24 w-full" />
@@ -141,8 +130,8 @@ export default function LessonQuizPage() {
     )
   }
 
-  if (quizData) {
-    const isQuizFinished = currentQuestionIndex >= quizData.questions.length;
+  if (currentQuiz) {
+    const isQuizFinished = currentQuestionIndex >= currentQuiz.questions.length;
     
     if (isQuizFinished) {
       return (
@@ -153,8 +142,8 @@ export default function LessonQuizPage() {
             </CardHeader>
             <CardContent>
                 <p className="text-lg">Your score:</p>
-                <p className="text-5xl font-bold my-4">{score} / {quizData.questions.length}</p>
-                <Progress value={(score / quizData.questions.length) * 100} className="w-full" />
+                <p className="text-5xl font-bold my-4">{score} / {currentQuiz.questions.length}</p>
+                <Progress value={(score / currentQuiz.questions.length) * 100} className="w-full" />
             </CardContent>
             <CardFooter className="flex-col sm:flex-row justify-center gap-4">
                 <Button onClick={restartQuiz}>
@@ -172,8 +161,8 @@ export default function LessonQuizPage() {
       )
     }
 
-    const currentQuestion = quizData.questions[currentQuestionIndex];
-    const progress = ((currentQuestionIndex) / quizData.questions.length) * 100;
+    const currentQuestion = currentQuiz.questions[currentQuestionIndex];
+    const progress = ((currentQuestionIndex) / currentQuiz.questions.length) * 100;
 
     return (
        <Card className="max-w-4xl mx-auto">
@@ -181,7 +170,7 @@ export default function LessonQuizPage() {
            <CardTitle className="font-headline text-xl">Quiz: {lesson.title}</CardTitle>
            <div className="flex items-center gap-4 mt-2">
                 <Progress value={progress} className="w-full" />
-                <span>{currentQuestionIndex + 1} / {quizData.questions.length}</span>
+                <span>{currentQuestionIndex + 1} / {currentQuiz.questions.length}</span>
            </div>
          </CardHeader>
          <CardContent className="min-h-[350px]">
@@ -236,15 +225,17 @@ export default function LessonQuizPage() {
   return (
         <Card className="max-w-4xl mx-auto">
           <CardHeader>
-            <CardTitle>Quiz not available</CardTitle>
+            <CardTitle>Quiz Not Available</CardTitle>
           </CardHeader>
           <CardContent>
-            <p>We couldn't generate a quiz for this lesson. Please try again later or go back to the lesson.</p>
-             <div className="flex justify-center gap-4 mt-4">
-                <Button onClick={handleGenerateQuiz}>
-                    <RefreshCw className="mr-2" />
-                    Try Again
-                </Button>
+            <Alert variant="destructive">
+                <AlertCircle className="h-4 w-4" />
+                <AlertTitle>No Quiz Found</AlertTitle>
+                <AlertDescription>
+                    We couldn't find a quiz for this lesson. Quizzes are being added progressively. Please check back later.
+                </AlertDescription>
+            </Alert>
+             <div className="flex justify-center gap-4 mt-6">
                 <Button asChild variant="outline">
                     <a onClick={() => router.back()} className="cursor-pointer">
                         <ArrowLeft className="mr-2" />
