@@ -111,7 +111,6 @@ const navItems = [
     { name: 'AI Tutor', href: '/dashboard/ai-tutor', icon: Bot },
     { name: 'Quizzes', href: '/dashboard/quizzes', icon: FileQuestion },
     { name: 'Textbooks', href: '/dashboard/textbooks', icon: Book },
-    { name: 'Homework', href: '/dashboard/homework', icon: ListTodo },
     { name: 'Settings', href: '/dashboard/settings', icon: Settings },
 ];
 
