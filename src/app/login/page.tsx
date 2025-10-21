@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useRouter } from 'next/navigation';
@@ -22,7 +21,13 @@ export default function LoginPage() {
     try {
       await signInWithPopup(auth, provider);
       // Successful sign-in is handled by the AuthProvider's onAuthStateChanged
-    } catch (error) {
+    } catch (error: any) {
+      // Don't show an error toast if the user simply closes the popup.
+      if (error.code === 'auth/popup-closed-by-user') {
+        setIsLoading(false);
+        return;
+      }
+      
       console.error("Error signing in with Google: ", error);
       toast({
         variant: "destructive",
