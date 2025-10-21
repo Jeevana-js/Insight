@@ -41,6 +41,7 @@ const textbookContent = subjects.find(s => s.slug === 'social-science')?.textboo
 
 const prompt = ai.definePrompt({
   name: 'aiTutorPrompt',
+  model: 'gemini-pro',
   input: {schema: AiTutorInputSchema},
   output: {schema: AiTutorOutputSchema},
   prompt: `You are an expert AI tutor for Class 10 Social Science. Your task is to answer the student's question based *only* on the provided textbook content. Do not use any external knowledge.
